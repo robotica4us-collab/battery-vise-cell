@@ -1,5 +1,5 @@
 """Clamp sensor in the moving jaw, and the step jaws that replace loose parallels.  Runs after wires_b.py in the same namespace.  Units mm, vise coordinates.
-A pin stands 1.2 mm out of the jaw face. The part pushes it flush against a light spring (about 10 lb) and a sealed switch behind it closes. Drawn with the part clamped, so the pin is flush."""
+A pin stands 1.2 mm out of the jaw face. The part pushes it flush against a light spring (about 8 lb) and a sealed switch behind it closes. Drawn with the part clamped, so the pin is flush."""
 GF = -VISE_L+FIX_L+JAW_T; GM = GF+6.0*IN                             # fixed and moving jaw faces
 PZ, SWX = 69.5, -18.0; PROUD = 1.2                              # pin height, switch place, how far the pin stands out when free
 JB = [(sx*1.9375*25.4, BED+.94*25.4) for sx in (1,-1)]          # jaw bolts, 1/2-13

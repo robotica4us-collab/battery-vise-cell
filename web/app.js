@@ -6,6 +6,7 @@ import * as DRIVE from './joint.js';
 import * as GRIPPER from './gripper.js';
 import { MADE } from './made.js';
 import { bench, hull, finish, unitOf } from './bench.js';
+import { BUYAT } from './shops.js';
 
 // three models and the single parts, one viewer. 'use' points every name below at the one on screen
 const PART = { D: null, ITEMS: [], NOTES: [] }, VERS = { cell: CELL, drive: DRIVE, grip: GRIPPER, part: PART }, HOME_TAB = { cell: 'run', drive: 'clamp', grip: 'grip', part: 'part' };
@@ -179,10 +180,12 @@ function faceText(g) {
 const sizeOf = p => [0, 1, 2].map(i => num(p.box[1][i] - p.box[0][i])).join(' x ') + ' mm';
 function card() {
   const n = $('card'); if (!sel || S.tab === 'measure' || sel.quiet) { n.hidden = true; return; } if (S.ver === 'part') { if (!sel.face) { n.hidden = true; return; } n.replaceChildren(el('button', { className: 'x', type: 'button', textContent: '×', ariaLabel: 'Close', onclick: () => pickPart(null) }), el('p', { className: 'face one', textContent: faceSay(faceGeo(sel.part, sel.face)) })); n.hidden = false; return; } const { part: p, face } = sel, it = p.it; n.replaceChildren(...[
-    el('button', { className: 'x', type: 'button', textContent: '×', ariaLabel: 'Close', onclick: () => pickPart(null) }), el('h2', { textContent: it.n }), el('p', { textContent: it.spec }), face && faceText(faceGeo(p, face)) ? el('p', { className: 'face', textContent: faceText(faceGeo(p, face)) }) : null, it.shop ? el('p', { className: 'facts', textContent: it.shop }) : null, facts(p, it) ? el('p', { className: 'facts', textContent: facts(p, it) }) : null,
+    el('button', { className: 'x', type: 'button', textContent: '×', ariaLabel: 'Close', onclick: () => pickPart(null) }), el('h2', { textContent: it.n }), el('p', { textContent: it.spec }), face && faceText(faceGeo(p, face)) ? el('p', { className: 'face', textContent: faceText(faceGeo(p, face)) }) : null, it.shop ? el('p', { className: 'facts', textContent: it.shop }) : null, facts(p, it) ? el('p', { className: 'facts', textContent: facts(p, it) }) : null, buyAt(it),
     el('div', { className: 'acts' }, el('button', { type: 'button', textContent: 'Hide', onclick: () => { S.hidden.push(it.n); pickPart(null); } }), el('button', { type: 'button', textContent: S.only === it.n ? 'Show the rest' : 'Show only this', onclick: () => { S.only = S.only === it.n ? null : it.n; list(); reframe(true); card(); } }))].filter(Boolean));
   n.hidden = false;
 }
+// shops for a bought part, from shops.js
+const buyAt = it => { const L = BUYAT[S.ver]?.[it.n]; return L ? el('p', { className: 'at' }, ...L.map(([t, u]) => el('a', { href: u, textContent: t, target: '_blank', rel: 'noopener noreferrer' }))) : null; };
 const facts = (p, it) => [it.q === 1 && it.ids.length === 1 && p && S.ver !== 'cell' ? sizeOf(p) : null, it.w ? `${num(it.w, it.w < 10 ? 1 : 0)} g${it.q > 1 ? ` for ${it.q}` : ''}` : null, it.buy].filter(Boolean).join(', ');
 function pickPart(p, face, quiet) { sel = p ? { part: p, face, quiet } : null; if (p && S.mark) { S.mark = null; marks(); } list(); refresh(); card(); }
 function reframe(go) { refresh(); const b = homeFit(S.ex); if (go) { const f = fit(cam.az, cam.el, S.ex, cam.fov), old = base, size = old.size / cam.zoom, tgt = add(old.tgt, cam.pan); base = b; cam.zoom = b.size / size; cam.pan = sub(tgt, b.tgt); fly({ zoom: b.size / f.size, pan: sub(f.tgt, b.tgt) }, 500); } else { base = b; applyCam(); } }
@@ -231,7 +234,7 @@ function syncSet() { $('set').value = SETS.indexOf(S.set); fill($('set')); reado
 function list() {
   const box = $('list'); box.replaceChildren(); for (const g of [...new Set(ITEMS.map(i => i.g))]) { box.append(el('h3', { textContent: g })); const ul = el('ul'); for (const it of ITEMS.filter(i => i.g === g)) { const real = it.ids.length > 0, on = real && !S.hidden.includes(it.n) && (!S.only || S.only === it.n), hex = real ? finOf(byId[it.ids[0]] || { it, id: it.ids[0] }).hex : '#888', open = real && sel?.part.it === it; const eye = el('button', { type: 'button', className: 'eye', disabled: !real, ariaLabel: `${on ? 'Hide' : 'Show'} ${it.n}`, onclick: () => { if (S.only) S.only = null; S.hidden = S.hidden.includes(it.n) ? S.hidden.filter(x => x !== it.n) : [...S.hidden, it.n]; list(); refresh(); } }); eye.setAttribute('aria-pressed', on); eye.style.setProperty('--c', hex);
     ul.append(el('li', { className: `${open ? 'sel' : ''} ${on || !real ? '' : 'off'}` }, eye, el('button', { type: 'button', className: 'nm', disabled: !real, onclick: () => { S.hidden = S.hidden.filter(x => x !== it.n); if (S.only && S.only !== it.n) S.only = null; pickPart(sel?.part.it === it ? null : byId[it.ids[0]], null, true); } }, it.n, el('small', { textContent: it.spec })), el('span', { className: 'wt' }, it.q > 1 ? `x ${it.q}` : '', el('small', { textContent: it.buy || '' }))));
-    if (open && sel.quiet) ul.append(el('li', { className: 'more' }, el('p', { textContent: [it.shop, facts(byId[it.ids[0]], { ...it, buy: null }) + (facts(byId[it.ids[0]], { ...it, buy: null }) ? '.' : '')].filter(Boolean).join(' ') }), el('button', { type: 'button', textContent: S.only === it.n ? 'Show the rest' : 'Show only this', onclick: () => { S.only = S.only === it.n ? null : it.n; list(); reframe(true); } }))); } box.append(ul); }
+    if (open && sel.quiet) ul.append(el('li', { className: 'more' }, el('div', { className: 'mt' }, el('p', { textContent: [it.shop, facts(byId[it.ids[0]], { ...it, buy: null }) + (facts(byId[it.ids[0]], { ...it, buy: null }) ? '.' : '')].filter(Boolean).join(' ') }), buyAt(it)), el('button', { type: 'button', textContent: S.only === it.n ? 'Show the rest' : 'Show only this', onclick: () => { S.only = S.only === it.n ? null : it.n; list(); reframe(true); } }))); } box.append(ul); }
   $('note').textContent = D.note;
 }
 function checks() {

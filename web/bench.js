@@ -63,7 +63,7 @@ export function bench({ root, made, ground, open, calm }) {
     side = k; for (const b of root.querySelectorAll('[data-side]')) b.setAttribute('aria-pressed', b.dataset.side === k); const to = SIDES[k];
     for (const t of tiles) { let d = (to[0] - t.cam[0]) % (2 * H * 2); if (d > 2 * H) d -= 4 * H; if (d < -2 * H) d += 4 * H; if (calm.matches || !t.seen) { t.cam = [...to]; t.anim = null; t.dirty = true; t.n = 0; } else t.anim = { from: [...t.cam], to: [t.cam[0] + d, to[1], to[2]] }; } ask();
   }
-  root.addEventListener('click', e => { const k = e.target.dataset?.side, n = e.target.closest?.('.nm'); if (k) turn(k); else if (n) open(n.closest('[data-part]').dataset.part); });
+  root.addEventListener('click', e => { const j = e.target.closest?.('[data-jump]'); if (j) { root.querySelector('#' + j.dataset.jump)?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); return; } const k = e.target.dataset?.side, n = e.target.closest?.('.nm'); if (k) turn(k); else if (n) open(n.closest('[data-part]').dataset.part); });
 
   // ---- which pictures are on screen, and how big they are
   const look = new IntersectionObserver(L => { for (const x of L) { const t = byId[x.target.dataset.part]; t.seen = x.isIntersecting; } ask(); }, { root, rootMargin: '120px 0px' }); tiles.forEach(t => look.observe(t.li));

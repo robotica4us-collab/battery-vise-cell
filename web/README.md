@@ -17,5 +17,6 @@ Then open http://localhost:8000.
 | `engine.js` | the renderer |
 | `common.js` | finishes and small helpers |
 | `cell.js`, `joint.js`, `gripper.js` | what is in each view, its colors, how it comes apart, its notes |
+| `shops.js` | where to buy the bought parts, written by `cad/bought.py` |
 | `*.json` | the solids, and `run.json`, the recorded run. Written by the scripts in [`cad`](../cad) |
 | `made.js`, `made.json`, `made.jpg` | the parts page: what it says, the solids, and still pictures for browsers without WebGL2 |

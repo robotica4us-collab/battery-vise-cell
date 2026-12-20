@@ -33,7 +33,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | Clamps on one charge | about 1,090 at 15 ft-lb | estimated |
 | Grip | 106 lb a side | calculated |
 | Gripper with its holder | 12.5 in below the gage line, 8.8 lb | drawing |
-| Things to buy | about $2,140, plus metal and the Haas kits | shop prices and estimates, December 2026 |
+| Things to buy | about $2,300, plus metal and the Haas kits | shop prices and estimates, December 2026 |
 
 ## What's here
 
@@ -50,7 +50,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 
 1. Read [Check these first](docs/manual.md#check-these-first). Seven things about your machine decide whether this fits.
 2. Look through the [parts to make](docs/parts-and-stock.md).
-3. Buy the rows marked **first** in the [build list](docs/build-list.md), about $544, and do the [bench test](firmware/README.md#bench-test-with-no-vise-and-no-machine). It shows whether the idea holds up before you cut metal.
+3. Buy the rows marked **first** in the [build list](docs/build-list.md), about $515, and do the [bench test](firmware/README.md#bench-test-with-no-vise-and-no-machine). It shows whether the idea holds up before you cut metal.
 
 ## Not settled yet
 
