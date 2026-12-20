@@ -1,0 +1,57 @@
+PARTS AND STOCK                                                                        19 December 2026
+
+Smallest stock that cleans up, the next standard size up from the finished part. Add what your jaws need.
+Finished sizes in inches.
+
+
+VISE DRIVE
+No.  Part                    Make  Material                     Min stock                         Finished
+B1   Housing                    2  6061-T6 aluminum             2-3/4 x 3-5/8 x 8-1/4 in          8.031 x 3.465 x 2.667
+B2   Cover                      2  6061-T6 aluminum             2 x 3-5/8 x 8-1/4 in              8.031 x 3.465 x 1.811
+B3   Hub                        2  17-4 PH stainless            1-5/8 in round x 1-3/4 in         1.575 round x 1.614
+B4   Clamp arm, left            2  4140 prehard steel           1-1/2 x 1-3/4 x 2-3/8 in          2.251 x 1.358 x 1.496
+B5   Clamp arm, right           2  4140 prehard steel           1-1/2 x 1-3/4 x 2-3/8 in          2.251 x 1.358 x 1.496
+B6   Clip holder                1  6061-T6 aluminum             2-1/2 in round x 1-1/2 in         2.185 x 2.480 x 1.319
+
+JAWS AND CLAMP SENSOR
+No.  Part                    Make  Material                     Min stock                         Finished
+S1   Moving jaw with sensor     2  6061-T6 aluminum (or steel)  1 x 2 x 6-1/8 in                  6.000 x 1.735 x 0.922
+S4   Fixed jaw                  2  6061-T6 aluminum (or steel)  1 x 2 x 6-1/8 in                  6.000 x 1.735 x 0.922
+S2   Sensor pin                 2  17-4 PH stainless            3/8 x 3/4 x 1-1/2 in              1.291 x 0.504 x 0.331
+S3   Sensor cover               2  6061 sheet                   3/32 x 1 x 1-7/8 in               1.677 x 0.890 x 0.087
+
+GRIPPER
+No.  Part                    Make  Material                     Min stock                         Finished
+G1   Body                       1  6061-T6 aluminum             2-3/4 x 4-3/8 x 4-3/8 in          4.197 x 4.252 x 2.520
+G2   Gear cover                 1  6061 sheet                   0.080 in sheet, 2-1/2 x 3-3/8 in  3.165 x 2.402 x 0.079
+G3   Clear cover                1  Polycarbonate                1/8 in sheet, 3-3/4 x 3-7/8 in    3.705 x 3.606 x 0.118
+G4   Shank                      1  4140 prehard steel           2-1/2 in round x 2-1/2 in         2.441 round x 2.362
+G5   Slide                      2  6061-T6 aluminum             5/8 x 1-3/4 x 4 in                3.858 x 1.488 x 0.551
+G6   Finger                     2  7075-T6 aluminum             1-1/4 x 1-3/4 x 4-1/4 in          4.130 x 1.654 x 1.102
+G7   Pad                        2  4140 prehard steel           1 in round x 3/4 in               0.976 round x 0.535
+G8   Nut block                  2  C932 bronze                  5/8 x 3/4 x 1-1/4 in              1.102 x 0.669 x 0.591
+G9   Pad washer                 2  1018 steel                   3/4 in round x 1/4 in             0.630 round x 0.071
+G10  Stop ring                  1  4140 prehard steel           9/16 in round x 3/8 in            0.512 round x 0.217
+G11  Screw                      1  303 stainless                3/8 in round x 4-1/4 in           0.315 round x 4.110
+G12  Gear hub                   1  6061-T6 aluminum             1-1/2 in round x 3/8 in           1.417 round x 0.197
+
+TRAYS
+No.  Part                    Make  Material                     Min stock                         Finished
+C1   Stack cap                  8  ABS, ASA or PETG             About 160 g of filament           6.449 x 4.449 x 2.051
+C2   Tray pan                   2  6061-T6 aluminum             5/8 x 11-5/8 x 14-1/4 in          14.094 x 11.547 x 0.551
+C3   Blank bar                 16  6061-T6 aluminum             5/8 x 3/4 x 3-3/4 in              3.622 x 0.551 x 0.748
+C4   Tray rod                  44  8 mm cold drawn steel rod    8 mm round x 4-1/2 in             0.315 round x 4.291
+C5   Tray handle                2  6061-T6 aluminum             1/2 x 1-3/4 x 7-1/2 in            7.362 x 1.571 x 0.472
+C6   Front runner               2  6061-T6 aluminum             1-1/4 x 1-3/4 x 14-1/2 in         14.295 x 1.598 x 1.024
+C7   Back runner                2  6061-T6 aluminum             1-1/4 x 1-3/4 x 14-1/2 in         14.295 x 1.598 x 1.024
+C8   End stop                   2  6061-T6 aluminum             3/8 x 1 x 13-1/4 in               13.110 x 0.945 x 0.354
+C9   Latch pin                  2  12L14 steel                  3/4 in round x 2-1/4 in           0.709 round x 2.028
+C10  Splash wall                2  304 stainless sheet          14 gauge sheet, 6 x 17-1/4 in     17.047 x 5.906 x 0.079
+
+FLIP STATION
+No.  Part                    Make  Material                     Min stock                         Finished
+C11  Flip base                  1  6061-T6 aluminum             3 x 4 x 4-7/8 in                  4.724 x 3.937 x 2.795
+C12  Flip shoe                  1  Acetal (Delrin)              1-1/2 x 2 x 2-3/8 in              1.969 x 2.193 x 1.457
+C13  Flip shaft                 1  10 mm ground steel rod       10 mm round x 3-5/8 in            0.392 round x 3.524
+
+35 parts, 121 pieces.

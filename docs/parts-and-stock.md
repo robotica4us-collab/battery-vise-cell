@@ -1,0 +1,248 @@
+# Parts to make
+
+35 parts, 121 pieces. Smallest stock that cleans up, the next standard size up from the finished part. Add what your jaws need.
+
+Sizes are in inches. The drawings are in millimeters, in [`step`](../step).
+
+## Vise drive
+
+Two sets, one for each vise.
+
+| No. | Part | Make | Material | Min stock | Finished | How |
+|---|---|---:|---|---|---|---|
+| B1 | Housing | 2 | 6061-T6 aluminum | 2-3/4 x 3-5/8 x 8-1/4 in | 8.031 x 3.465 x 2.667 in | Mill, from the top, bottom, back |
+| B2 | Cover | 2 | 6061-T6 aluminum | 2 x 3-5/8 x 8-1/4 in | 8.031 x 3.465 x 1.811 in | Mill, from the top, bottom |
+| B3 | Hub | 2 | 17-4 PH stainless | 1-5/8 in round x 1-3/4 in | 1.575 in round x 1.614 in | Lathe, then mill, from the top, bottom |
+| B4 | Clamp arm, left | 2 | 4140 prehard steel | 1-1/2 x 1-3/4 x 2-3/8 in | 2.251 x 1.358 x 1.496 in | Mill, from the top, front, right |
+| B5 | Clamp arm, right | 2 | 4140 prehard steel | 1-1/2 x 1-3/4 x 2-3/8 in | 2.251 x 1.358 x 1.496 in | Mill, from the top, back, right |
+| B6 | Clip holder | 1 | 6061-T6 aluminum | 2-1/2 in round x 1-1/2 in | 2.185 x 2.480 x 1.319 in | Lathe, then mill, from the top, right, left, back |
+
+## Jaws and clamp sensor
+
+Two sets, one for each vise.
+
+| No. | Part | Make | Material | Min stock | Finished | How |
+|---|---|---:|---|---|---|---|
+| S1 | Moving jaw with sensor | 2 | 6061-T6 aluminum (or steel) | 1 x 2 x 6-1/8 in | 6.000 x 1.735 x 0.922 in | Mill, from the top, bottom |
+| S4 | Fixed jaw | 2 | 6061-T6 aluminum (or steel) | 1 x 2 x 6-1/8 in | 6.000 x 1.735 x 0.922 in | Mill, from the top, bottom |
+| S2 | Sensor pin | 2 | 17-4 PH stainless | 3/8 x 3/4 x 1-1/2 in | 1.291 x 0.504 x 0.331 in | Lathe, then mill, from the top, bottom |
+| S3 | Sensor cover | 2 | 6061 sheet | 3/32 x 1 x 1-7/8 in | 1.677 x 0.890 x 0.087 in | Mill or saw, from the top |
+
+## Gripper
+
+One set. Make two of the parts that sit on both jaws.
+
+| No. | Part | Make | Material | Min stock | Finished | How |
+|---|---|---:|---|---|---|---|
+| G1 | Body | 1 | 6061-T6 aluminum | 2-3/4 x 4-3/8 x 4-3/8 in | 4.197 x 4.252 x 2.520 in | Mill, from the top, left, back, front |
+| G2 | Gear cover | 1 | 6061 sheet | 0.080 in sheet, 2-1/2 x 3-3/8 in | 3.165 x 2.402 x 0.079 in | Mill or laser, from the top |
+| G3 | Clear cover | 1 | Polycarbonate | 1/8 in sheet, 3-3/4 x 3-7/8 in | 3.705 x 3.606 x 0.118 in | Mill, from the top |
+| G4 | Shank | 1 | 4140 prehard steel | 2-1/2 in round x 2-1/2 in | 2.441 in round x 2.362 in | Lathe, then mill, from the top, bottom, front |
+| G5 | Slide | 2 | 6061-T6 aluminum | 5/8 x 1-3/4 x 4 in | 3.858 x 1.488 x 0.551 in | Mill, from the top, bottom |
+| G6 | Finger | 2 | 7075-T6 aluminum | 1-1/4 x 1-3/4 x 4-1/4 in | 4.130 x 1.654 x 1.102 in | Mill, from the top, front, back, left |
+| G7 | Pad | 2 | 4140 prehard steel | 1 in round x 3/4 in | 0.976 in round x 0.535 in | Lathe, then mill, from the top, front, back |
+| G8 | Nut block | 2 | C932 bronze | 5/8 x 3/4 x 1-1/4 in | 1.102 x 0.669 x 0.591 in | Mill, then tap, from the top, left |
+| G9 | Pad washer | 2 | 1018 steel | 3/4 in round x 1/4 in | 0.630 in round x 0.071 in | Lathe, from the top |
+| G10 | Stop ring | 1 | 4140 prehard steel | 9/16 in round x 3/8 in | 0.512 in round x 0.217 in | Lathe, from the top |
+| G11 | Screw | 1 | 303 stainless | 3/8 in round x 4-1/4 in | 0.315 in round x 4.110 in | Lathe, from the front |
+| G12 | Gear hub | 1 | 6061-T6 aluminum | 1-1/2 in round x 3/8 in | 1.417 in round x 0.197 in | Lathe, then drill, from the top, bottom |
+
+## Trays
+
+One tray for rough stock and one for finished parts.
+
+| No. | Part | Make | Material | Min stock | Finished | How |
+|---|---|---:|---|---|---|---|
+| C1 | Stack cap | 8 | ABS, ASA or PETG | About 160 g of filament | 6.449 x 4.449 x 2.051 in | 3D print |
+| C2 | Tray pan | 2 | 6061-T6 aluminum | 5/8 x 11-5/8 x 14-1/4 in | 14.094 x 11.547 x 0.551 in | Mill, from the top, bottom, front |
+| C3 | Blank bar | 16 | 6061-T6 aluminum | 5/8 x 3/4 x 3-3/4 in | 3.622 x 0.551 x 0.748 in | Saw, drill, tap, from the top, bottom |
+| C4 | Tray rod | 44 | 8 mm cold drawn steel rod | 8 mm round x 4-1/2 in | 0.315 in round x 4.291 in | Lathe |
+| C5 | Tray handle | 2 | 6061-T6 aluminum | 1/2 x 1-3/4 x 7-1/2 in | 7.362 x 1.571 x 0.472 in | Mill, from the top, back |
+| C6 | Front runner | 2 | 6061-T6 aluminum | 1-1/4 x 1-3/4 x 14-1/2 in | 14.295 x 1.598 x 1.024 in | Mill, from the top, left |
+| C7 | Back runner | 2 | 6061-T6 aluminum | 1-1/4 x 1-3/4 x 14-1/2 in | 14.295 x 1.598 x 1.024 in | Mill, from the top, left |
+| C8 | End stop | 2 | 6061-T6 aluminum | 3/8 x 1 x 13-1/4 in | 13.110 x 0.945 x 0.354 in | Saw, drill, tap, from the top |
+| C9 | Latch pin | 2 | 12L14 steel | 3/4 in round x 2-1/4 in | 0.709 in round x 2.028 in | Lathe, from the front |
+| C10 | Splash wall | 2 | 304 stainless sheet | 14 gauge sheet, 6 x 17-1/4 in | 17.047 x 5.906 x 0.079 in | Shear and drill, from the top |
+
+## Flip station
+
+One, between the vises.
+
+| No. | Part | Make | Material | Min stock | Finished | How |
+|---|---|---:|---|---|---|---|
+| C11 | Flip base | 1 | 6061-T6 aluminum | 3 x 4 x 4-7/8 in | 4.724 x 3.937 x 2.795 in | Mill, from the top, right |
+| C12 | Flip shoe | 1 | Acetal (Delrin) | 1-1/2 x 2 x 2-3/8 in | 1.969 x 2.193 x 1.457 in | Mill, from the top, right, front |
+| C13 | Flip shaft | 1 | 10 mm ground steel rod | 10 mm round x 3-5/8 in | 0.392 in round x 3.524 in | Lathe, then drill, from the top |
+
+## What to look at
+
+The same notes light up the faces they talk about on the [web page](../web).
+
+**B1 Housing**
+
+- Takes care: Both bays are 2.45 in deep. The corners are R 0.260, so a 1/2 in end mill fits, with 2.5 in of reach.
+- Takes care: Only 0.046 in of metal is left between the joint bore and the eight M4 screw holes. The robot joint sets that spacing.
+- Takes care: The O-ring groove is 0.110 in wide and 0.059 in deep. A 3/32 in end mill fits.
+- Has to fit: Seal bore 52 mm H8, which is 2.0472 in, +0.0018, -0. Joint bore 61.3 mm. Two 4 mm dowel holes, 34.00 mm each side of center.
+- Could be easier: It finishes 3.465 in wide. A 3-1/2 in bar would leave only 0.017 in a side. Trim the part to 3.44 in and 3-1/2 bar works.
+
+**B2 Cover**
+
+- Takes care: The two side pods are 1.6 in deep with R 0.157 corners. A 5/16 in end mill only just fits. A 1/4 in one turns them better, at 6.4 diameters of reach.
+- Takes care: 84% of the block turns into chips and the flange ends up 0.315 in thick. Rough both sides before you finish the sealing face.
+- Has to fit: Can bore 77.2 mm, 1.65 in deep. The sealing face has to be flat.
+- Could be easier: Where the pods meet the round can outside, the corners are drawn sharp. Leave your cutter’s radius.
+
+**B3 Hub**
+
+- Takes care: Drill the six 7.2 mm holes first. They take out the corners of the hex, so a 5/16 in end mill can finish the flats, 1.28 in deep.
+- Has to fit: Hex 19.25 mm across the flats, for the 3/4 in vise screw.
+- Has to fit: The outside runs in a shaft seal: 40 mm h11, which is 1.5748 in, +0, -0.0063. Polish it with no tool spiral.
+- Has to fit: Three 4 mm dowel holes carry the torque. Ream them.
+
+**B4 Clamp arm, left**
+
+- Takes care: The pocket for the swivel pad leaves a 0.074 in wall.
+- Has to fit: Drawn for a vise screw 1.448 in above the bottom of the vise. The inside face clears the vise by 0.008 in.
+- Could be easier: It finishes 1.496 in on one side. Take 0.03 in off and it comes out of 1-1/2 in square bar.
+
+**B5 Clamp arm, right**
+
+- Has to fit: Mirror of the left arm.
+- Could be easier: Same trim as the left arm: 0.03 in off, and 1-1/2 in square bar works.
+
+**B6 Clip holder**
+
+- Takes care: The two M4 set screws sit a quarter turn apart, so each one is its own setup.
+- Has to fit: Only for charging from a robot. Measure your power clip first: 37 mm for its outside is a guess.
+
+**S1 Moving jaw with sensor**
+
+- Takes care: The cable groove is one pass with a 3/16 in end mill, 0.27 in deep.
+- Has to fit: Pin hole 8.06 mm. A 0.317 in reamer does it.
+- Could be easier: 1.735 in tall, like Kurt’s own jaw. 1-3/4 in bar works if one edge stays as the bar comes.
+
+**S4 Fixed jaw**
+
+- Has to fit: The step holds the part 1 in above the vise bed. Cut the steps to suit your parts.
+
+**S2 Sensor pin**
+
+- Takes care: The pin sits 0.354 in off the middle of its plate, so it’s a four-jaw job.
+- Takes care: The O-ring groove is 0.051 in wide and 0.035 in deep.
+- Has to fit: Pin 7.96 mm, so it slides in the 8.06 mm hole.
+- Could be easier: Easier in two pieces: a turned pin pressed into a flat plate.
+
+**S3 Sensor cover**
+
+- Could be easier: 0.080 in sheet works as it comes. It just sits a little deeper in its pocket.
+
+**G1 Body**
+
+- Takes care: The chamber is 2.4 in deep with R 0.197 corners. They take a 3/8 in end mill at 6.4 diameters of reach.
+- Takes care: The two 9 mm bush holes have to line up across 3.9 in. Drill and ream both from the gear side.
+- Has to fit: Check the robot joint’s six M3 holes, on a 50 mm circle, before you drill.
+- Could be easier: It finishes 2.520 in thick, 0.020 in over 2-1/2 in plate.
+
+**G3 Clear cover**
+
+- Has to fit: The radio signal goes out through this one, so it can’t be metal.
+
+**G4 Shank**
+
+- Takes care: Cut the flat last. Mark it in the machine with M19 first, so the jaws open left and right.
+- Takes care: The four spring pockets have flat bottoms, 0.346 in across and 0.157 in deep.
+- Has to fit: 3/4 in shank, +0, -0.0005, like an end mill.
+
+**G5 Slide**
+
+- Takes care: Three of the countersinks come within about 0.02 in of the edge.
+- Has to fit: The nut block pushes on both ends of the shallow pocket. It’s drawn 15.1 mm long for a 15.0 mm block.
+- Could be easier: It finishes 1.488 in wide. Trim it to 1.47 in and 1-1/2 in bar works.
+
+**G6 Finger**
+
+- Takes care: Three bores share one line: 24.8 mm from one side, 10.04 and 16.4 mm from the other.
+- Takes care: The wall round the big bore is 0.063 in.
+
+**G7 Pad**
+
+- Takes care: Seven grooves, 0.047 in wide and 0.031 in deep. Use a 3/64 in end mill or a slitting saw.
+- Has to fit: Stem 9.96 mm, so it turns in the finger’s 10.04 mm bore.
+- Could be easier: 1/16 in wide grooves would do the same job.
+
+**G8 Nut block**
+
+- Takes care: Tr8 x 2 thread: one right hand, one left hand. Or bore it 10.2 mm and glue in the brass nuts that come with the bought screw.
+
+**G9 Pad washer**
+
+- Could be easier: 0.630 in across, 0.005 in over 5/8 in bar. Make it 5/8 and it’s one countersunk slice.
+
+**G10 Stop ring**
+
+- Could be easier: 0.512 in across, just over 1/2 in bar. The outside touches nothing, so 1/2 in works as it comes.
+
+**G11 Screw**
+
+- Takes care: Drawn without its thread: Tr8 x 2, left hand on one half and right hand on the other. It’s 13 diameters long, so support it.
+- Could be easier: Or join the halves of the bought screw with a 4 mm spigot and turn only the ends, to 5.96 mm.
+
+**G12 Gear hub**
+
+- Has to fit: Check the 24.3 mm circle on the real robot joint before you drill.
+
+**C1 Stack cap**
+
+- Could be easier: Not worth machining. The inside corners are R 0.079 and 1.9 in deep.
+
+**C2 Tray pan**
+
+- Takes care: The floor is 0.118 in thick over 14 x 11.5 in, and 83% of the plate turns into chips. Expect it to bow.
+- Could be easier: Easier: 1/8 in sheet for the floor, with strips screwed on for the rim.
+
+**C3 Blank bar**
+
+- Has to fit: Leave the 3/4 in side as the bar comes on all 16, so the blanks sit level. It’s drawn 0.748.
+
+**C4 Tray rod**
+
+- Takes care: M4 thread in one end, a long lead on the other. All 44 take 16-1/2 ft of rod.
+
+**C5 Tray handle**
+
+- Could be easier: The two inside corners are drawn square. Leave your cutter’s radius.
+
+**C6 Front runner**
+
+- Could be easier: Make it 1.000 x 1.500 in and it’s standard bar with only the step to mill. It’s drawn 1.024 x 1.598.
+
+**C7 Back runner**
+
+- Could be easier: Same trim as the front runner.
+
+**C8 End stop**
+
+- Could be easier: Leave the 3/8 in thickness as the bar comes. It’s drawn 0.354.
+
+**C9 Latch pin**
+
+- Has to fit: The end is 9.96 mm, so it drops into the 10.06 mm holes.
+
+**C10 Splash wall**
+
+- Has to fit: Three 5.5 mm holes for M5 screws.
+
+**C11 Flip base**
+
+- Takes care: The uprights are 0.394 in thick and 2.3 in tall, and 83% of the block turns into chips.
+- Has to fit: Bore both bushing holes, 12 mm, in one pass so they line up.
+- Could be easier: Easier in three pieces: a 1/2 in plate with two uprights screwed on from below.
+
+**C12 Flip shoe**
+
+- Takes care: Drill the 4 mm pin hole with the shaft in place.
+
+**C13 Flip shaft**
+
+- Has to fit: Runs in two 10 mm bronze bushings. It’s drawn 9.96 mm.

@@ -1,0 +1,74 @@
+# Battery vise cell
+
+Two Kurt DX6 vises that clamp themselves on battery power, a radio gripper that rides in the tool carousel, and the G-code to load, flip and unload parts on a Haas VF-4SS. No air line or cable runs into the enclosure: the vises and the gripper run on batteries and take their orders by radio.
+
+![The table with both vises, the trays, the flip shoe and the gripper setting a part into vise 1](docs/img/cell.jpg)
+
+**Status: designed and simulated, not built.** No part has been cut, nothing has been wired, and none of the code has run on a real board or a real machine. If you build some of it, please open an issue and say what was wrong.
+
+[Look around in 3D](https://claude.ai/artifact/PVu9YRQqBryYun8jJcrXEu): play back a run, open up the drive and the gripper, turn and section all 35 machined parts.
+
+## How it works
+
+1. Blanks sit in a tray on the right, stacked under caps that keep the chips off.
+2. A chip fan blows the vises clean. Then the gripper comes out of the carousel, takes a blank and sets it in vise 1 for Op 1.
+3. The gripper turns the part over on a spring-back shoe between the vises and sets it in vise 2 for Op 2.
+4. Finished parts go into a tray on the left. Both trays slide out of the side windows.
+
+The Haas sends each order with three M-code relays to a box on the outside of the enclosure. The box passes it on by radio and closes the finish signal only when the vise or the gripper says the move is done. Each vise has a switch in its moving jaw that feels whether the jaw is really on a part. Torque alone never counts as clamped.
+
+| | |
+|---|---|
+| ![Vise drive with its housing drawn clear](docs/img/drive.jpg) | ![Gripper in its CAT40 holder with its housing drawn clear](docs/img/gripper.jpg) |
+| **Vise drive.** A robot joint turns the vise screw. 20 in-lb to 25 ft-lb. Two clamp screws hold it on the front of the vise. | **Gripper.** A smaller joint, a left and right screw and two fingers, in a CAT40 end mill holder. Sized for parts up to 10 lb. |
+
+## Numbers
+
+| | | Where it comes from |
+|---|---|---|
+| Part, as drawn | 4 x 6 x 1.5 in blank, 10 lb at most | trays, caps and flip shoe are drawn for this blank |
+| Gripper range | 3.6 to 5.1 in wide, or 2.65 to 4.1 in with the fingers in the inner holes | drawing |
+| Handling time | about 2.7 minutes a part, without cutting | simulated |
+| Order to clamped | about 6 seconds | simulated |
+| Clamps on one charge | about 1,090 at 15 ft-lb | estimated |
+| Grip | 106 lb a side | calculated |
+| Gripper with its holder | 12.5 in below the gage line, 8.8 lb | drawing |
+| Things to buy | about $2,140, plus metal and the Haas kits | shop prices and estimates, December 2026 |
+
+## What's here
+
+| Folder | What's in it |
+|---|---|
+| [`docs`](docs) | [Install manual](docs/manual.md), [build list](docs/build-list.md), [parts to make with material and stock](docs/parts-and-stock.md) |
+| [`step`](step) | STEP files of the 35 parts to make, and three assemblies |
+| [`gcode`](gcode) | The pick-and-place programs, with macros and without |
+| [`firmware`](firmware) | Arduino programs for the vise drives, the gripper and the relay box, with tests that run on a PC |
+| [`web`](web) | The 3D page |
+| [`cad`](cad) | The Python scripts that draw all of it, check it for collisions and run the G-code on a simulated mill |
+
+## Where to start
+
+1. Read [Check these first](docs/manual.md#check-these-first). Seven things about your machine decide whether this fits.
+2. Look through the [parts to make](docs/parts-and-stock.md).
+3. Buy the rows marked **first** in the [build list](docs/build-list.md), about $544, and do the [bench test](firmware/README.md#bench-test-with-no-vise-and-no-machine). It shows whether the idea holds up before you cut metal.
+
+## Not settled yet
+
+- The vise drives stick out 4.5 in past the front of the vises. Measure your door clearance before you cut the housings.
+- The joint maker's drawings don't label the hole angles. Check them on the part, along with the 24.3 mm circle on the gripper's joint.
+- The battery shop doesn't list the size of its pack. Measure it before you cut the bays.
+- Nobody knows yet how long the gripper runs on a charge.
+- The radio link is encrypted with your own key, but nobody has tried to break into it.
+- Coolant and chips are guessed at. Seals are drawn, not tested.
+
+## Safety
+
+This moves vises and a 9 lb tool by itself, inside a machine that can kill you. The door interlock and E-STOP keep you safe. The relay box, the sensors and this code don't, and they aren't safety devices. Keep the door closed while it runs, never spin the gripper, lock out the main breaker before you open the control cabinet, and treat the lithium packs with respect. Prove everything out in single block with rapids at 5%.
+
+You build and run this at your own risk.
+
+## License
+
+[MIT](LICENSE), for the drawings, the code and the documents. Use it, change it and sell it. Just keep the license notice with it.
+
+Haas, Kurt, DAMIAO, M5Stack, Waveshare and the other names here belong to their owners. This project has no connection to any of them.

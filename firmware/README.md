@@ -1,0 +1,114 @@
+# Program for the vise drives, the gripper and the relay box
+
+Version 3.2, December 19, 2026. Two Arduino sketches:
+
+| Folder | Goes in | Board |
+|---|---|---|
+| `drive` | each vise drive, and the gripper | M5Stack ATOM Lite on its CAN base (A103) |
+| `relay_box` | the box at the Haas | Waveshare ESP32-S3-POE-ETH-8DI-8RO, 8 inputs and 8 relays |
+
+Load the same version on every board. Boards with different versions ignore each other.
+
+**It has never run on the real boards.** It compiles against stand-ins for the board libraries, and the logic runs against a simulated joint, vise, sensor, gripper, radio and Haas. Expect to fix small things on the first day, and do the bench test below before it goes near a machine.
+
+Changed since 3.1: it won't compile until you pick your own key and password. Nothing else.
+
+## Load it
+
+1. Install the Arduino IDE. In Boards Manager install "esp32 by Espressif Systems", version 3.
+2. Open `config.h`. Pick your own `CELL_KEY` (exactly 16 characters) and `PHONE_PASS`. Both folders need the same `config.h`.
+3. Open `drive/drive.ino`. Set `THIS_UNIT` near the top to `VISE1`, `VISE2` or `GRIPPER`. Board: M5Atom (some versions call it M5Stack-ATOM). Plug in the USB cable and press Upload. Do this before the board goes into the housing, because the USB plug doesn't fit in there. Never have the USB cable and the battery connected at the same time.
+4. Open `relay_box/relay_box.ino`. Set `UNITS_IN_USE` to what you have built. Board: ESP32S3 Dev Module, "USB CDC On Boot" enabled, flash size 16 MB. Upload.
+
+## Bench test, with no vise and no machine
+
+You need one joint, one battery, one drive board, the power switch, the converter and the relay box.
+
+| From | To |
+|---|---|
+| battery +, through the 15 A fuse | power switch VIN, and the converter's input |
+| battery - | power switch GND, and the converter's ground |
+| power switch VOUT and GND | the joint's red and black |
+| joint CAN H and CAN L | H and L on the CAN base, with a 120 ohm resistor across them |
+| Grove plug red and black | the converter's 5 V output and ground |
+| Grove plug yellow | CTRL on the power switch, through 1k |
+| Grove plug white | battery + through 100k, and ground through 10k and 100 nF. The push button connects this wire to ground |
+| pin G33 on the CAN base | one wire of the clamp sensor, and 3V3 through 3.3k. The sensor's other wire goes to ground. Vises only |
+
+Clamp the joint down firmly. Keep hands and sleeves away from the hub whenever it has power.
+
+With the joint unplugged, load the program, then open the Serial Monitor at 115200 baud. The controller needs 5 V to talk, so use the USB cable with the battery off for this first look. After that, use the phone page through the relay box while it runs on the battery.
+
+1. **Battery reading.** It should match a meter within 0.3 V. If not, change `BATTERY_TRIM` in `drive.ino`.
+2. **Clamp sensor.** Press the pin with a finger. The page has to change from "is off" to "feels a part". To test without a sensor, set "Clamp sensor" to 0, and set it back to 1 before real parts.
+3. **Direction.** Press Nudge in. Looking at the back of the joint, the hub should turn clockwise. If it turns the other way, set Closing direction to -1.
+4. **Stop.** Press Learn part with nothing in the hub, then pull the CAN plug while it turns. It has to stop at once. If it doesn't, go no further and open an issue.
+5. **Torque.** Put a short piece of 3/4 in hex bar in the hub with a torque wrench on it, and the wrench handle against something solid. Never hold it by hand. Set Clamp sensor to 0 for this test.
+   - Set 10 ft-lb, press Learn part, and write down what the wrench says and what the page says. Do it again at 25 ft-lb.
+   - Torque correction = (wrench at 25 - wrench at 10) / (page at 25 - page at 10)
+   - Drag in the joint, in Nm = 1.356 x (page at 10 - wrench at 10 / correction)
+   - Type both in and check once more at 15 ft-lb.
+   - For light clamps check again at 40 in-lb with an inch-pound wrench. The drag number matters most down there. Adjust it until the wrench agrees.
+6. **Power cut.** Nudge it, wait 5 seconds, take the battery off and put it back, then press Open. If it says every time that it doesn't know where the jaws are, something is wrong.
+7. **Range.** Put the controller inside a closed metal box with a 1.1 in hole, at the distance it will have in the machine. The phone page should still call the signal good or fair.
+
+## The clamp sensor
+
+Before a clamp the sensor must be off, and after a clamp it must be on. Anything else is a fault, and the Haas gets no finish signal. While the vise is clamped the drive looks at it about twice a second. If it lets go, the "vise is clamped" relay opens and the box beeps. The sensor says the jaw is touching a part. The torque setting says how hard. You need both.
+
+## The gripper
+
+Same board, same program, with `THIS_UNIT` set to `GRIPPER`.
+
+1. With nothing in the jaws, press Find zero. The jaws close until both nuts meet the stop ring, then park. Do this once, and again whenever the page says it doesn't know where the jaws are.
+2. Fully closed is 3.563 in with the fingers in the outer holes and 2.618 in with the inner ones. Type the one you use into "Fully closed". The other widths on the page depend on it.
+3. Opens to: the part's width plus about 0.4 in. Smallest part: the width minus about 0.15 in.
+4. A grip of 106 lb a side is worked out, not measured. Check it once between the jaws with a small load cell or a spring scale, and correct it with Torque correction.
+
+It stays shut without power. It only lets go when the Haas or the phone page tells it to.
+
+## The relay box
+
+Run each pair of wires from the Haas relay's NO and COM screws to an input and DGND on the box. Leave the box's own COM screw empty.
+
+| On the box | Meaning |
+|---|---|
+| Input 1 | go, from the M21 relay (plug TB3-A, screws 1 and 2 at the Haas) |
+| Input 2 | from the M22 relay (plug TB3-A, screws 4 and 5) |
+| Input 3 | from the M25 relay (plug TB2, screws 1 and 2) |
+| Input 6 | OK to open. Not used unless you turn it on in `relay_box.ino` |
+| Input 7 | Manual switch. The phone page can only move things while this is on |
+| Relay 1 | finish signal to the Haas (M-FIN). It is a bare contact. Put no voltage on M-FIN |
+| Relays 2 and 3 | vise 1 is clamped, vise 2 is clamped |
+| Relay 4 | the gripper holds a part |
+| Relay 5 | fault |
+| Relay 6 | battery low, or something stopped answering |
+
+On your phone, join the box's Wi-Fi and open `http://192.168.4.1`.
+
+The box and the drives talk over ESP-NOW, the radio built into the boards. Orders are numbered and checked, so a lost or repeated message can't clamp twice or report the wrong vise. `cell_link.h` has the details.
+
+## Orders from the Haas
+
+| Macro option | No macros | Order |
+|---|---|---|
+| `G65 P8110 C0.` | `M98 P8130` | wiring test. Nothing moves, and the Haas goes on after about a second |
+| `G65 P8110 C1.` | `M98 P8131` | vise 1, clamp |
+| `G65 P8110 C2.` | `M98 P8132` | vise 1, open |
+| `G65 P8110 C3.` | `M98 P8133` | vise 2, clamp |
+| `G65 P8110 C4.` | `M98 P8134` | vise 2, open |
+| `G65 P8110 C5.` | `M98 P8135` | gripper, grip |
+| `G65 P8110 C6.` | `M98 P8136` | gripper, let go |
+| `G65 P8110 C7.` | `M98 P8137` | gripper, close for the carousel |
+
+Run the wiring test first. If the Haas waits instead, the phone page says which wire to look at.
+
+## Tests on a PC
+
+```
+sh test/run.sh          needs g++, takes about a minute
+sh test/run.sh long     many more random moves
+sh test/serve.sh        the phone page with simulated vises behind it, at http://127.0.0.1:8123
+```
+
+What they cover: 91 checks of everyday cycles and 96 kinds of wiring fault, 1,734 stops at every moment of the start of a move, and random moves with RESETs, lost radio, power cuts and joint errors thrown in. The rule they hold it to is that the box never reports "clamped" when the simulated vise is loose or empty, or "holding" when the simulated gripper isn't. The longest run so far was 228,000 random moves without breaking it. Simulated clamps from 20 in-lb to 25 ft-lb land within about 7 in-lb of the setting.

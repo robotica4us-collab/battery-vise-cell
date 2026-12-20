@@ -1,0 +1,55 @@
+# STEP files
+
+The 35 parts to make, one file each in the `machined` folders, and an assembly for each group. Material, smallest stock and finished size of every part are in [PARTS_AND_STOCK.txt](PARTS_AND_STOCK.txt), and with notes for machining in [docs/parts-and-stock.md](../docs/parts-and-stock.md).
+
+Drawn in millimeters. Threads are drawn at the tap drill. Sizes below are in inches unless they say mm. Wires, springs, the cable and the gears are left out of the assemblies. Nothing has been cut yet.
+
+## vise_drive
+
+Make two sets, one for each vise.
+
+| Part | Notes |
+|---|---|
+| B1 to B6 | The drive. B6 is only for charging from a robot. |
+| S1 | Moving jaw with the sensor pocket. 6061 or steel. Ream 8.06 mm for the pin. The pin sits 0.31 in above the step, so the part has to cover that spot. |
+| S2 | Sensor pin, 17-4. 7.96 mm, with a groove for a 6 x 1 mm O-ring. It stands 1.2 mm out of the jaw and moves in flush. |
+| S3 | Cover for the pocket, two M3 flat screws. Seal it with a thin bead of silicone. |
+| S4 | Fixed jaw with the same step. |
+
+The steps hold the part 1 in above the vise bed and leave 0.74 in of grip. Cut them to suit your parts.
+
+The drive is drawn for a Kurt DX6 with the center of its screw 1.448 in above the bottom of the vise. Measure yours.
+
+## gripper
+
+One set.
+
+| Part | Notes |
+|---|---|
+| G1 | Body, 6061. Check the robot joint's six M3 holes (50 mm circle) before you drill. The M8 x 0.5 hole in the top is for the charging socket. |
+| G2, G3 | Gear cover, and the clear cover over the battery. The radio goes through the clear one. |
+| G4 | Shank, 4140, 3/4 in with a flat. Goes in a CAT40 end mill holder. |
+| G5 | Slide, 6061, make 2. |
+| G6 | Finger, 7075, make 2. |
+| G7 | Pad, 4140, make 2. It turns on the thrust bearing. A ball clicks it every half turn. |
+| G8 | Nut block, bronze, make 2. One Tr8 x 2 right hand, one left hand. Or bore it 10.2 mm and glue in the brass nuts that come with the screw. |
+| G9, G10 | Pad washers, and the stop ring. The ring stays loose on the screw. |
+| G11 | Screw, Tr8 x 2, left hand one side and right hand the other, plain in the middle. Cut it on the lathe, or join the halves of a bought one with a 4 mm spigot and retaining compound. Turn the ends to 5.96 mm. |
+| G12 | Gear hub, 6061. Holds the 48-tooth gear on the joint with three M3 on a 24.3 mm circle. Check that circle on the real joint first. |
+
+## trays_and_flip
+
+The right tray and the flip station are in the assembly. The left tray is the same parts turned half round.
+
+| Part | Notes |
+|---|---|
+| C1 | Stack cap, make 8, or 4 if only the blanks get caps. 3D print it in ABS, ASA or PETG. The web in the middle takes the gripper's squeeze. |
+| C2, C3, C4 | Tray pan, the bars the blanks sit on (make 16), the rods round them (make 44). M4 flat screws from below hold the bars and rods. |
+| C5, C9 | Handle, and the pin that locks the tray. |
+| C6, C7, C8 | Front runner, back runner, end stop. Make 2 of each. |
+| C10 | Splash wall, 2 mm sheet, make 2. |
+| C11, C12, C13 | Flip base, the shoe the part turns in, its shaft. The shoe is pinned to the shaft and a light torsion spring turns it back. |
+
+Drawn for 4 x 6 x 1.5 in blanks, three high. Another size changes C1 to C4 and C12.
+
+The files are written by [`cad/make_step.py`](../cad/make_step.py).
