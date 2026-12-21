@@ -1,0 +1,18 @@
+Local ID,Description,Single lock trial,One drive,Two drives,Source or process,Specification,Status 21 Dec 2026,Reference
+K01,Upper guide,1,2,4,Turn and finish bore in house,17-4 PH candidate with tested surface pair,Material and wear treatment open,
+K02,Lower cup,1,2,4,Turn then slot and cross drill,6061-T6 trial,Validate bond heat path wall and thermal expansion,
+K03,Shouldered stop,1,2,4,Turn and finish pin in house,Tough stainless or hardened steel trial,Check guide wear and 2.65 engagement under load,
+K04,Link,1,2,4,Turn and cross drill,Steel trial,Measure actual plunger attachment first,
+B01,Solenoid including plunger,1,2,4,NSF Controls SDT1020L,38 AWG 62.6 ohm 12 V candidate,Quote and minimum hot curve required. Already allowed in Rev F,https://nsfcontrols.co.uk/wp-content/uploads/SDT-1020L-REV02.25.pdf
+B02,Cross pin,1,2,4,Accu HDP-1-5-6-A1,DIN 7 A1 1.5 x 6 mm,Catalog match. Verify fit and retention,https://www.accu.co.uk/dowel-pins/72549-HDP-1-5-6-A1
+B03,Compression spring,1,2,4,Gutekunst VD-005,1.4310 wire 0.20 mm,Business listing at EUR 4.85 for one. Measure working loads,https://www.federnshop.com/en/products/compression_springs/vd-005.html
+B04,Static gland seal,1,2,4,The O-Ring Store V1.00X012,FKM 12 x 1 mm,"Listing found. Check minimum, compound and coolant",https://www.theoringstore.com/store/index.php?main_page=product_info&products_id=2988
+B05,Internal retaining ring,1,2,4,Rotor Clip DHO-16,16 mm housing. Ask for stainless variant,"Verify suffix, groove and extraction access. Quote",https://www.rotorclip.com/product/dho-16/
+B06,Instrument flex and optical interface,1,2,4,Custom development,Geometry allowance 2.76 x 0.15 mm trunk,"Needs layout, terminations and independent fault analysis",
+B07,Reflective sensor,2,4,8,Vishay VCNT2020,2.5 x 2.0 x 0.8 mm,DigiKey listing. Dry evaluation only. Replaces earlier optical trial option,https://www.digikey.com/en/products/detail/vishay-semiconductor-opto-division/VCNT2020/7560297
+B08,Harness housing,1,2,4,JST GHR-06V-S,GH six positions 1.25 mm,Bench candidate. Verify envelope and keying,https://www.digikey.com/en/products/detail/jst-sales-america-inc/GHR-06V-S/807818
+B09,Crimp contact,6,12,24,JST SSHL-002T-P0.2,Check wire size and insulation,Specify genuine tooling or prefabricated leads,https://www.digikey.com/en/products/detail/jst-sales-america-inc/SSHL-002T-P0-2/807828
+B10,Fixed PCB header,1,2,4,JST BM06B-GHS-TBT,Top entry mate,PCB and reachable service location open,https://www.digikey.com/en/products/detail/jst-sales-america-inc/BM06B-GHS-TBT/807804
+U01,Terminated six-way tail,1,2,4,Custom harness operation,Route and strain relief open,Assembly allowance uses B08 and B09. No extra duplicates,https://www.jst-mfg.com/product/pdf/eng/eGH.pdf
+U02,Moving tip protection,1,2,4,Design unresolved,Evaluate low-drag exclusion and drainage,Functional allowance only. Repeat drag tests,
+U03,Cup and coil retention,1,2,4,Joint design unresolved,Qualify positive retention and thermal path,Allowance only. Mock-up bond is unqualified,

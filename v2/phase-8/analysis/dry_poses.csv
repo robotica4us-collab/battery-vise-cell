@@ -1,0 +1,12 @@
+Pose,Plate mm,L down mm,R down mm,Lift mm,Parts,Pairs,Largest overlap mm3
+Home,0,0,0,0,13,78,0
+H seated,0,0,0,0,14,91,0
+Left only down,0,3.2,0,0,15,105,0
+Right only down,0,0,3.2,0,15,105,0
+Both down,0,3.2,3.2,0,16,120,0
+Against H,6.5,3.2,3.2,0,16,120,0
+Left under plate,6.5,2.65,3.2,0,15,105,0
+Both under plate,6.5,2.65,2.65,0,14,91,0
+Open,11,2.65,2.65,0,13,78,0
+Raised,11,2.65,2.65,15,13,78,0
+Home again,0,0,0,0,13,78,0

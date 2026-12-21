@@ -1,0 +1,12 @@
+Condition,Guide X,Lift of plate mm,Pin drop mm,Overlap mm3
+guide withdrawal envelope,-58.0,0,2.65,0
+guide withdrawal envelope,58.0,0,2.65,0
+slide at +11 and followers raised,,0,2.65,0
+slide at +11 and followers raised,,0.2,2.45,0
+slide at +11 and followers raised,,0.4,2.25,0
+slide at +11 and followers raised,,0.8,1.85,0
+slide at +11 and followers raised,,2.5,0.15,0
+slide at +11 and followers raised,,3.0,0.0,0
+slide at +11 and followers raised,,8.0,0.0,0
+slide at +11 and followers raised,,12.0,0.0,0
+slide at +11 and followers raised,,20.0,0.0,0
