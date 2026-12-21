@@ -1,0 +1,29 @@
+Scenario,Side,Slide X,Lift Z,Overlap mm3,Geometric result
+raised pin,L,0.5,0,0.90237,blocked
+head lift,L,0,0.5,7.129689,blocked
+no stud follower up,L,9,7.7,0.078965,blocked
+no stud follower jam,L,0,0,0,clear
+early free,L,10,2,0.0,clear
+reversed dx -1 dy -1,L,,12,125.7856,blocked
+reversed dx -1 dy 0,L,,12,125.7856,blocked
+reversed dx -1 dy 1,L,,12,125.7856,blocked
+reversed dx 0 dy -1,L,,12,125.7856,blocked
+reversed dx 0 dy 0,L,,12,125.7856,blocked
+reversed dx 0 dy 1,L,,12,125.7856,blocked
+reversed dx 1 dy -1,L,,12,125.7856,blocked
+reversed dx 1 dy 0,L,,12,125.7856,blocked
+reversed dx 1 dy 1,L,,12,125.7856,blocked
+raised pin,R,0.5,0,0.90237,blocked
+head lift,R,0,0.5,7.129689,blocked
+no stud follower up,R,9,7.7,0.078965,blocked
+no stud follower jam,R,0,0,0,clear
+early free,R,10,2,0.0,clear
+reversed dx -1 dy -1,R,,12,125.7856,blocked
+reversed dx -1 dy 0,R,,12,125.7856,blocked
+reversed dx -1 dy 1,R,,12,125.7856,blocked
+reversed dx 0 dy -1,R,,12,125.7856,blocked
+reversed dx 0 dy 0,R,,12,125.7856,blocked
+reversed dx 0 dy 1,R,,12,125.7856,blocked
+reversed dx 1 dy -1,R,,12,125.7856,blocked
+reversed dx 1 dy 0,R,,12,125.7856,blocked
+reversed dx 1 dy 1,R,,12,125.7856,blocked

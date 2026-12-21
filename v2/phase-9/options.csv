@@ -1,0 +1,8 @@
+Actuator operating point,Source key,W per coil nominal,Pair A from 5 V at 75 percent conversion,Relative to 2.5 A trial ceiling,Finding
+SDT1020L 38 AWG 12 V,NSF,2.300319,1.628677,within,No qualified pickup. Cold load fits current screen at 20 C
+SDT1020L 38 AWG 17 V,NSF,4.616613,2.864034,above,50 percent winding point. New regulator needed
+SDT1020L 35 AWG 12 V,NSF,9.230769,5.324917,above,25 percent winding point. Current too high
+S-10-38 C,EMO,2,1.468507,within,0.29 N at 2.5 mm. Longer body
+S-10-38 I,EMO,4,2.535173,above,0.52 N at 2.5 mm. Longer body
+S-10-38 L,EMO,8,4.668507,above,Higher power. Longer body
+S-10-38 P,EMO,20,11.068507,above,Higher power. Longer body

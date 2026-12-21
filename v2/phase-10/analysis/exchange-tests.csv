@@ -1,0 +1,958 @@
+Index,Observation,Challenge,Result,Fault,Motion or completion
+0,request,missing at_home,rejected,latched,none
+0,request,missing dry,rejected,latched,none
+0,request,missing engaged_left,rejected,latched,none
+0,request,missing engaged_right,rejected,latched,none
+0,request,missing guard_closed,rejected,latched,none
+0,request,missing independent_inhibit,rejected,latched,none
+0,request,missing left_stud,rejected,latched,none
+0,request,missing logic_good,rejected,latched,none
+0,request,missing machine_stopped,rejected,latched,none
+0,request,missing no_motion_request,rejected,latched,none
+0,request,missing right_stud,rejected,latched,none
+0,request,missing seated,rejected,latched,none
+0,request,missing sensors_fresh,rejected,latched,none
+0,request,missing sufficient_reserve,rejected,latched,none
+0,request,missing work_retained,rejected,latched,none
+0,request,injected timeout,rejected,latched,none
+0,request,injected reset,rejected,latched,none
+0,request,injected comms_lost,rejected,latched,none
+0,request,injected retry,rejected,latched,none
+0,request,injected restart,rejected,latched,none
+0,request,injected finish,rejected,latched,none
+0,request,injected wrong_pack,rejected,latched,none
+0,request,injected motor_current,rejected,latched,none
+0,request,injected voltage_uncertain,rejected,latched,none
+0,request,injected wrong_job,rejected,latched,none
+0,request,injected low_reserve,rejected,latched,none
+0,request,injected travel_invalid,rejected,latched,none
+0,request,injected conflicting intermediate_slide,rejected,latched,none
+0,request,injected conflicting fully_aligned,rejected,latched,none
+0,request,injected conflicting left_head_gone,rejected,latched,none
+0,request,injected conflicting right_head_gone,rejected,latched,none
+0,request,injected conflicting followers_raised,rejected,latched,none
+0,request,injected conflicting clear_left,rejected,latched,none
+0,request,injected conflicting touch_left,rejected,latched,none
+0,request,injected conflicting clear_right,rejected,latched,none
+0,request,injected conflicting touch_right,rejected,latched,none
+0,request,wrong sequence 1,rejected,latched,none
+0,request,wrong sequence 2,rejected,latched,none
+0,request,wrong sequence 3,rejected,latched,none
+0,request,wrong sequence 4,rejected,latched,none
+0,request,wrong sequence 5,rejected,latched,none
+0,request,wrong sequence 6,rejected,latched,none
+0,request,wrong sequence 7,rejected,latched,none
+0,request,wrong sequence 8,rejected,latched,none
+0,request,wrong sequence 9,rejected,latched,none
+0,request,wrong sequence 10,rejected,latched,none
+0,request,wrong sequence 11,rejected,latched,none
+0,request,wrong sequence 12,rejected,latched,none
+0,request,wrong sequence 13,rejected,latched,none
+0,request,wrong sequence 14,rejected,latched,none
+0,request,wrong sequence 15,rejected,latched,none
+1,inhibit,missing at_home,rejected,latched,none
+1,inhibit,missing bus_safe,rejected,latched,none
+1,inhibit,missing dry,rejected,latched,none
+1,inhibit,missing engaged_left,rejected,latched,none
+1,inhibit,missing engaged_right,rejected,latched,none
+1,inhibit,missing guard_closed,rejected,latched,none
+1,inhibit,missing independent_inhibit,rejected,latched,none
+1,inhibit,missing left_stud,rejected,latched,none
+1,inhibit,missing logic_good,rejected,latched,none
+1,inhibit,missing machine_stopped,rejected,latched,none
+1,inhibit,missing motor_isolated,rejected,latched,none
+1,inhibit,missing no_motion_request,rejected,latched,none
+1,inhibit,missing precharge_isolated,rejected,latched,none
+1,inhibit,missing reverse_blocked,rejected,latched,none
+1,inhibit,missing right_stud,rejected,latched,none
+1,inhibit,missing seated,rejected,latched,none
+1,inhibit,missing sensors_fresh,rejected,latched,none
+1,inhibit,missing sufficient_reserve,rejected,latched,none
+1,inhibit,missing work_retained,rejected,latched,none
+1,inhibit,injected timeout,rejected,latched,none
+1,inhibit,injected reset,rejected,latched,none
+1,inhibit,injected comms_lost,rejected,latched,none
+1,inhibit,injected retry,rejected,latched,none
+1,inhibit,injected restart,rejected,latched,none
+1,inhibit,injected finish,rejected,latched,none
+1,inhibit,injected wrong_pack,rejected,latched,none
+1,inhibit,injected motor_current,rejected,latched,none
+1,inhibit,injected voltage_uncertain,rejected,latched,none
+1,inhibit,injected wrong_job,rejected,latched,none
+1,inhibit,injected low_reserve,rejected,latched,none
+1,inhibit,injected travel_invalid,rejected,latched,none
+1,inhibit,injected conflicting intermediate_slide,rejected,latched,none
+1,inhibit,injected conflicting fully_aligned,rejected,latched,none
+1,inhibit,injected conflicting left_head_gone,rejected,latched,none
+1,inhibit,injected conflicting right_head_gone,rejected,latched,none
+1,inhibit,injected conflicting followers_raised,rejected,latched,none
+1,inhibit,injected conflicting clear_left,rejected,latched,none
+1,inhibit,injected conflicting touch_left,rejected,latched,none
+1,inhibit,injected conflicting clear_right,rejected,latched,none
+1,inhibit,injected conflicting touch_right,rejected,latched,none
+1,inhibit,wrong sequence 0,rejected,latched,none
+1,inhibit,wrong sequence 2,rejected,latched,none
+1,inhibit,wrong sequence 3,rejected,latched,none
+1,inhibit,wrong sequence 4,rejected,latched,none
+1,inhibit,wrong sequence 5,rejected,latched,none
+1,inhibit,wrong sequence 6,rejected,latched,none
+1,inhibit,wrong sequence 7,rejected,latched,none
+1,inhibit,wrong sequence 8,rejected,latched,none
+1,inhibit,wrong sequence 9,rejected,latched,none
+1,inhibit,wrong sequence 10,rejected,latched,none
+1,inhibit,wrong sequence 11,rejected,latched,none
+1,inhibit,wrong sequence 12,rejected,latched,none
+1,inhibit,wrong sequence 13,rejected,latched,none
+1,inhibit,wrong sequence 14,rejected,latched,none
+1,inhibit,wrong sequence 15,rejected,latched,none
+2,transfer,missing at_home,rejected,latched,none
+2,transfer,missing backup_active,rejected,latched,none
+2,transfer,missing bus_safe,rejected,latched,none
+2,transfer,missing dry,rejected,latched,none
+2,transfer,missing engaged_left,rejected,latched,none
+2,transfer,missing engaged_right,rejected,latched,none
+2,transfer,missing guard_closed,rejected,latched,none
+2,transfer,missing independent_inhibit,rejected,latched,none
+2,transfer,missing left_stud,rejected,latched,none
+2,transfer,missing logic_good,rejected,latched,none
+2,transfer,missing machine_stopped,rejected,latched,none
+2,transfer,missing motor_isolated,rejected,latched,none
+2,transfer,missing no_motion_request,rejected,latched,none
+2,transfer,missing precharge_isolated,rejected,latched,none
+2,transfer,missing reserve_ok,rejected,latched,none
+2,transfer,missing reverse_blocked,rejected,latched,none
+2,transfer,missing right_stud,rejected,latched,none
+2,transfer,missing seated,rejected,latched,none
+2,transfer,missing sensors_fresh,rejected,latched,none
+2,transfer,missing work_retained,rejected,latched,none
+2,transfer,injected timeout,rejected,latched,none
+2,transfer,injected reset,rejected,latched,none
+2,transfer,injected comms_lost,rejected,latched,none
+2,transfer,injected retry,rejected,latched,none
+2,transfer,injected restart,rejected,latched,none
+2,transfer,injected finish,rejected,latched,none
+2,transfer,injected wrong_pack,rejected,latched,none
+2,transfer,injected motor_current,rejected,latched,none
+2,transfer,injected voltage_uncertain,rejected,latched,none
+2,transfer,injected wrong_job,rejected,latched,none
+2,transfer,injected low_reserve,rejected,latched,none
+2,transfer,injected travel_invalid,rejected,latched,none
+2,transfer,injected conflicting intermediate_slide,rejected,latched,none
+2,transfer,injected conflicting fully_aligned,rejected,latched,none
+2,transfer,injected conflicting left_head_gone,rejected,latched,none
+2,transfer,injected conflicting right_head_gone,rejected,latched,none
+2,transfer,injected conflicting followers_raised,rejected,latched,none
+2,transfer,injected conflicting clear_left,rejected,latched,none
+2,transfer,injected conflicting touch_left,rejected,latched,none
+2,transfer,injected conflicting clear_right,rejected,latched,none
+2,transfer,injected conflicting touch_right,rejected,latched,none
+2,transfer,wrong sequence 0,rejected,latched,none
+2,transfer,wrong sequence 1,rejected,latched,none
+2,transfer,wrong sequence 3,rejected,latched,none
+2,transfer,wrong sequence 4,rejected,latched,none
+2,transfer,wrong sequence 5,rejected,latched,none
+2,transfer,wrong sequence 6,rejected,latched,none
+2,transfer,wrong sequence 7,rejected,latched,none
+2,transfer,wrong sequence 8,rejected,latched,none
+2,transfer,wrong sequence 9,rejected,latched,none
+2,transfer,wrong sequence 10,rejected,latched,none
+2,transfer,wrong sequence 11,rejected,latched,none
+2,transfer,wrong sequence 12,rejected,latched,none
+2,transfer,wrong sequence 13,rejected,latched,none
+2,transfer,wrong sequence 14,rejected,latched,none
+2,transfer,wrong sequence 15,rejected,latched,none
+3,prove dead while seated,missing at_home,rejected,latched,none
+3,prove dead while seated,missing backup_active,rejected,latched,none
+3,prove dead while seated,missing bus_safe,rejected,latched,none
+3,prove dead while seated,missing dry,rejected,latched,none
+3,prove dead while seated,missing engaged_left,rejected,latched,none
+3,prove dead while seated,missing engaged_right,rejected,latched,none
+3,prove dead while seated,missing guard_closed,rejected,latched,none
+3,prove dead while seated,missing independent_inhibit,rejected,latched,none
+3,prove dead while seated,missing left_stud,rejected,latched,none
+3,prove dead while seated,missing logic_good,rejected,latched,none
+3,prove dead while seated,missing machine_stopped,rejected,latched,none
+3,prove dead while seated,missing motor_isolated,rejected,latched,none
+3,prove dead while seated,missing no_load,rejected,latched,none
+3,prove dead while seated,missing no_motion_request,rejected,latched,none
+3,prove dead while seated,missing output_dead,rejected,latched,none
+3,prove dead while seated,missing pilot_open,rejected,latched,none
+3,prove dead while seated,missing precharge_isolated,rejected,latched,none
+3,prove dead while seated,missing reserve_ok,rejected,latched,none
+3,prove dead while seated,missing reverse_blocked,rejected,latched,none
+3,prove dead while seated,missing right_stud,rejected,latched,none
+3,prove dead while seated,missing seated,rejected,latched,none
+3,prove dead while seated,missing sensors_fresh,rejected,latched,none
+3,prove dead while seated,missing work_retained,rejected,latched,none
+3,prove dead while seated,injected timeout,rejected,latched,none
+3,prove dead while seated,injected reset,rejected,latched,none
+3,prove dead while seated,injected comms_lost,rejected,latched,none
+3,prove dead while seated,injected retry,rejected,latched,none
+3,prove dead while seated,injected restart,rejected,latched,none
+3,prove dead while seated,injected finish,rejected,latched,none
+3,prove dead while seated,injected wrong_pack,rejected,latched,none
+3,prove dead while seated,injected motor_current,rejected,latched,none
+3,prove dead while seated,injected voltage_uncertain,rejected,latched,none
+3,prove dead while seated,injected wrong_job,rejected,latched,none
+3,prove dead while seated,injected low_reserve,rejected,latched,none
+3,prove dead while seated,injected travel_invalid,rejected,latched,none
+3,prove dead while seated,injected conflicting pilot_valid,rejected,latched,none
+3,prove dead while seated,injected conflicting intermediate_slide,rejected,latched,none
+3,prove dead while seated,injected conflicting fully_aligned,rejected,latched,none
+3,prove dead while seated,injected conflicting left_head_gone,rejected,latched,none
+3,prove dead while seated,injected conflicting right_head_gone,rejected,latched,none
+3,prove dead while seated,injected conflicting followers_raised,rejected,latched,none
+3,prove dead while seated,injected conflicting clear_left,rejected,latched,none
+3,prove dead while seated,injected conflicting touch_left,rejected,latched,none
+3,prove dead while seated,injected conflicting clear_right,rejected,latched,none
+3,prove dead while seated,injected conflicting touch_right,rejected,latched,none
+3,prove dead while seated,wrong sequence 0,rejected,latched,none
+3,prove dead while seated,wrong sequence 1,rejected,latched,none
+3,prove dead while seated,wrong sequence 2,rejected,latched,none
+3,prove dead while seated,wrong sequence 4,rejected,latched,none
+3,prove dead while seated,wrong sequence 5,rejected,latched,none
+3,prove dead while seated,wrong sequence 6,rejected,latched,none
+3,prove dead while seated,wrong sequence 7,rejected,latched,none
+3,prove dead while seated,wrong sequence 8,rejected,latched,none
+3,prove dead while seated,wrong sequence 9,rejected,latched,none
+3,prove dead while seated,wrong sequence 10,rejected,latched,none
+3,prove dead while seated,wrong sequence 11,rejected,latched,none
+3,prove dead while seated,wrong sequence 12,rejected,latched,none
+3,prove dead while seated,wrong sequence 13,rejected,latched,none
+3,prove dead while seated,wrong sequence 14,rejected,latched,none
+3,prove dead while seated,wrong sequence 15,rejected,latched,none
+4,verify withdrawn,missing access_controlled,rejected,latched,none
+4,verify withdrawn,missing at_home,rejected,latched,none
+4,verify withdrawn,missing backup_active,rejected,latched,none
+4,verify withdrawn,missing bus_safe,rejected,latched,none
+4,verify withdrawn,missing clear_left,rejected,latched,none
+4,verify withdrawn,missing clear_right,rejected,latched,none
+4,verify withdrawn,missing dry,rejected,latched,none
+4,verify withdrawn,missing independent_inhibit,rejected,latched,none
+4,verify withdrawn,missing left_stud,rejected,latched,none
+4,verify withdrawn,missing logic_good,rejected,latched,none
+4,verify withdrawn,missing machine_stopped,rejected,latched,none
+4,verify withdrawn,missing motor_isolated,rejected,latched,none
+4,verify withdrawn,missing no_load,rejected,latched,none
+4,verify withdrawn,missing no_motion_request,rejected,latched,none
+4,verify withdrawn,missing output_dead,rejected,latched,none
+4,verify withdrawn,missing pilot_open,rejected,latched,none
+4,verify withdrawn,missing precharge_isolated,rejected,latched,none
+4,verify withdrawn,missing reserve_ok,rejected,latched,none
+4,verify withdrawn,missing reverse_blocked,rejected,latched,none
+4,verify withdrawn,missing right_stud,rejected,latched,none
+4,verify withdrawn,missing seated,rejected,latched,none
+4,verify withdrawn,missing sensors_fresh,rejected,latched,none
+4,verify withdrawn,missing support_present,rejected,latched,none
+4,verify withdrawn,missing work_retained,rejected,latched,none
+4,verify withdrawn,injected timeout,rejected,latched,none
+4,verify withdrawn,injected reset,rejected,latched,none
+4,verify withdrawn,injected comms_lost,rejected,latched,none
+4,verify withdrawn,injected retry,rejected,latched,none
+4,verify withdrawn,injected restart,rejected,latched,none
+4,verify withdrawn,injected finish,rejected,latched,none
+4,verify withdrawn,injected wrong_pack,rejected,latched,none
+4,verify withdrawn,injected motor_current,rejected,latched,none
+4,verify withdrawn,injected voltage_uncertain,rejected,latched,none
+4,verify withdrawn,injected wrong_job,rejected,latched,none
+4,verify withdrawn,injected low_reserve,rejected,latched,none
+4,verify withdrawn,injected travel_invalid,rejected,latched,none
+4,verify withdrawn,injected conflicting pilot_valid,rejected,latched,none
+4,verify withdrawn,injected conflicting intermediate_slide,rejected,latched,none
+4,verify withdrawn,injected conflicting fully_aligned,rejected,latched,none
+4,verify withdrawn,injected conflicting left_head_gone,rejected,latched,none
+4,verify withdrawn,injected conflicting right_head_gone,rejected,latched,none
+4,verify withdrawn,injected conflicting followers_raised,rejected,latched,none
+4,verify withdrawn,injected conflicting engaged_left,rejected,latched,none
+4,verify withdrawn,injected conflicting touch_left,rejected,latched,none
+4,verify withdrawn,injected conflicting engaged_right,rejected,latched,none
+4,verify withdrawn,injected conflicting touch_right,rejected,latched,none
+4,verify withdrawn,wrong sequence 0,rejected,latched,none
+4,verify withdrawn,wrong sequence 1,rejected,latched,none
+4,verify withdrawn,wrong sequence 2,rejected,latched,none
+4,verify withdrawn,wrong sequence 3,rejected,latched,none
+4,verify withdrawn,wrong sequence 5,rejected,latched,none
+4,verify withdrawn,wrong sequence 6,rejected,latched,none
+4,verify withdrawn,wrong sequence 7,rejected,latched,none
+4,verify withdrawn,wrong sequence 8,rejected,latched,none
+4,verify withdrawn,wrong sequence 9,rejected,latched,none
+4,verify withdrawn,wrong sequence 10,rejected,latched,none
+4,verify withdrawn,wrong sequence 11,rejected,latched,none
+4,verify withdrawn,wrong sequence 12,rejected,latched,none
+4,verify withdrawn,wrong sequence 13,rejected,latched,none
+4,verify withdrawn,wrong sequence 14,rejected,latched,none
+4,verify withdrawn,wrong sequence 15,rejected,latched,none
+5,verify slide at 6.50,missing access_controlled,rejected,latched,none
+5,verify slide at 6.50,missing backup_active,rejected,latched,none
+5,verify slide at 6.50,missing bus_safe,rejected,latched,none
+5,verify slide at 6.50,missing clear_left,rejected,latched,none
+5,verify slide at 6.50,missing clear_right,rejected,latched,none
+5,verify slide at 6.50,missing dry,rejected,latched,none
+5,verify slide at 6.50,missing independent_inhibit,rejected,latched,none
+5,verify slide at 6.50,missing intermediate_slide,rejected,latched,none
+5,verify slide at 6.50,missing left_stud,rejected,latched,none
+5,verify slide at 6.50,missing logic_good,rejected,latched,none
+5,verify slide at 6.50,missing machine_stopped,rejected,latched,none
+5,verify slide at 6.50,missing motor_isolated,rejected,latched,none
+5,verify slide at 6.50,missing no_load,rejected,latched,none
+5,verify slide at 6.50,missing no_motion_request,rejected,latched,none
+5,verify slide at 6.50,missing output_dead,rejected,latched,none
+5,verify slide at 6.50,missing pilot_open,rejected,latched,none
+5,verify slide at 6.50,missing precharge_isolated,rejected,latched,none
+5,verify slide at 6.50,missing reserve_ok,rejected,latched,none
+5,verify slide at 6.50,missing reverse_blocked,rejected,latched,none
+5,verify slide at 6.50,missing right_stud,rejected,latched,none
+5,verify slide at 6.50,missing seated,rejected,latched,none
+5,verify slide at 6.50,missing sensors_fresh,rejected,latched,none
+5,verify slide at 6.50,missing support_present,rejected,latched,none
+5,verify slide at 6.50,missing work_retained,rejected,latched,none
+5,verify slide at 6.50,injected timeout,rejected,latched,none
+5,verify slide at 6.50,injected reset,rejected,latched,none
+5,verify slide at 6.50,injected comms_lost,rejected,latched,none
+5,verify slide at 6.50,injected retry,rejected,latched,none
+5,verify slide at 6.50,injected restart,rejected,latched,none
+5,verify slide at 6.50,injected finish,rejected,latched,none
+5,verify slide at 6.50,injected wrong_pack,rejected,latched,none
+5,verify slide at 6.50,injected motor_current,rejected,latched,none
+5,verify slide at 6.50,injected voltage_uncertain,rejected,latched,none
+5,verify slide at 6.50,injected wrong_job,rejected,latched,none
+5,verify slide at 6.50,injected low_reserve,rejected,latched,none
+5,verify slide at 6.50,injected travel_invalid,rejected,latched,none
+5,verify slide at 6.50,injected conflicting pilot_valid,rejected,latched,none
+5,verify slide at 6.50,injected conflicting at_home,rejected,latched,none
+5,verify slide at 6.50,injected conflicting fully_aligned,rejected,latched,none
+5,verify slide at 6.50,injected conflicting left_head_gone,rejected,latched,none
+5,verify slide at 6.50,injected conflicting right_head_gone,rejected,latched,none
+5,verify slide at 6.50,injected conflicting followers_raised,rejected,latched,none
+5,verify slide at 6.50,injected conflicting engaged_left,rejected,latched,none
+5,verify slide at 6.50,injected conflicting touch_left,rejected,latched,none
+5,verify slide at 6.50,injected conflicting engaged_right,rejected,latched,none
+5,verify slide at 6.50,injected conflicting touch_right,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 0,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 1,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 2,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 3,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 4,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 6,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 7,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 8,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 9,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 10,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 11,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 12,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 13,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 14,rejected,latched,none
+5,verify slide at 6.50,wrong sequence 15,rejected,latched,none
+6,contact under plate,missing access_controlled,rejected,latched,none
+6,contact under plate,missing backup_active,rejected,latched,none
+6,contact under plate,missing bus_safe,rejected,latched,none
+6,contact under plate,missing dry,rejected,latched,none
+6,contact under plate,missing independent_inhibit,rejected,latched,none
+6,contact under plate,missing intermediate_slide,rejected,latched,none
+6,contact under plate,missing left_stud,rejected,latched,none
+6,contact under plate,missing logic_good,rejected,latched,none
+6,contact under plate,missing machine_stopped,rejected,latched,none
+6,contact under plate,missing motor_isolated,rejected,latched,none
+6,contact under plate,missing no_load,rejected,latched,none
+6,contact under plate,missing no_motion_request,rejected,latched,none
+6,contact under plate,missing output_dead,rejected,latched,none
+6,contact under plate,missing pilot_open,rejected,latched,none
+6,contact under plate,missing precharge_isolated,rejected,latched,none
+6,contact under plate,missing reserve_ok,rejected,latched,none
+6,contact under plate,missing reverse_blocked,rejected,latched,none
+6,contact under plate,missing right_stud,rejected,latched,none
+6,contact under plate,missing seated,rejected,latched,none
+6,contact under plate,missing sensors_fresh,rejected,latched,none
+6,contact under plate,missing support_present,rejected,latched,none
+6,contact under plate,missing touch_left,rejected,latched,none
+6,contact under plate,missing touch_right,rejected,latched,none
+6,contact under plate,missing work_retained,rejected,latched,none
+6,contact under plate,injected timeout,rejected,latched,none
+6,contact under plate,injected reset,rejected,latched,none
+6,contact under plate,injected comms_lost,rejected,latched,none
+6,contact under plate,injected retry,rejected,latched,none
+6,contact under plate,injected restart,rejected,latched,none
+6,contact under plate,injected finish,rejected,latched,none
+6,contact under plate,injected wrong_pack,rejected,latched,none
+6,contact under plate,injected motor_current,rejected,latched,none
+6,contact under plate,injected voltage_uncertain,rejected,latched,none
+6,contact under plate,injected wrong_job,rejected,latched,none
+6,contact under plate,injected low_reserve,rejected,latched,none
+6,contact under plate,injected travel_invalid,rejected,latched,none
+6,contact under plate,injected conflicting pilot_valid,rejected,latched,none
+6,contact under plate,injected conflicting at_home,rejected,latched,none
+6,contact under plate,injected conflicting fully_aligned,rejected,latched,none
+6,contact under plate,injected conflicting left_head_gone,rejected,latched,none
+6,contact under plate,injected conflicting right_head_gone,rejected,latched,none
+6,contact under plate,injected conflicting followers_raised,rejected,latched,none
+6,contact under plate,injected conflicting clear_left,rejected,latched,none
+6,contact under plate,injected conflicting engaged_left,rejected,latched,none
+6,contact under plate,injected conflicting clear_right,rejected,latched,none
+6,contact under plate,injected conflicting engaged_right,rejected,latched,none
+6,contact under plate,wrong sequence 0,rejected,latched,none
+6,contact under plate,wrong sequence 1,rejected,latched,none
+6,contact under plate,wrong sequence 2,rejected,latched,none
+6,contact under plate,wrong sequence 3,rejected,latched,none
+6,contact under plate,wrong sequence 4,rejected,latched,none
+6,contact under plate,wrong sequence 5,rejected,latched,none
+6,contact under plate,wrong sequence 7,rejected,latched,none
+6,contact under plate,wrong sequence 8,rejected,latched,none
+6,contact under plate,wrong sequence 9,rejected,latched,none
+6,contact under plate,wrong sequence 10,rejected,latched,none
+6,contact under plate,wrong sequence 11,rejected,latched,none
+6,contact under plate,wrong sequence 12,rejected,latched,none
+6,contact under plate,wrong sequence 13,rejected,latched,none
+6,contact under plate,wrong sequence 14,rejected,latched,none
+6,contact under plate,wrong sequence 15,rejected,latched,none
+7,plate open,missing access_controlled,rejected,latched,none
+7,plate open,missing backup_active,rejected,latched,none
+7,plate open,missing bus_safe,rejected,latched,none
+7,plate open,missing dry,rejected,latched,none
+7,plate open,missing fully_aligned,rejected,latched,none
+7,plate open,missing independent_inhibit,rejected,latched,none
+7,plate open,missing left_stud,rejected,latched,none
+7,plate open,missing logic_good,rejected,latched,none
+7,plate open,missing machine_stopped,rejected,latched,none
+7,plate open,missing motor_isolated,rejected,latched,none
+7,plate open,missing no_load,rejected,latched,none
+7,plate open,missing no_motion_request,rejected,latched,none
+7,plate open,missing output_dead,rejected,latched,none
+7,plate open,missing pilot_open,rejected,latched,none
+7,plate open,missing precharge_isolated,rejected,latched,none
+7,plate open,missing reserve_ok,rejected,latched,none
+7,plate open,missing reverse_blocked,rejected,latched,none
+7,plate open,missing right_stud,rejected,latched,none
+7,plate open,missing seated,rejected,latched,none
+7,plate open,missing sensors_fresh,rejected,latched,none
+7,plate open,missing support_present,rejected,latched,none
+7,plate open,missing touch_left,rejected,latched,none
+7,plate open,missing touch_right,rejected,latched,none
+7,plate open,missing work_retained,rejected,latched,none
+7,plate open,injected timeout,rejected,latched,none
+7,plate open,injected reset,rejected,latched,none
+7,plate open,injected comms_lost,rejected,latched,none
+7,plate open,injected retry,rejected,latched,none
+7,plate open,injected restart,rejected,latched,none
+7,plate open,injected finish,rejected,latched,none
+7,plate open,injected wrong_pack,rejected,latched,none
+7,plate open,injected motor_current,rejected,latched,none
+7,plate open,injected voltage_uncertain,rejected,latched,none
+7,plate open,injected wrong_job,rejected,latched,none
+7,plate open,injected low_reserve,rejected,latched,none
+7,plate open,injected travel_invalid,rejected,latched,none
+7,plate open,injected conflicting pilot_valid,rejected,latched,none
+7,plate open,injected conflicting at_home,rejected,latched,none
+7,plate open,injected conflicting intermediate_slide,rejected,latched,none
+7,plate open,injected conflicting left_head_gone,rejected,latched,none
+7,plate open,injected conflicting right_head_gone,rejected,latched,none
+7,plate open,injected conflicting followers_raised,rejected,latched,none
+7,plate open,injected conflicting clear_left,rejected,latched,none
+7,plate open,injected conflicting engaged_left,rejected,latched,none
+7,plate open,injected conflicting clear_right,rejected,latched,none
+7,plate open,injected conflicting engaged_right,rejected,latched,none
+7,plate open,wrong sequence 0,rejected,latched,none
+7,plate open,wrong sequence 1,rejected,latched,none
+7,plate open,wrong sequence 2,rejected,latched,none
+7,plate open,wrong sequence 3,rejected,latched,none
+7,plate open,wrong sequence 4,rejected,latched,none
+7,plate open,wrong sequence 5,rejected,latched,none
+7,plate open,wrong sequence 6,rejected,latched,none
+7,plate open,wrong sequence 8,rejected,latched,none
+7,plate open,wrong sequence 9,rejected,latched,none
+7,plate open,wrong sequence 10,rejected,latched,none
+7,plate open,wrong sequence 11,rejected,latched,none
+7,plate open,wrong sequence 12,rejected,latched,none
+7,plate open,wrong sequence 13,rejected,latched,none
+7,plate open,wrong sequence 14,rejected,latched,none
+7,plate open,wrong sequence 15,rejected,latched,none
+8,empty,missing access_controlled,rejected,latched,none
+8,empty,missing backup_active,rejected,latched,none
+8,empty,missing bus_safe,rejected,latched,none
+8,empty,missing dry,rejected,latched,none
+8,empty,missing followers_raised,rejected,latched,none
+8,empty,missing fully_aligned,rejected,latched,none
+8,empty,missing independent_inhibit,rejected,latched,none
+8,empty,missing left_head_gone,rejected,latched,none
+8,empty,missing logic_good,rejected,latched,none
+8,empty,missing machine_stopped,rejected,latched,none
+8,empty,missing motor_isolated,rejected,latched,none
+8,empty,missing no_load,rejected,latched,none
+8,empty,missing no_motion_request,rejected,latched,none
+8,empty,missing output_dead,rejected,latched,none
+8,empty,missing pilot_open,rejected,latched,none
+8,empty,missing precharge_isolated,rejected,latched,none
+8,empty,missing reserve_ok,rejected,latched,none
+8,empty,missing reverse_blocked,rejected,latched,none
+8,empty,missing right_head_gone,rejected,latched,none
+8,empty,missing sensors_fresh,rejected,latched,none
+8,empty,missing support_present,rejected,latched,none
+8,empty,missing touch_left,rejected,latched,none
+8,empty,missing touch_right,rejected,latched,none
+8,empty,missing work_retained,rejected,latched,none
+8,empty,injected timeout,rejected,latched,none
+8,empty,injected reset,rejected,latched,none
+8,empty,injected comms_lost,rejected,latched,none
+8,empty,injected retry,rejected,latched,none
+8,empty,injected restart,rejected,latched,none
+8,empty,injected finish,rejected,latched,none
+8,empty,injected wrong_pack,rejected,latched,none
+8,empty,injected motor_current,rejected,latched,none
+8,empty,injected voltage_uncertain,rejected,latched,none
+8,empty,injected wrong_job,rejected,latched,none
+8,empty,injected low_reserve,rejected,latched,none
+8,empty,injected travel_invalid,rejected,latched,none
+8,empty,injected conflicting pilot_valid,rejected,latched,none
+8,empty,injected conflicting at_home,rejected,latched,none
+8,empty,injected conflicting intermediate_slide,rejected,latched,none
+8,empty,injected conflicting left_stud,rejected,latched,none
+8,empty,injected conflicting right_stud,rejected,latched,none
+8,empty,injected conflicting seated,rejected,latched,none
+8,empty,injected conflicting clear_left,rejected,latched,none
+8,empty,injected conflicting engaged_left,rejected,latched,none
+8,empty,injected conflicting clear_right,rejected,latched,none
+8,empty,injected conflicting engaged_right,rejected,latched,none
+8,empty,wrong sequence 0,rejected,latched,none
+8,empty,wrong sequence 1,rejected,latched,none
+8,empty,wrong sequence 2,rejected,latched,none
+8,empty,wrong sequence 3,rejected,latched,none
+8,empty,wrong sequence 4,rejected,latched,none
+8,empty,wrong sequence 5,rejected,latched,none
+8,empty,wrong sequence 6,rejected,latched,none
+8,empty,wrong sequence 7,rejected,latched,none
+8,empty,wrong sequence 9,rejected,latched,none
+8,empty,wrong sequence 10,rejected,latched,none
+8,empty,wrong sequence 11,rejected,latched,none
+8,empty,wrong sequence 12,rejected,latched,none
+8,empty,wrong sequence 13,rejected,latched,none
+8,empty,wrong sequence 14,rejected,latched,none
+8,empty,wrong sequence 15,rejected,latched,none
+9,new pack seated,missing access_controlled,rejected,latched,none
+9,new pack seated,missing backup_active,rejected,latched,none
+9,new pack seated,missing bus_safe,rejected,latched,none
+9,new pack seated,missing compatible_pack,rejected,latched,none
+9,new pack seated,missing dry,rejected,latched,none
+9,new pack seated,missing fresh_insertion,rejected,latched,none
+9,new pack seated,missing fully_aligned,rejected,latched,none
+9,new pack seated,missing independent_inhibit,rejected,latched,none
+9,new pack seated,missing left_stud,rejected,latched,none
+9,new pack seated,missing logic_good,rejected,latched,none
+9,new pack seated,missing machine_stopped,rejected,latched,none
+9,new pack seated,missing motor_isolated,rejected,latched,none
+9,new pack seated,missing no_load,rejected,latched,none
+9,new pack seated,missing no_motion_request,rejected,latched,none
+9,new pack seated,missing output_dead,rejected,latched,none
+9,new pack seated,missing pilot_open,rejected,latched,none
+9,new pack seated,missing precharge_isolated,rejected,latched,none
+9,new pack seated,missing reserve_ok,rejected,latched,none
+9,new pack seated,missing reverse_blocked,rejected,latched,none
+9,new pack seated,missing right_stud,rejected,latched,none
+9,new pack seated,missing seated,rejected,latched,none
+9,new pack seated,missing sensors_fresh,rejected,latched,none
+9,new pack seated,missing support_present,rejected,latched,none
+9,new pack seated,missing touch_left,rejected,latched,none
+9,new pack seated,missing touch_right,rejected,latched,none
+9,new pack seated,missing work_retained,rejected,latched,none
+9,new pack seated,injected timeout,rejected,latched,none
+9,new pack seated,injected reset,rejected,latched,none
+9,new pack seated,injected comms_lost,rejected,latched,none
+9,new pack seated,injected retry,rejected,latched,none
+9,new pack seated,injected restart,rejected,latched,none
+9,new pack seated,injected finish,rejected,latched,none
+9,new pack seated,injected wrong_pack,rejected,latched,none
+9,new pack seated,injected motor_current,rejected,latched,none
+9,new pack seated,injected voltage_uncertain,rejected,latched,none
+9,new pack seated,injected wrong_job,rejected,latched,none
+9,new pack seated,injected low_reserve,rejected,latched,none
+9,new pack seated,injected travel_invalid,rejected,latched,none
+9,new pack seated,injected conflicting pilot_valid,rejected,latched,none
+9,new pack seated,injected conflicting at_home,rejected,latched,none
+9,new pack seated,injected conflicting intermediate_slide,rejected,latched,none
+9,new pack seated,injected conflicting left_head_gone,rejected,latched,none
+9,new pack seated,injected conflicting right_head_gone,rejected,latched,none
+9,new pack seated,injected conflicting followers_raised,rejected,latched,none
+9,new pack seated,injected conflicting clear_left,rejected,latched,none
+9,new pack seated,injected conflicting engaged_left,rejected,latched,none
+9,new pack seated,injected conflicting clear_right,rejected,latched,none
+9,new pack seated,injected conflicting engaged_right,rejected,latched,none
+9,new pack seated,wrong sequence 0,rejected,latched,none
+9,new pack seated,wrong sequence 1,rejected,latched,none
+9,new pack seated,wrong sequence 2,rejected,latched,none
+9,new pack seated,wrong sequence 3,rejected,latched,none
+9,new pack seated,wrong sequence 4,rejected,latched,none
+9,new pack seated,wrong sequence 5,rejected,latched,none
+9,new pack seated,wrong sequence 6,rejected,latched,none
+9,new pack seated,wrong sequence 7,rejected,latched,none
+9,new pack seated,wrong sequence 8,rejected,latched,none
+9,new pack seated,wrong sequence 10,rejected,latched,none
+9,new pack seated,wrong sequence 11,rejected,latched,none
+9,new pack seated,wrong sequence 12,rejected,latched,none
+9,new pack seated,wrong sequence 13,rejected,latched,none
+9,new pack seated,wrong sequence 14,rejected,latched,none
+9,new pack seated,wrong sequence 15,rejected,latched,none
+10,return slide,missing access_controlled,rejected,latched,none
+10,return slide,missing backup_active,rejected,latched,none
+10,return slide,missing bus_safe,rejected,latched,none
+10,return slide,missing compatible_pack,rejected,latched,none
+10,return slide,missing dry,rejected,latched,none
+10,return slide,missing independent_inhibit,rejected,latched,none
+10,return slide,missing intermediate_slide,rejected,latched,none
+10,return slide,missing left_stud,rejected,latched,none
+10,return slide,missing logic_good,rejected,latched,none
+10,return slide,missing machine_stopped,rejected,latched,none
+10,return slide,missing motor_isolated,rejected,latched,none
+10,return slide,missing no_load,rejected,latched,none
+10,return slide,missing no_motion_request,rejected,latched,none
+10,return slide,missing output_dead,rejected,latched,none
+10,return slide,missing pilot_open,rejected,latched,none
+10,return slide,missing precharge_isolated,rejected,latched,none
+10,return slide,missing reserve_ok,rejected,latched,none
+10,return slide,missing reverse_blocked,rejected,latched,none
+10,return slide,missing right_stud,rejected,latched,none
+10,return slide,missing seated,rejected,latched,none
+10,return slide,missing sensors_fresh,rejected,latched,none
+10,return slide,missing support_present,rejected,latched,none
+10,return slide,missing touch_left,rejected,latched,none
+10,return slide,missing touch_right,rejected,latched,none
+10,return slide,missing work_retained,rejected,latched,none
+10,return slide,injected timeout,rejected,latched,none
+10,return slide,injected reset,rejected,latched,none
+10,return slide,injected comms_lost,rejected,latched,none
+10,return slide,injected retry,rejected,latched,none
+10,return slide,injected restart,rejected,latched,none
+10,return slide,injected finish,rejected,latched,none
+10,return slide,injected wrong_pack,rejected,latched,none
+10,return slide,injected motor_current,rejected,latched,none
+10,return slide,injected voltage_uncertain,rejected,latched,none
+10,return slide,injected wrong_job,rejected,latched,none
+10,return slide,injected low_reserve,rejected,latched,none
+10,return slide,injected travel_invalid,rejected,latched,none
+10,return slide,injected conflicting pilot_valid,rejected,latched,none
+10,return slide,injected conflicting at_home,rejected,latched,none
+10,return slide,injected conflicting fully_aligned,rejected,latched,none
+10,return slide,injected conflicting left_head_gone,rejected,latched,none
+10,return slide,injected conflicting right_head_gone,rejected,latched,none
+10,return slide,injected conflicting followers_raised,rejected,latched,none
+10,return slide,injected conflicting clear_left,rejected,latched,none
+10,return slide,injected conflicting engaged_left,rejected,latched,none
+10,return slide,injected conflicting clear_right,rejected,latched,none
+10,return slide,injected conflicting engaged_right,rejected,latched,none
+10,return slide,wrong sequence 0,rejected,latched,none
+10,return slide,wrong sequence 1,rejected,latched,none
+10,return slide,wrong sequence 2,rejected,latched,none
+10,return slide,wrong sequence 3,rejected,latched,none
+10,return slide,wrong sequence 4,rejected,latched,none
+10,return slide,wrong sequence 5,rejected,latched,none
+10,return slide,wrong sequence 6,rejected,latched,none
+10,return slide,wrong sequence 7,rejected,latched,none
+10,return slide,wrong sequence 8,rejected,latched,none
+10,return slide,wrong sequence 9,rejected,latched,none
+10,return slide,wrong sequence 11,rejected,latched,none
+10,return slide,wrong sequence 12,rejected,latched,none
+10,return slide,wrong sequence 13,rejected,latched,none
+10,return slide,wrong sequence 14,rejected,latched,none
+10,return slide,wrong sequence 15,rejected,latched,none
+11,both locks proved,missing access_controlled,rejected,latched,none
+11,both locks proved,missing at_home,rejected,latched,none
+11,both locks proved,missing backup_active,rejected,latched,none
+11,both locks proved,missing bus_safe,rejected,latched,none
+11,both locks proved,missing compatible_pack,rejected,latched,none
+11,both locks proved,missing dry,rejected,latched,none
+11,both locks proved,missing engaged_left,rejected,latched,none
+11,both locks proved,missing engaged_right,rejected,latched,none
+11,both locks proved,missing independent_inhibit,rejected,latched,none
+11,both locks proved,missing left_stud,rejected,latched,none
+11,both locks proved,missing logic_good,rejected,latched,none
+11,both locks proved,missing machine_stopped,rejected,latched,none
+11,both locks proved,missing motor_isolated,rejected,latched,none
+11,both locks proved,missing no_load,rejected,latched,none
+11,both locks proved,missing no_motion_request,rejected,latched,none
+11,both locks proved,missing output_dead,rejected,latched,none
+11,both locks proved,missing pilot_open,rejected,latched,none
+11,both locks proved,missing precharge_isolated,rejected,latched,none
+11,both locks proved,missing reserve_ok,rejected,latched,none
+11,both locks proved,missing reverse_blocked,rejected,latched,none
+11,both locks proved,missing right_stud,rejected,latched,none
+11,both locks proved,missing seated,rejected,latched,none
+11,both locks proved,missing sensors_fresh,rejected,latched,none
+11,both locks proved,missing support_present,rejected,latched,none
+11,both locks proved,missing work_retained,rejected,latched,none
+11,both locks proved,injected timeout,rejected,latched,none
+11,both locks proved,injected reset,rejected,latched,none
+11,both locks proved,injected comms_lost,rejected,latched,none
+11,both locks proved,injected retry,rejected,latched,none
+11,both locks proved,injected restart,rejected,latched,none
+11,both locks proved,injected finish,rejected,latched,none
+11,both locks proved,injected wrong_pack,rejected,latched,none
+11,both locks proved,injected motor_current,rejected,latched,none
+11,both locks proved,injected voltage_uncertain,rejected,latched,none
+11,both locks proved,injected wrong_job,rejected,latched,none
+11,both locks proved,injected low_reserve,rejected,latched,none
+11,both locks proved,injected travel_invalid,rejected,latched,none
+11,both locks proved,injected conflicting pilot_valid,rejected,latched,none
+11,both locks proved,injected conflicting intermediate_slide,rejected,latched,none
+11,both locks proved,injected conflicting fully_aligned,rejected,latched,none
+11,both locks proved,injected conflicting left_head_gone,rejected,latched,none
+11,both locks proved,injected conflicting right_head_gone,rejected,latched,none
+11,both locks proved,injected conflicting followers_raised,rejected,latched,none
+11,both locks proved,injected conflicting clear_left,rejected,latched,none
+11,both locks proved,injected conflicting touch_left,rejected,latched,none
+11,both locks proved,injected conflicting clear_right,rejected,latched,none
+11,both locks proved,injected conflicting touch_right,rejected,latched,none
+11,both locks proved,wrong sequence 0,rejected,latched,none
+11,both locks proved,wrong sequence 1,rejected,latched,none
+11,both locks proved,wrong sequence 2,rejected,latched,none
+11,both locks proved,wrong sequence 3,rejected,latched,none
+11,both locks proved,wrong sequence 4,rejected,latched,none
+11,both locks proved,wrong sequence 5,rejected,latched,none
+11,both locks proved,wrong sequence 6,rejected,latched,none
+11,both locks proved,wrong sequence 7,rejected,latched,none
+11,both locks proved,wrong sequence 8,rejected,latched,none
+11,both locks proved,wrong sequence 9,rejected,latched,none
+11,both locks proved,wrong sequence 10,rejected,latched,none
+11,both locks proved,wrong sequence 12,rejected,latched,none
+11,both locks proved,wrong sequence 13,rejected,latched,none
+11,both locks proved,wrong sequence 14,rejected,latched,none
+11,both locks proved,wrong sequence 15,rejected,latched,none
+12,guard restored,missing at_home,rejected,latched,none
+12,guard restored,missing backup_active,rejected,latched,none
+12,guard restored,missing bus_safe,rejected,latched,none
+12,guard restored,missing compatible_pack,rejected,latched,none
+12,guard restored,missing dry,rejected,latched,none
+12,guard restored,missing engaged_left,rejected,latched,none
+12,guard restored,missing engaged_right,rejected,latched,none
+12,guard restored,missing guard_closed,rejected,latched,none
+12,guard restored,missing independent_inhibit,rejected,latched,none
+12,guard restored,missing left_stud,rejected,latched,none
+12,guard restored,missing logic_good,rejected,latched,none
+12,guard restored,missing machine_stopped,rejected,latched,none
+12,guard restored,missing motor_isolated,rejected,latched,none
+12,guard restored,missing no_load,rejected,latched,none
+12,guard restored,missing no_motion_request,rejected,latched,none
+12,guard restored,missing output_dead,rejected,latched,none
+12,guard restored,missing pilot_open,rejected,latched,none
+12,guard restored,missing precharge_isolated,rejected,latched,none
+12,guard restored,missing reserve_ok,rejected,latched,none
+12,guard restored,missing reverse_blocked,rejected,latched,none
+12,guard restored,missing right_stud,rejected,latched,none
+12,guard restored,missing seated,rejected,latched,none
+12,guard restored,missing sensors_fresh,rejected,latched,none
+12,guard restored,missing work_retained,rejected,latched,none
+12,guard restored,injected timeout,rejected,latched,none
+12,guard restored,injected reset,rejected,latched,none
+12,guard restored,injected comms_lost,rejected,latched,none
+12,guard restored,injected retry,rejected,latched,none
+12,guard restored,injected restart,rejected,latched,none
+12,guard restored,injected finish,rejected,latched,none
+12,guard restored,injected wrong_pack,rejected,latched,none
+12,guard restored,injected motor_current,rejected,latched,none
+12,guard restored,injected voltage_uncertain,rejected,latched,none
+12,guard restored,injected wrong_job,rejected,latched,none
+12,guard restored,injected low_reserve,rejected,latched,none
+12,guard restored,injected travel_invalid,rejected,latched,none
+12,guard restored,injected conflicting pilot_valid,rejected,latched,none
+12,guard restored,injected conflicting intermediate_slide,rejected,latched,none
+12,guard restored,injected conflicting fully_aligned,rejected,latched,none
+12,guard restored,injected conflicting left_head_gone,rejected,latched,none
+12,guard restored,injected conflicting right_head_gone,rejected,latched,none
+12,guard restored,injected conflicting followers_raised,rejected,latched,none
+12,guard restored,injected conflicting clear_left,rejected,latched,none
+12,guard restored,injected conflicting touch_left,rejected,latched,none
+12,guard restored,injected conflicting clear_right,rejected,latched,none
+12,guard restored,injected conflicting touch_right,rejected,latched,none
+12,guard restored,wrong sequence 0,rejected,latched,none
+12,guard restored,wrong sequence 1,rejected,latched,none
+12,guard restored,wrong sequence 2,rejected,latched,none
+12,guard restored,wrong sequence 3,rejected,latched,none
+12,guard restored,wrong sequence 4,rejected,latched,none
+12,guard restored,wrong sequence 5,rejected,latched,none
+12,guard restored,wrong sequence 6,rejected,latched,none
+12,guard restored,wrong sequence 7,rejected,latched,none
+12,guard restored,wrong sequence 8,rejected,latched,none
+12,guard restored,wrong sequence 9,rejected,latched,none
+12,guard restored,wrong sequence 10,rejected,latched,none
+12,guard restored,wrong sequence 11,rejected,latched,none
+12,guard restored,wrong sequence 13,rejected,latched,none
+12,guard restored,wrong sequence 14,rejected,latched,none
+12,guard restored,wrong sequence 15,rejected,latched,none
+13,logic restored,missing at_home,rejected,latched,none
+13,logic restored,missing bus_safe,rejected,latched,none
+13,logic restored,missing compatible_pack,rejected,latched,none
+13,logic restored,missing dry,rejected,latched,none
+13,logic restored,missing engaged_left,rejected,latched,none
+13,logic restored,missing engaged_right,rejected,latched,none
+13,logic restored,missing guard_closed,rejected,latched,none
+13,logic restored,missing independent_inhibit,rejected,latched,none
+13,logic restored,missing left_stud,rejected,latched,none
+13,logic restored,missing limited_logic_start,rejected,latched,none
+13,logic restored,missing logic_good,rejected,latched,none
+13,logic restored,missing machine_stopped,rejected,latched,none
+13,logic restored,missing motor_isolated,rejected,latched,none
+13,logic restored,missing no_motion_request,rejected,latched,none
+13,logic restored,missing pilot_valid,rejected,latched,none
+13,logic restored,missing precharge_isolated,rejected,latched,none
+13,logic restored,missing reverse_blocked,rejected,latched,none
+13,logic restored,missing right_stud,rejected,latched,none
+13,logic restored,missing seated,rejected,latched,none
+13,logic restored,missing sensors_fresh,rejected,latched,none
+13,logic restored,missing stable_input,rejected,latched,none
+13,logic restored,missing work_retained,rejected,latched,none
+13,logic restored,injected timeout,rejected,latched,none
+13,logic restored,injected reset,rejected,latched,none
+13,logic restored,injected comms_lost,rejected,latched,none
+13,logic restored,injected retry,rejected,latched,none
+13,logic restored,injected restart,rejected,latched,none
+13,logic restored,injected finish,rejected,latched,none
+13,logic restored,injected wrong_pack,rejected,latched,none
+13,logic restored,injected motor_current,rejected,latched,none
+13,logic restored,injected voltage_uncertain,rejected,latched,none
+13,logic restored,injected wrong_job,rejected,latched,none
+13,logic restored,injected low_reserve,rejected,latched,none
+13,logic restored,injected travel_invalid,rejected,latched,none
+13,logic restored,injected conflicting pilot_open,rejected,latched,none
+13,logic restored,injected conflicting intermediate_slide,rejected,latched,none
+13,logic restored,injected conflicting fully_aligned,rejected,latched,none
+13,logic restored,injected conflicting left_head_gone,rejected,latched,none
+13,logic restored,injected conflicting right_head_gone,rejected,latched,none
+13,logic restored,injected conflicting followers_raised,rejected,latched,none
+13,logic restored,injected conflicting clear_left,rejected,latched,none
+13,logic restored,injected conflicting touch_left,rejected,latched,none
+13,logic restored,injected conflicting clear_right,rejected,latched,none
+13,logic restored,injected conflicting touch_right,rejected,latched,none
+13,logic restored,wrong sequence 0,rejected,latched,none
+13,logic restored,wrong sequence 1,rejected,latched,none
+13,logic restored,wrong sequence 2,rejected,latched,none
+13,logic restored,wrong sequence 3,rejected,latched,none
+13,logic restored,wrong sequence 4,rejected,latched,none
+13,logic restored,wrong sequence 5,rejected,latched,none
+13,logic restored,wrong sequence 6,rejected,latched,none
+13,logic restored,wrong sequence 7,rejected,latched,none
+13,logic restored,wrong sequence 8,rejected,latched,none
+13,logic restored,wrong sequence 9,rejected,latched,none
+13,logic restored,wrong sequence 10,rejected,latched,none
+13,logic restored,wrong sequence 11,rejected,latched,none
+13,logic restored,wrong sequence 12,rejected,latched,none
+13,logic restored,wrong sequence 14,rejected,latched,none
+13,logic restored,wrong sequence 15,rejected,latched,none
+14,inspect,missing at_home,rejected,latched,none
+14,inspect,missing bus_safe,rejected,latched,none
+14,inspect,missing compatible_pack,rejected,latched,none
+14,inspect,missing dry,rejected,latched,none
+14,inspect,missing engaged_left,rejected,latched,none
+14,inspect,missing engaged_right,rejected,latched,none
+14,inspect,missing force_verified,rejected,latched,none
+14,inspect,missing guard_closed,rejected,latched,none
+14,inspect,missing independent_inhibit,rejected,latched,none
+14,inspect,missing left_stud,rejected,latched,none
+14,inspect,missing logic_good,rejected,latched,none
+14,inspect,missing machine_stopped,rejected,latched,none
+14,inspect,missing motor_isolated,rejected,latched,none
+14,inspect,missing no_motion_request,rejected,latched,none
+14,inspect,missing pilot_valid,rejected,latched,none
+14,inspect,missing position_verified,rejected,latched,none
+14,inspect,missing precharge_isolated,rejected,latched,none
+14,inspect,missing reverse_blocked,rejected,latched,none
+14,inspect,missing right_stud,rejected,latched,none
+14,inspect,missing seated,rejected,latched,none
+14,inspect,missing sensors_fresh,rejected,latched,none
+14,inspect,missing stable_input,rejected,latched,none
+14,inspect,missing sufficient_reserve,rejected,latched,none
+14,inspect,missing work_retained,rejected,latched,none
+14,inspect,injected timeout,rejected,latched,none
+14,inspect,injected reset,rejected,latched,none
+14,inspect,injected comms_lost,rejected,latched,none
+14,inspect,injected retry,rejected,latched,none
+14,inspect,injected restart,rejected,latched,none
+14,inspect,injected finish,rejected,latched,none
+14,inspect,injected wrong_pack,rejected,latched,none
+14,inspect,injected motor_current,rejected,latched,none
+14,inspect,injected voltage_uncertain,rejected,latched,none
+14,inspect,injected wrong_job,rejected,latched,none
+14,inspect,injected low_reserve,rejected,latched,none
+14,inspect,injected travel_invalid,rejected,latched,none
+14,inspect,injected conflicting pilot_open,rejected,latched,none
+14,inspect,injected conflicting intermediate_slide,rejected,latched,none
+14,inspect,injected conflicting fully_aligned,rejected,latched,none
+14,inspect,injected conflicting left_head_gone,rejected,latched,none
+14,inspect,injected conflicting right_head_gone,rejected,latched,none
+14,inspect,injected conflicting followers_raised,rejected,latched,none
+14,inspect,injected conflicting clear_left,rejected,latched,none
+14,inspect,injected conflicting touch_left,rejected,latched,none
+14,inspect,injected conflicting clear_right,rejected,latched,none
+14,inspect,injected conflicting touch_right,rejected,latched,none
+14,inspect,wrong sequence 0,rejected,latched,none
+14,inspect,wrong sequence 1,rejected,latched,none
+14,inspect,wrong sequence 2,rejected,latched,none
+14,inspect,wrong sequence 3,rejected,latched,none
+14,inspect,wrong sequence 4,rejected,latched,none
+14,inspect,wrong sequence 5,rejected,latched,none
+14,inspect,wrong sequence 6,rejected,latched,none
+14,inspect,wrong sequence 7,rejected,latched,none
+14,inspect,wrong sequence 8,rejected,latched,none
+14,inspect,wrong sequence 9,rejected,latched,none
+14,inspect,wrong sequence 10,rejected,latched,none
+14,inspect,wrong sequence 11,rejected,latched,none
+14,inspect,wrong sequence 12,rejected,latched,none
+14,inspect,wrong sequence 13,rejected,latched,none
+14,inspect,wrong sequence 15,rejected,latched,none
+15,acknowledge only,missing at_home,rejected,latched,none
+15,acknowledge only,missing bus_safe,rejected,latched,none
+15,acknowledge only,missing compatible_pack,rejected,latched,none
+15,acknowledge only,missing dry,rejected,latched,none
+15,acknowledge only,missing engaged_left,rejected,latched,none
+15,acknowledge only,missing engaged_right,rejected,latched,none
+15,acknowledge only,missing force_verified,rejected,latched,none
+15,acknowledge only,missing guard_closed,rejected,latched,none
+15,acknowledge only,missing independent_inhibit,rejected,latched,none
+15,acknowledge only,missing left_stud,rejected,latched,none
+15,acknowledge only,missing local_ack,rejected,latched,none
+15,acknowledge only,missing logic_good,rejected,latched,none
+15,acknowledge only,missing machine_stopped,rejected,latched,none
+15,acknowledge only,missing motor_isolated,rejected,latched,none
+15,acknowledge only,missing no_motion_request,rejected,latched,none
+15,acknowledge only,missing pilot_valid,rejected,latched,none
+15,acknowledge only,missing position_verified,rejected,latched,none
+15,acknowledge only,missing precharge_isolated,rejected,latched,none
+15,acknowledge only,missing reverse_blocked,rejected,latched,none
+15,acknowledge only,missing right_stud,rejected,latched,none
+15,acknowledge only,missing seated,rejected,latched,none
+15,acknowledge only,missing sensors_fresh,rejected,latched,none
+15,acknowledge only,missing stable_input,rejected,latched,none
+15,acknowledge only,missing sufficient_reserve,rejected,latched,none
+15,acknowledge only,missing work_retained,rejected,latched,none
+15,acknowledge only,injected timeout,rejected,latched,none
+15,acknowledge only,injected reset,rejected,latched,none
+15,acknowledge only,injected comms_lost,rejected,latched,none
+15,acknowledge only,injected retry,rejected,latched,none
+15,acknowledge only,injected restart,rejected,latched,none
+15,acknowledge only,injected finish,rejected,latched,none
+15,acknowledge only,injected wrong_pack,rejected,latched,none
+15,acknowledge only,injected motor_current,rejected,latched,none
+15,acknowledge only,injected voltage_uncertain,rejected,latched,none
+15,acknowledge only,injected wrong_job,rejected,latched,none
+15,acknowledge only,injected low_reserve,rejected,latched,none
+15,acknowledge only,injected travel_invalid,rejected,latched,none
+15,acknowledge only,injected conflicting pilot_open,rejected,latched,none
+15,acknowledge only,injected conflicting intermediate_slide,rejected,latched,none
+15,acknowledge only,injected conflicting fully_aligned,rejected,latched,none
+15,acknowledge only,injected conflicting left_head_gone,rejected,latched,none
+15,acknowledge only,injected conflicting right_head_gone,rejected,latched,none
+15,acknowledge only,injected conflicting followers_raised,rejected,latched,none
+15,acknowledge only,injected conflicting clear_left,rejected,latched,none
+15,acknowledge only,injected conflicting touch_left,rejected,latched,none
+15,acknowledge only,injected conflicting clear_right,rejected,latched,none
+15,acknowledge only,injected conflicting touch_right,rejected,latched,none
+15,acknowledge only,wrong sequence 0,rejected,latched,none
+15,acknowledge only,wrong sequence 1,rejected,latched,none
+15,acknowledge only,wrong sequence 2,rejected,latched,none
+15,acknowledge only,wrong sequence 3,rejected,latched,none
+15,acknowledge only,wrong sequence 4,rejected,latched,none
+15,acknowledge only,wrong sequence 5,rejected,latched,none
+15,acknowledge only,wrong sequence 6,rejected,latched,none
+15,acknowledge only,wrong sequence 7,rejected,latched,none
+15,acknowledge only,wrong sequence 8,rejected,latched,none
+15,acknowledge only,wrong sequence 9,rejected,latched,none
+15,acknowledge only,wrong sequence 10,rejected,latched,none
+15,acknowledge only,wrong sequence 11,rejected,latched,none
+15,acknowledge only,wrong sequence 12,rejected,latched,none
+15,acknowledge only,wrong sequence 13,rejected,latched,none
+15,acknowledge only,wrong sequence 14,rejected,latched,none

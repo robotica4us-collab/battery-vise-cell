@@ -1,0 +1,97 @@
+Bank,Additional mA,Starting V,Effective F,Ohm,Efficiency,Schedule,Seconds,Peak cap A,Lowest pulse V,Cutoff,All pulses completed,Reached 72 s
+H,80,4.3,31.5,0.072,0.8,none,77.24,0.9546,,terminal floor,True,True
+H,80,4.3,31.5,0.072,0.8,early 2,69.565,2.8356,3.9204,terminal floor,True,False
+H,80,4.3,31.5,0.072,0.8,early 4,61.85,2.9843,3.725,terminal floor,True,False
+H,80,4.3,31.5,0.072,0.8,late 2,69.085,4.425,2.5122,terminal floor,True,False
+H,80,4.3,31.5,0.072,0.8,two 2 s,61.785,3.2276,3.4442,terminal floor,True,False
+H,80,4.3,31.5,0.072,0.8,retry at 60,60.165,4.4469,2.4998,terminal floor,False,False
+stress,80,4.3,28.35,0.108,0.75,none,63.42,1.0183,,terminal floor,True,False
+stress,80,4.3,28.35,0.108,0.75,early 2,55.47,3.1691,3.7415,terminal floor,True,False
+stress,80,4.3,28.35,0.108,0.75,early 4,47.43,3.4026,3.4848,terminal floor,True,False
+stress,80,4.3,28.35,0.108,0.75,late 2,58.0,5.3398,2.2206,terminal floor,False,False
+stress,80,4.3,28.35,0.108,0.75,two 2 s,47.255,3.8086,3.1133,terminal floor,True,False
+stress,80,4.3,28.35,0.108,0.75,retry at 60,55.47,3.1691,3.7415,terminal floor,False,False
+H,80,4.5,31.5,0.072,0.8,none,88.74,0.9546,,terminal floor,True,True
+H,80,4.5,31.5,0.072,0.8,early 2,81.1,2.6851,4.1401,terminal floor,True,True
+H,80,4.5,31.5,0.072,0.8,early 4,73.43,2.8094,3.9568,terminal floor,True,True
+H,80,4.5,31.5,0.072,0.8,late 2,80.76,3.8964,2.853,terminal floor,True,True
+H,80,4.5,31.5,0.072,0.8,two 2 s,73.38,3.0089,3.6945,terminal floor,True,True
+H,80,4.5,31.5,0.072,0.8,retry at 60,72.98,4.324,2.5709,terminal floor,True,True
+stress,80,4.5,28.35,0.108,0.75,none,73.07,1.0183,,terminal floor,True,True
+stress,80,4.5,28.35,0.108,0.75,early 2,65.19,2.9842,3.9734,terminal floor,True,False
+stress,80,4.5,28.35,0.108,0.75,early 4,57.24,3.174,3.7359,terminal floor,True,False
+stress,80,4.5,28.35,0.108,0.75,late 2,58.545,4.7435,2.4997,terminal floor,False,False
+stress,80,4.5,28.35,0.108,0.75,two 2 s,57.115,3.4922,3.3955,terminal floor,True,False
+stress,80,4.5,28.35,0.108,0.75,retry at 60,60.0,5.3647,2.2103,terminal floor,False,False
+H,100,4.3,31.5,0.072,0.8,none,73.225,1.0046,,terminal floor,True,True
+H,100,4.3,31.5,0.072,0.8,early 2,65.925,2.8709,3.9157,terminal floor,True,False
+H,100,4.3,31.5,0.072,0.8,early 4,58.59,3.0238,3.7177,terminal floor,True,False
+H,100,4.3,31.5,0.072,0.8,late 2,59.42,4.4976,2.4994,terminal floor,False,False
+H,100,4.3,31.5,0.072,0.8,two 2 s,58.52,3.2864,3.4206,terminal floor,True,False
+H,100,4.3,31.5,0.072,0.8,retry at 60,60.0,4.6451,2.4201,terminal floor,False,False
+stress,100,4.3,28.35,0.108,0.75,none,60.035,1.0717,,terminal floor,True,False
+stress,100,4.3,28.35,0.108,0.75,early 2,52.47,3.211,3.7343,terminal floor,True,False
+stress,100,4.3,28.35,0.108,0.75,early 4,44.815,3.4521,3.4735,terminal floor,True,False
+stress,100,4.3,28.35,0.108,0.75,late 2,58.0,5.81,2.0638,terminal floor,False,False
+stress,100,4.3,28.35,0.108,0.75,two 2 s,44.635,3.8946,3.0789,terminal floor,True,False
+stress,100,4.3,28.35,0.108,0.75,retry at 60,52.47,3.211,3.7343,terminal floor,False,False
+H,100,4.5,31.5,0.072,0.8,none,84.15,1.0046,,terminal floor,True,True
+H,100,4.5,31.5,0.072,0.8,early 2,76.885,2.7181,4.1357,terminal floor,True,True
+H,100,4.5,31.5,0.072,0.8,early 4,69.59,2.846,3.95,terminal floor,True,False
+H,100,4.5,31.5,0.072,0.8,late 2,76.52,4.0739,2.7594,terminal floor,True,True
+H,100,4.5,31.5,0.072,0.8,two 2 s,69.54,3.0608,3.6727,terminal floor,True,False
+H,100,4.5,31.5,0.072,0.8,retry at 60,61.76,4.497,2.4997,terminal floor,False,False
+stress,100,4.5,28.35,0.108,0.75,none,69.195,1.0716,,terminal floor,True,False
+stress,100,4.5,28.35,0.108,0.75,early 2,61.7,3.0229,3.9666,terminal floor,True,False
+stress,100,4.5,28.35,0.108,0.75,early 4,54.135,3.2185,3.7256,terminal floor,True,False
+stress,100,4.5,28.35,0.108,0.75,late 2,58.0,4.823,2.4862,terminal floor,False,False
+stress,100,4.5,28.35,0.108,0.75,two 2 s,54.005,3.5639,3.3646,terminal floor,True,False
+stress,100,4.5,28.35,0.108,0.75,retry at 60,60.0,5.8599,2.0462,terminal floor,False,False
+H,120,4.3,31.5,0.072,0.8,none,69.59,1.0546,,terminal floor,True,False
+H,120,4.3,31.5,0.072,0.8,early 2,62.635,2.9063,3.911,terminal floor,True,False
+H,120,4.3,31.5,0.072,0.8,early 4,55.64,3.0635,3.7103,terminal floor,True,False
+H,120,4.3,31.5,0.072,0.8,late 2,58.785,4.5479,2.4993,terminal floor,False,False
+H,120,4.3,31.5,0.072,0.8,two 2 s,55.57,3.3463,3.3967,terminal floor,True,False
+H,120,4.3,31.5,0.072,0.8,retry at 60,60.0,4.925,2.3079,terminal floor,False,False
+stress,120,4.3,28.35,0.108,0.75,none,56.965,1.1249,,terminal floor,True,False
+stress,120,4.3,28.35,0.108,0.75,early 2,49.755,3.2531,3.727,terminal floor,True,False
+stress,120,4.3,28.35,0.108,0.75,early 4,42.45,3.5019,3.4622,terminal floor,True,False
+stress,120,4.3,28.35,0.108,0.75,late 2,56.965,1.1249,,terminal floor,False,False
+stress,120,4.3,28.35,0.108,0.75,two 2 s,42.265,3.9833,3.0438,terminal floor,True,False
+stress,120,4.3,28.35,0.108,0.75,retry at 60,49.755,3.2531,3.727,terminal floor,False,False
+H,120,4.5,31.5,0.072,0.8,none,79.995,1.0547,,terminal floor,True,True
+H,120,4.5,31.5,0.072,0.8,early 2,73.07,2.7513,4.1313,terminal floor,True,True
+H,120,4.5,31.5,0.072,0.8,early 4,66.115,2.8826,3.9431,terminal floor,True,False
+H,120,4.5,31.5,0.072,0.8,late 2,72.67,4.2702,2.6618,terminal floor,True,True
+H,120,4.5,31.5,0.072,0.8,two 2 s,66.065,3.1135,3.6507,terminal floor,True,False
+H,120,4.5,31.5,0.072,0.8,retry at 60,61.095,4.5466,2.5,terminal floor,False,False
+stress,120,4.5,28.35,0.108,0.75,none,65.69,1.125,,terminal floor,True,False
+stress,120,4.5,28.35,0.108,0.75,early 2,58.54,3.0618,3.9599,terminal floor,True,False
+stress,120,4.5,28.35,0.108,0.75,early 4,51.325,3.2634,3.7152,terminal floor,True,False
+stress,120,4.5,28.35,0.108,0.75,late 2,58.0,5.1532,2.3528,terminal floor,False,False
+stress,120,4.5,28.35,0.108,0.75,two 2 s,51.19,3.6374,3.3332,terminal floor,True,False
+stress,120,4.5,28.35,0.108,0.75,retry at 60,58.54,3.0618,3.9599,terminal floor,False,False
+H,130,4.3,31.5,0.072,0.8,none,67.9,1.0796,,terminal floor,True,False
+H,130,4.3,31.5,0.072,0.8,early 2,61.1,2.924,3.9087,terminal floor,True,False
+H,130,4.3,31.5,0.072,0.8,early 4,54.265,3.0834,3.7066,terminal floor,True,False
+H,130,4.3,31.5,0.072,0.8,late 2,58.47,4.5717,2.4999,terminal floor,False,False
+H,130,4.3,31.5,0.072,0.8,two 2 s,54.195,3.3766,3.3847,terminal floor,True,False
+H,130,4.3,31.5,0.072,0.8,retry at 60,60.0,5.0811,2.2493,terminal floor,False,False
+stress,130,4.3,28.35,0.108,0.75,none,55.54,1.1516,,terminal floor,True,False
+stress,130,4.3,28.35,0.108,0.75,early 2,48.49,3.2742,3.7233,terminal floor,True,False
+stress,130,4.3,28.35,0.108,0.75,early 4,41.35,3.527,3.4565,terminal floor,True,False
+stress,130,4.3,28.35,0.108,0.75,late 2,55.54,1.1516,,terminal floor,False,False
+stress,130,4.3,28.35,0.108,0.75,two 2 s,41.16,4.0287,3.026,terminal floor,True,False
+stress,130,4.3,28.35,0.108,0.75,retry at 60,48.49,3.2742,3.7233,terminal floor,False,False
+H,130,4.5,31.5,0.072,0.8,none,78.06,1.0797,,terminal floor,True,True
+H,130,4.5,31.5,0.072,0.8,early 2,71.295,2.7679,4.1291,terminal floor,True,False
+H,130,4.5,31.5,0.072,0.8,early 4,64.5,2.901,3.9397,terminal floor,True,False
+H,130,4.5,31.5,0.072,0.8,late 2,70.88,4.3767,2.6113,terminal floor,True,False
+H,130,4.5,31.5,0.072,0.8,two 2 s,64.445,3.1401,3.6396,terminal floor,True,False
+H,130,4.5,31.5,0.072,0.8,retry at 60,60.77,4.5716,2.5,terminal floor,False,False
+stress,130,4.5,28.35,0.108,0.75,none,64.06,1.1517,,terminal floor,True,False
+stress,130,4.5,28.35,0.108,0.75,early 2,57.07,3.0812,3.9565,terminal floor,True,False
+stress,130,4.5,28.35,0.108,0.75,early 4,50.015,3.2859,3.71,terminal floor,True,False
+stress,130,4.5,28.35,0.108,0.75,late 2,58.0,5.3423,2.282,terminal floor,False,False
+stress,130,4.5,28.35,0.108,0.75,two 2 s,49.88,3.6748,3.3174,terminal floor,True,False
+stress,130,4.5,28.35,0.108,0.75,retry at 60,57.07,3.0812,3.9565,terminal floor,False,False

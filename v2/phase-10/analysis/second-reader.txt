@@ -1,0 +1,5 @@
+FreeCAD ['1', '0', '0']
+H01J_receiver.step 1 True 742426.4917
+J00-installed-study.step 125 True 2129022.6469
+L01J_slide.step 1 True 14612.5211
+P01J_tray.step 1 True 241731.111
