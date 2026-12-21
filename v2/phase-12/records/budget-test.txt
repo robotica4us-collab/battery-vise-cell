@@ -1,0 +1,1 @@
+Passed. Checked subtotal ranges, edits, zero, filters, comparison replacement, shared lab, saved-state round trip and CSV rows. In-memory DOM only.

@@ -1,0 +1,20 @@
+ID,Pieces,Material,Stock in,CAD span mm,Total excess mm in order of stock,Setup and inspection priorities,Review CAD
+H01J,2,6061-T651,3.625 x 4 x 8.25,88.0 x 99.25 x 204.0,4.075 x 2.35 x 5.55,"Common datum for reaction shoulders, joint pilot and seal. Gauge two rear sensors, thin roof and cable exit.",phase-10/cad/H01J_receiver.step
+H02C,2,6061-T651,2 x 3.75 x 8.25,45.5 x 88.0 x 204.0,5.3 x 7.25 x 5.55,"Locate cover and guides on a master. Check flatness, service alignment and retained support.",phase-12/cad/detail/H02C-study.step
+H03,2,17-4 PH trial,D 1.625 x 1.75,39.98 x 41.0,1.295 x 3.45,"Turn journal and pilot on the same axis. Check internal hex engagement, corners and runout.",phase-12/cad/detail/H03-study.step
+L01J,2,17-4 PH trial,0.625 x 1 x 7.75,11.5 x 21.25 x 192.0,4.375 x 4.15 x 4.85,"Support 4 mm web. Verify flatness, burrs, 3.15 blind depth, 0.85 roof and both lands.",phase-10/cad/L01J_slide.step
+P01J,3,6061-T651,2 x 4.5 x 8.25,47.5 x 109.0 x 198.0,3.3 x 5.3 x 11.55,"Support rim for reverse features. Check round pilot, slot, head seating and cable envelope on both receivers.",phase-10/cad/P01J_tray.step
+P02,3,6061,0.188 x 4.25 x 6.625,3.0 x 105.0 x 165.0,1.762 x 2.95 x 3.275,"Use a full backing plate. Check flatness, clamping pattern, relief and gasket after finish.",phase-12/cad/detail/P02-study.step
+Lock01,4,17-4 PH trial,D 0.688 x 1.375,15.84 x 29.3,1.622 x 5.625,Finish guide lands together. Check bore after treatment.,phase-12/cad/detail/Lock01-study.step
+Lock02,4,6061-T6,D 0.625 x 1.75,13.9 x 39.9,1.975 x 4.55,Turn then locate flex slot and cross pin. Check coil removal.,phase-12/cad/detail/Lock02-study.step
+Lock03,4,Hard steel trial,D 0.375 x 1.5,7.4 x 32.3,2.125 x 5.8,"Check tip hardness, stem concentricity, thread root and retention.",phase-12/cad/detail/Lock03-study.step
+Lock04,4,Steel trial,D 0.312 x 0.5,6.5 x 7.45,1.437 x 5.25,Verify plunger and cross-pin before any turning.,phase-12/cad/detail/Lock04-study.step
+G1,1,6061-T6,2.75 x 4.375 x 4.375,64.0 x 106.6 x 108.0,5.85 x 4.525 x 3.125,Establish rail surface then motor pilot and screw axis. Quote actual center distance and wiring exit.,phase-12/cad/detail/G1-study.step
+G2,1,6061 sheet,0.1 x 2.5 x 3.375,2.0 x 61.0 x 80.4,0.54 x 2.5 x 5.325,Extra thickness vs legacy 0.080 stock. Back the sheet to finish the 2 mm cover or specify finished gauge.,phase-12/cad/detail/G2-study.step
+G3,1,Clear polycarbonate,0.125 x 3.75 x 3.875,3.0 x 91.6 x 94.1,0.175 x 3.65 x 4.325,"Verify actual gauge, mounting and coolant compatibility. No safety guarding function.",phase-12/cad/detail/G3-study.step
+G4,1,4140 prehard,D 2.5 x 2.5,62.0 x 60.0,1.5 x 3.5,"Check holder engagement, shank runout, pull stud and static load retention.",phase-12/cad/detail/G4-study.step
+G5,2,6061-T6,0.625 x 1.75 x 4,14.0 x 37.8 x 98.0,1.875 x 6.65 x 3.6,Machine the pair against the same rail and nut datums.,phase-12/cad/detail/G5-study.step
+G6K,2,7075-T6,1.25 x 1.75 x 4.25,28.0 x 42.0 x 104.9,3.75 x 2.45 x 3.05,Common profile including the diagonal through the foot. Inspect pair envelope and both bolt patterns.,phase-11/cad/K03-finger.step
+G7,2,4140 prehard,D 1 x 0.75,24.8 x 13.6,0.6 x 5.45,Turn pad pair. Confirm contact and low-friction rotation under load.,phase-12/cad/detail/G7-study.step
+G9,2,1018,D 0.75 x 0.25,16.0 x 1.8,3.05 x 4.55,Allow extra bar for parting and thin washer finishing.,phase-12/cad/detail/G9-study.step
+G10,1,4140 prehard,D 0.562 x 0.375,13.0 x 5.5,1.287 x 4.025,Confirm ring attachment and home repeatability before finish.,phase-12/cad/detail/G10-study.step

@@ -1,0 +1,43 @@
+"""Generate blank evidence forms into a new directory. Never replace entered records."""
+from pathlib import Path
+import csv,sys
+base=Path(sys.argv[1]) if len(sys.argv)>1 else Path('new-blank-forms')
+base.mkdir(parents=True,exist_ok=True)
+def save(name,cols,rows):
+    with (base/(name+'.csv')).open('x',newline='') as f:
+        w=csv.writer(f)
+        w.writerow(cols)
+        for r in rows:
+            assert len(r)<=len(cols)
+            w.writerow([*r,*(['']*(len(cols)-len(r)))])
+gates=[
+('01','Machine fit','Machine owner','Actual model, options, fixture positions, door, full sweep and service envelope on both stations.','Minimum measured margin exceeds approved tolerance, deflection and service stack at every checked condition.','clearance'),
+('02','Inert fixture','Toolmaker','Inspect print scale, free movement, pin lifts and single faults.','Either pin blocks release. Missing or stuck followers cannot be treated as safe. Reject damage, binding or false acceptance.','fixture-log'),
+('03','Single release sample','Supplier + design','Exact part drawing, duty, minimum hot curve at actual terminal conditions, stroke, drag, return and end margins.','Positive pull margin over every required gap including uncertainties. Independent return and protected tip proven at both tolerance extremes.','test_register + phase-9/supplier-curve'),
+('04','Mechanical proof','Mechanical lead','Reaction, shoulder and hub load, threads, seal heat, wear, end play, actuator removal, two guide positions and single-point faults.','Signed structural load cases and proof limits met. Positive attachment retained under faults. No permanent shift, release, looseness or seat ambiguity.','trace'),
+('05','Power module','Electrical lead','8S pack, 6S gripper, charging, fault protection, return energy, high/low charge, hot and cold, current peaks, insulation and restraint.','Approved pack and charger pairings. All paths stay in written component limits during transfers, faults and recovery.','energy-log'),
+('06','Exchange interlock','Controls + machine safety','Isolated test stand with captured inert payload. Challenge each transition and hold state, stale radio, reboot, signal wiring and BMS trips.','No motion or completion on faults. Independent stop, attachment, full lock, support, no-load contacts and deliberate local recovery proven.','phase-10/analysis/exchange-conditions'),
+('07','Reserve and exchange','Electrical + reliability','Time the entire transfer with diagnostics, approved low starting voltage, stress, 60 s fault and any necessary relock. All six pairings.','At least 72 s inclusive on worst case and all component limits met. A normal service goal is 15 s. No automatic retry, unintended release, live disconnect or reset.','exchanges'),
+('08','Vise force','Workholding engineer','Both DX6 serials. Vary jaw, torque, low charge, temperature, lubricant and realistic setup. Check dwell and loss of power on a secured fixture.','Measured lower bound stays over the job minimum through longest dwell. Peak below part and fixture limits. Safe release and breakaway validated.','vise-load'),
+('09','Gripper','Handling specialist','Captured coupon. Check travel, centering, geometry, fatigue, moment, wet friction, worst acceleration, stall, retention, energy loss and float.','Verified grip, pose, loss response and supported release. No false capture or drift. Load and acceleration limits signed for this part.','grip-log'),
+('10','Changer and machine','OEM + integrator','Review complete mass, center of gravity, moment, gauge length, runout, park drift, orientation and exact magazine path.','Machine-specific acceptance, independent spindle inhibit, empty parked tool and validated interlocks. No dependence on wireless messages as safeguards.','trace'),
+('11','Monitored trial','Manufacturing lead','Dry simulation and guarded handling first. Then inexpensive representative parts. Inspect every transfer. Conduct attended 30+ minute and longest recipe trials.','All recipe, tool, force, dimension, thermal and chip limits met at approved sample count. Remaining battery covers worst recovery. No unexplained events.','job-log'),
+('12','Unattended decision','Responsible site authority','Formal machine and process risk review including fire, coolant, chips, tool breakage, power loss, monitoring, response and change control.','Signed, scope-limited approval from authorized team after documented validation. No unattended use by default.','trace')]
+save('gates',['ID','Review','Proposed reviewer','Required evidence','Acceptance basis','Record key','Status','Run or trace','Reviewer','Date','Disposition'],[(*g,'PENDING') for g in gates])
+save('clearance',['Station','Envelope feature','Nominal model mm','Measured space mm','Manufacturing and dynamic allowance mm','Additional approved clearance mm','Residual margin mm','Location and travel','Evidence','Reviewer'],[(v,p,m) for v in ['A','B'] for p,m in [('Forward from vise face',114.25),('Below vise base',7.22),('Docked height above base',131.78),('Lift height before hand clearance',211.78),('Across housing',204),('Slide and glove access',''),('Cable exit and tool access',''),('Other station, sweep and service','')]])
+save('fixture-log',['Case','Reference only','Print ID','Measured left mm','Measured right mm','Actual slide mm','Defect or response','Photo or trace','Disposition'],[('Pocket depth','3.15 mm'),('Roof','0.85 mm'),('At home','2.65 mm pin projection'),('Left withdrawn','Right blocks'),('Right withdrawn','Left blocks'),('Both down','3.20 mm withdrawal'),('Gauge H','6.50 mm travel'),('Pins under plate','0.55 mm rise'),('Full travel','11 mm, supported'),('Missing left','G blocks'),('Missing right','G blocks'),('Follower down','False closure challenge'),('Reinstall','Both seated')])
+save('exchanges',['Trial','Drive','Pack','Drive serial','Pack serial','Contact cycles on pack','Condition','Initial reserve V','Minimum loaded reserve V','Peak A','Transfer s','Backup s','Verified source isolation','Support verified','Both heads verified','Both locks verified','No restart or reset','Fault ID if any','Trace ID','Disposition','Initials'],[(1+6*n+3*j+k,s,'P'+str(k+1)) for n in range(84) for j,s in enumerate('AB') for k in range(3)])
+save('vise-load',['Station','Hold case','Vise serial','Jaw ID','Part or recipe','Approved force min lbf','Approved force max lbf','Opening in','Screw torque ft-lbf','Initial lbf','Minimum during hold lbf','Force uncertainty lbf','Highest lbf','Final lbf','Hold min','Release N m','Loaded pack V','Peak A','Temperature C','Measured shift in','Trace','Disposition'],[(s,t) for s in 'AB' for t in ('Short captured sample','30 min or longer','Longest job plus approved recovery delay','Hot and low charge','Power removed, captured fixture')])
+save('grip-log',['Coupon ID','Material and finish','Mass lb','Center offset mm','Surface condition','Finger mount','Hold s','Max effective acceleration g','Minimum pad force lbf','Slip mm','Park diameter mm','Power loss capture','Trace','Disposition'],[[''] for _ in range(10)])
+save('job-log',['Recipe revision','Part ID','Vise ID','Jaw ID','Tool set','Program revision','Planned min','Actual min','Min holding force lbf','Detection evidence','Inspection result','Chip and coolant state','Remaining Wh','Recovery Wh required','Trace','Reviewer','Disposition'],[[''] for _ in range(12)])
+save('energy-log',['Unit','Serial','Measured usable Wh','Contingency Wh','Idle branch W at battery','Run hours','Number of moves','Incremental Wh per move','Other Wh','Remaining Wh after contingency','Min loaded V','Peak supplied A','Peak return A','Temperature C','Trace'],[[s] for s in ['Vise A','Vise B','Gripper','Spare']])
+save('trace',['ID','Date','Test configuration','Person','Instrument ID','Calibration due','Uncertainty','Condition','Required response','Observed response','Raw file or photo','Disposition','Action and retest','Approved by'],[[''] for _ in range(16)])
+# Per-pack sustained energy, measured at pack leads. Explicit example inputs only.
+rows=[]
+for unit,wh in [('One vise',86),('Gripper',66.6)]:
+    for hours in [.5,4,8,12]:
+        for w in (2,4,6):
+            cycles=int(hours/.5);moves=cycles*2;available=.6*wh;need=hours*w+moves*.2
+            rows.append([unit,wh,hours,cycles,w,moves,.2,round(available,2),round(need,2),round(available-need,2),round((available-.2*moves)/hours,3)])
+save('shift-examples',['Unit','Nameplate Wh','Hours','Half hour jobs','Assumed continuous W','Illustrative moves','Extra Wh per move','60 percent planning Wh','Total assumed Wh','Remaining planning Wh','Maximum continuous W at these moves'],rows)
+print('Blank forms built. 504 planned exchanges, no physical observations.')

@@ -1,0 +1,13 @@
+Case,Effective F,Stack Ohm,Initial V,Efficiency,Load on logic reserve,s at 401.84 mA,Effective F for 72s,Total average constant 5V mA at 72 s excluding pulse,Additional mA beyond 301.84 at 72 s
+H,31.5,0.072,4.3,0.8,Isolated release load,73.225,30.97,408.38,106.54
+H,31.5,0.072,4.3,0.8,One pull,65.925,34.11,369.53,67.69
+H,31.5,0.072,4.3,0.8,Two pulls,58.52,37.29,330.33,28.49
+H,31.5,0.072,4.5,0.8,Isolated release load,84.15,26.95,466.51,164.67
+H,31.5,0.072,4.5,0.8,One pull,76.885,29.67,427.82,125.98
+H,31.5,0.072,4.5,0.8,Two pulls,69.54,32.42,388.82,86.98
+Stress,28.35,0.108,4.3,0.75,Isolated release load,60.035,34.0,339.08,37.24
+Stress,28.35,0.108,4.3,0.75,One pull,52.47,37.57,299.67,-2.17
+Stress,28.35,0.108,4.3,0.75,Two pulls,44.635,41.21,259.62,-42.22
+Stress,28.35,0.108,4.5,0.75,Isolated release load,69.195,29.5,387.17,85.33
+Stress,28.35,0.108,4.5,0.75,One pull,61.7,32.57,348.06,46.22
+Stress,28.35,0.108,4.5,0.75,Two pulls,54.005,35.69,308.32,6.48

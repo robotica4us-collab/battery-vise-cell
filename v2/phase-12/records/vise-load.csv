@@ -1,0 +1,11 @@
+Station,Hold case,Vise serial,Jaw ID,Part or recipe,Approved force min lbf,Approved force max lbf,Opening in,Screw torque ft-lbf,Initial lbf,Minimum during hold lbf,Force uncertainty lbf,Highest lbf,Final lbf,Hold min,Release N m,Loaded pack V,Peak A,Temperature C,Measured shift in,Trace,Disposition
+A,Short captured sample,,,,,,,,,,,,,,,,,,,,
+A,30 min or longer,,,,,,,,,,,,,,,,,,,,
+A,Longest job plus approved recovery delay,,,,,,,,,,,,,,,,,,,,
+A,Hot and low charge,,,,,,,,,,,,,,,,,,,,
+A,"Power removed, captured fixture",,,,,,,,,,,,,,,,,,,,
+B,Short captured sample,,,,,,,,,,,,,,,,,,,,
+B,30 min or longer,,,,,,,,,,,,,,,,,,,,
+B,Longest job plus approved recovery delay,,,,,,,,,,,,,,,,,,,,
+B,Hot and low charge,,,,,,,,,,,,,,,,,,,,
+B,"Power removed, captured fixture",,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,5 @@
+Unit,Serial,Measured usable Wh,Contingency Wh,Idle branch W at battery,Run hours,Number of moves,Incremental Wh per move,Other Wh,Remaining Wh after contingency,Min loaded V,Peak supplied A,Peak return A,Temperature C,Trace
+Vise A,,,,,,,,,,,,,,
+Vise B,,,,,,,,,,,,,,
+Gripper,,,,,,,,,,,,,,
+Spare,,,,,,,,,,,,,,

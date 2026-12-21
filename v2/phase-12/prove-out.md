@@ -1,0 +1,40 @@
+# Evidence plan for a specific machine and recipe
+
+Use a fresh copy of records for each controlled revision. All cells for actual measurements start empty. These are engineering review requirements. The site and machine builder determine approved safeguarding, test methods, procedures, allowable limits and people. Stop at the first discrepancy, retain the evidence and resolve it before resuming. Do not use live machine motion to find a collision. Never bypass a guard, hold a workpiece under a suspended load or treat an emergency stop as energy isolation.
+
+## 1. Establish a physical reference
+
+- Record machine serial, changer, taper, holder, vise serial, jaw stack, fixture coordinates and revision. Survey each station, the gap between them and the guarded service envelope. Record the worst point and uncertainty. Upper bound assumptions alone are inconclusive.
+- Use the free-standing, unpowered fixture. Record the printed dimensions, pocket depth, pin projection and return, 6.50 mm gauge position, 11 mm slide and false-seating cases. The stamped letters on the instructions refer to file names. A missing head and a jammed follower can imitate a closed slide. The head can also clear before the slide reaches its nominal end. The pack needs independent support throughout.
+- Evaluate one real stud/probe pair across worst offsets, nearby metal, spray, temperature and wiring faults before receiving production parts. A position sensor is insufficient evidence of applied load. Challenge a loose stud separately from an absent one. Review static and fatigue margins on ears, hub, reaction surfaces, fasteners, flange, blocking pins and guides.
+
+## 2. Qualify a lock before the housing
+
+Request the curve and drawing described in Phase 9. Work on a copy of supplier-curve.csv. Each certified hot lower bound minus its uncertainty must exceed the applicable force target at the corresponding actual gap. Resolve unreported gaps and thickness or force changes before proceeding. Include hot-low voltage, cold-inrush, true lash, full seating, worst travel, final seal friction, contaminated return, misalignment, loaded binding and recovery. A room temperature typical curve or a seated force number is insufficient. Validate actual spring rates and guides in both directions, heat path, pin retention and the distinction between under-plate contact and full engagement.
+
+Use the protected instrumented stand only after a machine safety and electrical review. Isolate all hazardous energy for service, including capacitors, stored springs and battery sources. Follow the applicable site procedure and [OSHA hazardous energy rule](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147). Confirm voltage limits, current, protection, DC switching, dry separation, discharge evidence, thermal and charge protections, pack restraint and behavior after regenerative braking at full charge. Wet connectors, unknown seating or lost feedback require a stop and controlled recovery.
+
+## 3. Validation of battery exchange
+
+Use phase-10/analysis/exchange-conditions.csv as a list of simultaneous observations. A code run tests only the listed assumptions. Verify signals continuously during transitions and pauses. Independently demonstrate no possible movement or completion signal from a stuck output, broken wire, false pilot, either missing or stuck lock, disconnected sensor, intermittent contact, reverse insertion, depleted reserve, conflicting command, power return or stale radio message. A PLC or CNC acknowledgment, radio, motor current or M-FIN alone does not provide a safety function.
+
+Record 84 trials for each drive/pack pairing. Use approved conditions including tolerance extremes. The six pairings identify interchangeability, not an instruction to swap on a running machine. Record cumulative mating cycles per connector including any charging cycles. Log every failed attempt. Keep failures, retests and firmware or hardware changes separate. Witness the full normal exchange and the defined 60 s fault case. Demonstrate 72 s inclusive under the actual worst-case load on a protected test stand. A 15 s normal handling goal never overrides safe handling. The reserve duration does not permit 72 s of active motor operation.
+
+## 4. Workholding, lifting and tool change
+
+The responsible engineer must establish the actual cutting force and moment envelope for each recipe, including error cases, jaw contact, loss of preload, surface condition and locating stops. Define the acceptable force range and displacement before testing. The measured minimum minus measurement uncertainty must exceed the approved lower limit at every relevant point. The maximum plus uncertainty must remain below the approved upper limit. Include opening effort at the end of the longest dwell and unpowered retention. A motor can reach commanded torque on a jam.
+
+Use a guarded support for test loads. Verify the gripping force at both pads. Inspect rotation, pad float, guide alignment, gear tooth and fastener loads, release, wet friction, acceleration, moment, upset and failure to retain with power lost. No 10 lb rating is inferred. Assess independent containment or positive capture if loss of power can drop a part. Before any changer test, obtain machine-specific approval for the mass, center of gravity, geometry and movement. Require a physical park check, independently enforced spindle inhibit and empty tool. Do not rotate the gripper. Check full tool paths and neighboring pockets for every permitted orientation.
+
+## 5. Prove a recipe in stages
+
+1. Start with geometry checks, a guarded inert handling test and a captured inexpensive sample. Require positive seating, no drop, no surprise motion, valid feedback and measured workholding through all credible interruptions. Verify the safe recovery path under the approved test plan.
+2. When authorized, use attended, guarded, inexpensive representative parts with inspection at each handoff. Include cutting direction, burrs, coolant, real chip loading and temperature. Preserve load, thermal, motion, energy and dimensional records. A different material, gripping face or offset may require a separate recipe.
+3. Progress to monitored 30-minute-plus work, then to the longest intended cycle and the required recovery delay. Predefine sample counts and repeatability criteria with the responsible team. Verify tool life, broken-tool detection, chip and coolant capacity, alarms and response for an entire planned shift.
+4. Require documented acceptance of hazards and protection, including fire assessment and appropriate detection or suppression, enclosure, unattended response, loss of power, monitoring and restart. A completed log cannot authorize lights-out use. Record the authorized recipe revision, equipment configuration, maintenance interval, approvers and explicit limits. Reassess after changes.
+
+## 6. Plan energy by shift
+
+At the battery leads, determine usable Wh down to the approved loaded cutoff over temperature and age. Subtract recovery allowance and the continuous draw times hours, then subtract the integral of the additional power for each motion and any other loads. Use watt-hours consistently and avoid counting idle power twice. Capture minimum voltage, peak current and any returned power separately. Verify clamp retention without continuous electrical force.
+
+The sensitivity CSV uses 60% of the nominal 86 Wh per vise and 66.6 Wh gripper as illustrative planning allowances. It assumes two movements per half-hour job per unit, an extra 0.2 Wh per movement and 2, 4 or 6 W continuous. At 4 W for eight hours with 16 jobs that is 38.4 Wh, leaving 13.2 per vise and 1.56 on the gripper. At 6 W the gripper is 14.44 Wh short. Real sequences can have more moves. There is no demonstrated runtime. Without an automated service system, **no manual battery exchange can be counted during an unattended interval**. Each active pack must finish the interval and recovery independently. Two equally depleted vises cannot both rely on one spare. Measure charger turnaround against the attended service schedule.
