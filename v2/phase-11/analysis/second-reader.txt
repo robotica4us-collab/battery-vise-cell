@@ -1,0 +1,4 @@
+FreeCAD ['1', '0', '0']
+K01-parked.step 100 True 977605.0412
+K02-four-inch.step 100 True 977605.0407
+K03-finger.step 1 True 34722.6687
