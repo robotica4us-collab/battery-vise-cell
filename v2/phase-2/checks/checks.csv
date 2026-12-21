@@ -1,0 +1,41 @@
+Screen,Value,Unit,Status,Basis
+Largest internal overlap,0,mm3,PASS,1225 pairs including 135 Boolean intersections after box exclusions
+Largest vise overlap,0,mm3,PASS,400 pairs including 9 Boolean intersections after box exclusions
+Axial engagement swept volume,0.0,mm3,PASS,50 mm in Y at matching hex clock and aligned screw. Pad and height contacts are nominally tangent.
+External hub rotational sweep,0.0,mm3,PASS,"Full journal cylinder against housing, mounting hardware and nominal seal geometry. Lip interference is not modeled."
+Vertical removal of gauge,0,mm3,PASS,"80 mm lift. No surrounding machine, hands, latch or connector included."
+Motor cylindrical gauge under cover,0.0,mm3,PASS,"Full diameter to tail, conservative for the axial installation check"
+Largest straight tool overlap,0.0,mm3,PASS,"32 shank / counterbore corridors. Excludes holders, setup, vise clamps, drills at depth and tap torque."
+Projection,114.25,mm,PASS,4.50 in packaging target only. Actual VF-4SS sweep still required.
+Envelope high point above base,122.7792,mm,PASS,"Gauge nominal, before latch, connector and machine clearances"
+Below base,7.2208,mm,PASS,Must overhang table edge. Verify actual clearance.
+Way gap below rail,0.7708,mm,PASS,Depends on unmeasured casting underside
+Ear top below bed,1.7458,mm,PASS,Top lip removed. Set screws now reference the base outboard of the way.
+Trim screw in lower ear,13.2208,mm,PASS,Approximate geometric engagement. Check base top contact and wear.
+Trim bore to ear throat,1.5,mm,PASS,5 mm access bore above lower tapped length.
+M6 major to base top boundary,0.90735,mm,REVIEW,Rounded R10 base corner and 1.5 mm chamfer from inherited model. Verify spot or revise position.
+Jaw front at 9 in,-1.2192,mm,PASS,Y from vise face. Standard jaw plates. Swept front carrier truncated at Y -100.
+Discarded lip intrusion at 9 in,10.7808,mm,PASS,Axial overlap of former top hook at Y -12 with the assumed jaw at standard full travel. This lip was removed.
+Opening with two 0.922 in plates,218.5924,mm,PASS,"If substituted for two 0.725 in jaws with unchanged seat datums. Illustrative, no allowance for jaw features."
+Web side gap,1.5,mm,PASS,Per side on original simplified web
+Tip to hub cap heads,1.216,mm,PASS,Axial screen. Confirm tip length and socket screw heads.
+Hex axial overlap,31.584,mm,PASS,Before lead-ins. Not a torque rating.
+Hex across-flats difference,0.2,mm,PASS,Nominal only. Confirm corner finish and runout.
+Pilot radial gap,0.1,mm,PASS,"Preliminary. Locators establish center, pending vendor fits."
+Pilot to M4 clearance-hole ligament,1.25,mm,REVIEW,"Thin wall at eight clearance holes. Check locators, material and stress."
+Cap roof thickness at motor,4.5,mm,PASS,Above the motor bore before the battery. Gasket narrower than this wall.
+Tail to internal cap,2.5,mm,PASS,Check actual motor and lead bend
+Blind pocket reach ratio housing,2.795276,D,PASS,R10 side bays using a 3/4 in end mill
+Blind pocket reach ratio cover,2.244094,D,PASS,R10 side bays using a 3/4 in end mill
+Moving carrier minimum at 9 in,2.129382,mm,PASS,"Nearest part H01_integral_housing. Nominal 9 in opening, standard jaws only. Verify on each vise."
+Axial withdrawal to tangency,31.584,mm,PASS,"Perfect alignment only. Add space for engagement, runout, pads and handling."
+Front reach after 50 mm withdrawal,164.25,mm,PASS,Open-door service position only. Requires handling room beyond this point.
+Battery top after 80 mm lift,202.7792,mm,PASS,"From base. Illustrative gauge travel, without glove, latch or guide hardware."
+M4 mount screw in motor,5.0,mm,PASS,Nominal insertion without chamfers. Verify usable thread and bottom clearance.
+M4 hub screw in motor,5.8,mm,PASS,Nominal insertion without chamfers. Verify usable thread and bottom clearance.
+M5 cover screw in H01,9.6,mm,PASS,"Nominal insertion. Validate effective thread, torque and compression stop."
+STEP H01_integral_housing.step,1,solids,PASS,"Read back with Open CASCADE, check count, BRep validity and total volume."
+STEP H02_dock_cover.step,1,solids,PASS,"Read back with Open CASCADE, check count, BRep validity and total volume."
+STEP H03_drive_hub.step,1,solids,PASS,"Read back with Open CASCADE, check count, BRep validity and total volume."
+STEP DX6-V2-Phase2-B.step,50,solids,PASS,"Read back with Open CASCADE, check count, BRep validity and total volume."
+STEP DX6-reference.step,8,solids,PASS,"Read back with Open CASCADE, check count, BRep validity and total volume."

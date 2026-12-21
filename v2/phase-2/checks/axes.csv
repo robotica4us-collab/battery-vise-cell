@@ -1,0 +1,40 @@
+Study part,Interface,Direction into part,Face X mm,Face Y mm,Face Z mm,Nominal geometry only • mm • no production tolerances
+H01,Mount 1,+Y,31.4119,36.5,13.01124,8 dia spot to Y44.25. 4.30 dia to Y68.25. M4 x 30 reference with 1 mm seal washer.
+H01,Mount 2,+Y,13.01124,36.5,31.4119,8 dia spot to Y44.25. 4.30 dia to Y68.25. M4 x 30 reference with 1 mm seal washer.
+H01,Mount 3,+Y,-13.01124,36.5,31.4119,8 dia spot to Y44.25. 4.30 dia to Y68.25. M4 x 30 reference with 1 mm seal washer.
+H01,Mount 4,+Y,-31.4119,36.5,13.01124,8 dia spot to Y44.25. 4.30 dia to Y68.25. M4 x 30 reference with 1 mm seal washer.
+H01,Mount 5,+Y,-31.4119,36.5,-13.01124,8 dia spot to Y44.25. 4.30 dia to Y68.25. M4 x 30 reference with 1 mm seal washer.
+H01,Mount 6,+Y,-13.01124,36.5,-31.4119,8 dia spot to Y44.25. 4.30 dia to Y68.25. M4 x 30 reference with 1 mm seal washer.
+H01,Mount 7,+Y,13.01124,36.5,-31.4119,8 dia spot to Y44.25. 4.30 dia to Y68.25. M4 x 30 reference with 1 mm seal washer.
+H01,Mount 8,+Y,31.4119,36.5,-13.01124,8 dia spot to Y44.25. 4.30 dia to Y68.25. M4 x 30 reference with 1 mm seal washer.
+H01,Motor locator 1,-Y,-34,68.25,0,4 dia x 6.35 cylindrical depth. Pin fit pending.
+H01,Motor locator 2,-Y,34,68.25,0,4 dia x 6.35 cylindrical depth. Pin fit pending.
+H01,Cover tap 1,-Y,-95,68.25,-24,M5 reference. 4.20 dia x 13.25 cylindrical core. Check tap lead and drill point.
+H02,Cover clearance 1,-Y,-95,114.25,-24,9.60 dia x 5.60 spot. 5.50 dia through. M5 x 50 reference.
+H01,Cover tap 2,-Y,-43,68.25,-37,M5 reference. 4.20 dia x 13.25 cylindrical core. Check tap lead and drill point.
+H02,Cover clearance 2,-Y,-43,114.25,-37,9.60 dia x 5.60 spot. 5.50 dia through. M5 x 50 reference.
+H01,Cover tap 3,-Y,-95,68.25,24,M5 reference. 4.20 dia x 13.25 cylindrical core. Check tap lead and drill point.
+H02,Cover clearance 3,-Y,-95,114.25,24,9.60 dia x 5.60 spot. 5.50 dia through. M5 x 50 reference.
+H01,Cover tap 4,-Y,-43,68.25,37,M5 reference. 4.20 dia x 13.25 cylindrical core. Check tap lead and drill point.
+H02,Cover clearance 4,-Y,-43,114.25,37,9.60 dia x 5.60 spot. 5.50 dia through. M5 x 50 reference.
+H01,Cover tap 5,-Y,95,68.25,-24,M5 reference. 4.20 dia x 13.25 cylindrical core. Check tap lead and drill point.
+H02,Cover clearance 5,-Y,95,114.25,-24,9.60 dia x 5.60 spot. 5.50 dia through. M5 x 50 reference.
+H01,Cover tap 6,-Y,43,68.25,-37,M5 reference. 4.20 dia x 13.25 cylindrical core. Check tap lead and drill point.
+H02,Cover clearance 6,-Y,43,114.25,-37,9.60 dia x 5.60 spot. 5.50 dia through. M5 x 50 reference.
+H01,Cover tap 7,-Y,95,68.25,24,M5 reference. 4.20 dia x 13.25 cylindrical core. Check tap lead and drill point.
+H02,Cover clearance 7,-Y,95,114.25,24,9.60 dia x 5.60 spot. 5.50 dia through. M5 x 50 reference.
+H01,Cover tap 8,-Y,43,68.25,37,M5 reference. 4.20 dia x 13.25 cylindrical core. Check tap lead and drill point.
+H02,Cover clearance 8,-Y,43,114.25,37,9.60 dia x 5.60 spot. 5.50 dia through. M5 x 50 reference.
+H01,Height adjuster,+Z,-88.0,-8.0,-9,M6 x 20 reference. Tap lower 15 from below. 5 dia access through. Socket facing up.
+H01,Clamp pad stud,+X,-102.0,-17.5,24.0,M8 reference. 6.8 dia through. Final pad and swivel neck pending.
+H01,Height adjuster,+Z,88.0,-8.0,-9,M6 x 20 reference. Tap lower 15 from below. 5 dia access through. Socket facing up.
+H01,Clamp pad stud,-X,102.0,-17.5,24.0,M8 reference. 6.8 dia through. Final pad and swivel neck pending.
+H03,Output screw 1,+Y,12.5,5.5,0.0,"7.30 dia to Y42.30, 4.5 dia through. M4 x 10 reference. Shares socket corner relief."
+H03,Output screw 2,+Y,6.25,5.5,10.82532,"7.30 dia to Y42.30, 4.5 dia through. M4 x 10 reference. Shares socket corner relief."
+H03,Output screw 3,+Y,-6.25,5.5,10.82532,"7.30 dia to Y42.30, 4.5 dia through. M4 x 10 reference. Shares socket corner relief."
+H03,Output screw 4,+Y,-12.5,5.5,0.0,"7.30 dia to Y42.30, 4.5 dia through. M4 x 10 reference. Shares socket corner relief."
+H03,Output screw 5,+Y,-6.25,5.5,-10.82532,"7.30 dia to Y42.30, 4.5 dia through. M4 x 10 reference. Shares socket corner relief."
+H03,Output screw 6,+Y,6.25,5.5,-10.82532,"7.30 dia to Y42.30, 4.5 dia through. M4 x 10 reference. Shares socket corner relief."
+H03,Output locator 1,-Y,10.3923,46.5,6.0,"4 dia x 4 flat-bottom model. Match pin length, bottom type and fit to vendor."
+H03,Output locator 2,-Y,-10.3923,46.5,6.0,"4 dia x 4 flat-bottom model. Match pin length, bottom type and fit to vendor."
+H03,Output locator 3,-Y,-0.0,46.5,-12.0,"4 dia x 4 flat-bottom model. Match pin length, bottom type and fit to vendor."
