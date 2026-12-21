@@ -1,10 +1,10 @@
 # Build list
 
-Everything to buy comes to about **$2,546**, without the metal, without the Haas kits and without the mill. Prices were looked up on December 19 and 20, 2026, without tax or shipping. Every row links to a shop. Where it also says estimate, the price is my guess, because the shop didn’t list one for that exact part. Nothing here has been ordered or tried yet.
+Everything to buy comes to about **$2,548**, without the metal, without the Haas kits and without the mill. Prices were looked up on December 19 to 21, 2026, without tax or shipping. Every row links to a shop. Where it also says estimate, the price is my guess, because the shop didn’t list one for that exact part. Nothing here has been ordered or tried yet.
 
 | For | Total |
 |---|---:|
-| Vise drives (two of them) | $1,169.00 |
+| Vise drives (two of them) | $1,171.04 |
 | Charging and setup | $193.98 |
 | Gripper | $615.30 |
 | Relay box and Haas | $81.73 |
@@ -27,17 +27,17 @@ The parts to cut are in [parts-and-stock.md](parts-and-stock.md).
 | Battery protection **(first)** | 2 | $15.00 | 6S Li-ion board with balancing, 20 A or more | [Walmart](https://www.walmart.com/ip/6S-20A-BMS-22-2V-Lithium-Battery-Protection-Board-Balanced-25-2V-18650-Protection-Board/17786862253), estimate | One on every pack, the spare too. On the pack’s big face it can be up to 66 x 52 mm and 6 mm thick. I could not confirm the size of this one. |
 | Battery plug **(first)** | 2 | $3.40 | Amass XT60E-M, panel mount, 2 x M2.5 | [AndyMark](https://www.andymark.com/products/xt60-panel-mount-m) | The only fixed part in the bay. Check its screw spacing, about 20.4 mm, before you drill the housing. AndyMark’s stock was unclear on Dec 20. |
 | 9 V backup cell **(first)** | 2 | $18.19 | Energizer Ultimate Lithium 9 V, L522BP | [Zoro](https://zoro.com/energizer-ultimate-lithium-9v-lithium-battery-9v-dc-l522bp/i/G5233886) | Runs the controller while the pack is out. Any 9 V works. An alkaline one costs about $5 but can leak, so change it every year. |
-| 9 V snap **(first)** | 2 | $1.00 | Keystone 233 snap with 6 in leads | [DigiKey](https://www.digikey.com/en/products/detail/keystone-electronics/233/68726), estimate | The cell stands in its own pocket, so it needs no clip. |
+| 9 V snap **(first)** | 2 | $1.00 | Keystone 233 snap with 6 in leads | [DigiKey](https://www.digikey.com/en/products/detail/keystone-electronics/233/68726), estimate | The cell stands beside the pack and a foam block on the cover holds it, so it needs no clip. |
 | Clamp sensor switch **(first)** | 2 | $6.87 | Omron D2HW-BR203M, sealed, with leads | [DigiKey](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/D2HW-BR203M/1811864) | A spring pin in the moving jaw presses it when the jaw is on a part. |
 | Clamp sensor small parts | 2 | $18.00 | Spring 0.36 in across, 0.5 in long, 39 lb/in, McMaster 9657K275. O-ring 6 x 1 mm. Cable gland M12 x 1.5. 14 in of 2-wire cable | [Spring, McMaster](https://www.mcmaster.com/9657K275/), [O-ring, McMaster](https://www.mcmaster.com/products/o-rings/system-of-measurement~metric/id~6-mm/width~1-mm/), [Gland, McMaster](https://www.mcmaster.com/products/cord-grips/thread-size~m12-3/), [Cable, McMaster](https://www.mcmaster.com/products/security-cable/number-of-wires~2/), estimate | The spring sets the trip force, about 8 lb. It comes 12 to a pack. |
 | Small electrical parts **(first)** | 2 | $8.50 | 15 A fuse, Grove cable, 100 nF capacitor, resistors: 120 ohm, 1k, 3.3k, 10k, 100k. Diodes 1N5819 and 1N4001 | [Fuse, DigiKey](https://www.digikey.com/en/products/detail/littelfuse-inc/0251015-MXL/776752), [Grove cable, M5Stack](https://shop.m5stack.com/products/4pin-buckled-grove-cable), [Capacitor, McMaster](https://www.mcmaster.com/products/circuit-board-capacitors/), [Resistors, McMaster](https://www.mcmaster.com/products/resistors/), [1N5819, DigiKey](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N5819-E3-73/4764824), [1N4001, DigiKey](https://www.digikey.com/en/products/detail/diotec-semiconductor/1N4001/13164614), estimate | One set for each drive. Get the 50 cm Grove cables, two in a bag, and cut a plug off. The diodes go at the converter’s input, band toward the converter. |
 | Button and vent | 2 | $25.20 | Sealed 12 mm push button, McMaster 8185K14. M12 breather, Amphenol VENT-PS1NBK-O8001 | [Button, McMaster](https://www.mcmaster.com/products/push-button-switches/panel-cutout-diameter~12-mm/), [Vent, DigiKey](https://www.digikey.com/en/products/detail/amphenol-ltw/VENT-PS1NBK-O8001/7898275), estimate | The cover is 8 mm thick there, with room 19 mm across and 21 mm deep behind it. Check the button against that before you order. |
 | Power port | 2 | $34.00 | Rosenberger MagCode 24 V port, M2S112-3XX, 28 mm hole | [Mouser](https://www.mouser.com/c/connectors/power-connectors/dc-power-connectors/?m=Rosenberger), [Nakatanenga](https://nakatanenga.de/en/magcode-powersystem-and-powersystem-pro-plugs/MAG-PS24V-PORT), estimate | Contacts stay dead until the clip is on. |
 | Shaft seal | 2 | $7.72 | McMaster 1199N324, 40 x 52 x 7 mm, Buna-N | [McMaster](https://www.mcmaster.com/1199N324/) | Spring side faces the vise. Buna-N is fine with water-based coolant. |
-| Cover seal | 2 | $2.81 | O-ring, 160 x 2 mm, McMaster 1302N146 | [McMaster](https://www.mcmaster.com/1302N146/) | Comes as a pair. Or 510 mm of 2 mm cord, glued. |
+| Cover seal | 2 | $3.83 | O-ring, 125 x 2 mm, Buna-N | [Tameson](https://tameson.com/products/s276y-x10-nbr-o-ring-125-x-2mm-od-129mm-70-shore-a-10-pieces) | Ten in a pack for $7.66, so you get spares. Or 407 mm of 2 mm cord, glued. |
 | Side clamp screws | 4 | $6.96 | M8 x 13 set screw with a ball tip, McMaster 93339A223 | [McMaster](https://www.mcmaster.com/93339A223/) | Two for each drive. Turn a brass pad for each, 16 mm across and 5 mm thick, with a drill point for the ball. About 5 Nm is enough. |
 | Screws, washers, dowels | 2 | $18.00 | See Hardware below | estimate |  |
-| Battery cover seal and pad | 2 | $6.00 | Buna-N O-ring, 80 x 2 mm. 3 mm closed-cell foam for inside the cover | [O-rings, McMaster](https://www.mcmaster.com/products/o-rings/system-of-measurement~metric/width~2-mm/), estimate | Or 260 mm of 2 mm O-ring cord, glued. |
+| Battery cover seal and pad | 2 | $6.00 | Buna-N O-ring, 80 x 2 mm. Closed-cell foam for inside the cover, 3 mm and 19 mm | [O-rings, McMaster](https://www.mcmaster.com/products/o-rings/system-of-measurement~metric/width~2-mm/), estimate | Or 260 mm of 2 mm O-ring cord, glued. |
 | Wire and plugs **(first)** | 2 | $10.00 | XT60, 7-pin balance plug, silicone wire from 16 to 28 AWG | [XT60, RaceDayQuads](https://www.racedayquads.com/products/xt60-connector-1pc-choose-your-version), [Balance plugs, RaceDayQuads](https://www.racedayquads.com/products/6s-balance-lead-jst-xh-10pcs-6s1p-balance-connector-male-female-plug), [Silicone wire, McMaster](https://www.mcmaster.com/products/silicone-wire/), estimate | Lengths are in Wires below. |
 
 ## Charging and setup
@@ -130,7 +130,7 @@ McMaster sells screws by the pack, 25 to 100 at a time and roughly $10 a pack. T
 | Dowel 4 x 12 mm | 4 | Housing to joint | 68 mm circle, 180° apart. | [McMaster](https://www.mcmaster.com/products/dowel-pins/diameter~4-mm/length~12-mm/) |
 | M4 x 10 cap head | 12 | Hub to joint | Threadlocker. The joint's holes are 7 mm deep. | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m4-1/length~10-mm/) |
 | Dowel 4 x 10 mm | 6 | Hub to joint | 24 mm circle. These carry the torque. | [McMaster](https://www.mcmaster.com/products/dowel-pins/diameter~4-mm/length~10-mm/) |
-| M4 x 16 flat head | 12 | Cover to housing |  | [McMaster](https://www.mcmaster.com/products/flat-head-screws/thread-size~m4-1/length~16-mm/) |
+| M4 x 16 flat head | 10 | Cover to housing | Five for each drive. | [McMaster](https://www.mcmaster.com/products/flat-head-screws/thread-size~m4-1/length~16-mm/) |
 | M6 x 20 cap head | 12 | Arms to housing |  | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m6-2/length~20-mm/) |
 | M6 x 8 set screw | 4 | Height screws | Rest on the vise bed. | [McMaster](https://www.mcmaster.com/products/set-screws/thread-size~m6-2/length~8-mm/) |
 | M3 x 6 flat head | 4 | Sensor cover to jaw |  | [McMaster](https://www.mcmaster.com/products/flat-head-screws/thread-size~m3/length~6-mm/) |
@@ -175,18 +175,18 @@ Lengths have an inch or more to spare.
 
 | From | To | AWG | Color | Cut to, in | Notes |
 |---|---|---|---|---:|---|
-| Battery plug, + | Switch VIN | 16 | Red | 6 | 15 A fuse in the middle. Through the wire hole, from the battery bay. |
-| Battery plug, - | Switch GND | 16 | Black | 6 |  |
-| 9 V snap, - | Battery plug, - | 26 | Black | 4.5 | The snap’s own lead, soldered on with the black 16 AWG. |
-| 9 V snap, + | Backup wire | 26 | Red | 4.5 | The snap’s own lead, spliced in the wire hole. |
-| Backup wire | Converter IN | 26 | Red | 17 | Runs behind the joint with the others. 1N4001 at the converter, band toward it. |
-| Switch VOUT | Joint plug, + | 16 | Red | 2 |  |
-| Switch GND | Joint plug, - | 16 | Black | 2 |  |
-| Switch VIN | Power port, + | 18 | Red | 10 | Runs behind the joint. |
-| Switch GND | Power port, - | 18 | Black | 12 | Runs behind the joint. |
-| Joint plug, CAN H | CAN base, H | 26 | White | 11.5 | 120 ohm between H and L at the base. |
-| Joint plug, CAN L | CAN base, L | 26 | Green | 12 |  |
-| Switch CTRL | Grove plug, yellow | 26 | Yellow | 12.5 | 1k in the line. |
+| Battery plug, + | Switch VIN | 16 | Red | 12 | 15 A fuse at the switch end. Through the wire hole, up beside the joint and over its back. |
+| Battery plug, - | Switch GND | 16 | Black | 14 | Same way. |
+| 9 V snap, - | Battery plug, - | 26 | Black | 4 | The snap’s own lead, soldered on with the black 16 AWG. |
+| 9 V snap, + | Backup wire | 26 | Red | 4 | The snap’s own lead, spliced in the wire hole. |
+| Backup wire | Converter IN | 26 | Red | 12 | Goes over the joint with the two thick ones. 1N4001 at the converter, band toward it. |
+| Switch VOUT | Joint plug, + | 16 | Red | 4 |  |
+| Switch GND | Joint plug, - | 16 | Black | 4 |  |
+| Switch VIN | Power port, + | 18 | Red | 2 |  |
+| Switch GND | Power port, - | 18 | Black | 3 |  |
+| Joint plug, CAN H | CAN base, H | 26 | White | 7.5 | 120 ohm between H and L at the base. |
+| Joint plug, CAN L | CAN base, L | 26 | Green | 8 |  |
+| Switch CTRL | Grove plug, yellow | 26 | Yellow | 4.5 | 1k in the line. |
 | Power port, + | Converter IN | 24 | Red | 3.5 | 1N5819 at the converter, band toward it. |
 | Power port, - | Converter GND | 24 | Black | 2.5 |  |
 | Converter 5 V | Grove plug, red | 26 | Red | 4 |  |

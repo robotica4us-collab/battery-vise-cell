@@ -27,7 +27,7 @@ def write(folder, title, asm, MADE, REST):
 REF = (.35,.42,.50); BUY = (.6,.62,.65)
 if 'drive' in WHAT:
     P, K = make_b(); M = [('B1_housing_6061','body',AL), ('B2_cover_6061','cover',AL), ('B3_hub_17-4','hub',SS), ('B4_clamp_arm_left_4140','armL',ST), ('B5_clamp_arm_right_4140','armR',ST), ('B6_clip_holder_6061','holder',AL), ('B7_battery_cover_6061','bdoor',AL), ('S1_moving_jaw_with_sensor_6061','vjawM',AL), ('S2_sensor_pin_17-4','spin',SS), ('S3_sensor_cover_6061','scov',AL), ('S4_fixed_step_jaw_6061','vjawF',AL)]
-    u = [k for _, k, _ in M]; write(OUT+'/vise_drive', 'DX6 clamp drive rev B5', 'DX6_clamp_drive_revB5', [(n, P[k], c, None) for n, k, c in M], [(('REF_vise_' if k[0] == 'v' and k != 'vent' else 'buy_')+k, s, REF if k[0] == 'v' and k != 'vent' else BUY) for k, s in P.items() if k not in u and not k.startswith(('vpar','vpart','bf'))])
+    u = [k for _, k, _ in M]; write(OUT+'/vise_drive', 'DX6 clamp drive rev B6', 'DX6_clamp_drive_revB6', [(n, P[k], c, None) for n, k, c in M], [(('REF_vise_' if k[0] == 'v' and k != 'vent' else 'buy_')+k, s, REF if k[0] == 'v' and k != 'vent' else BUY) for k, s in P.items() if k not in u and not k.startswith(('vpar','vpart','bf'))])
 if 'gripper' in WHAT:
     for go in range(12): # the solid cutter nudges things a hair differently each time, so build again until every part writes
         try: P, K = make_g(); [brep(P[k], k) for k in P if isinstance(P[k], Sol)]; print('build', go+1, 'is good'); break

@@ -31,7 +31,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | Handling time | about 2.7 minutes a part, without cutting | simulated |
 | Order to clamped | about 6 seconds | simulated |
 | Clamps on one pack | about 1,090 at 15 ft-lb | estimated |
-| Vise drive | 11.3 x 4.5 x 3.5 in, 10.4 lb, with its battery | drawing |
+| Vise drive | 9.1 x 4.5 x 3.5 in, 9.7 lb, with its battery | drawing |
 | Grip | 106 lb a side | calculated |
 | Gripper with its holder | 12.5 in below the gage line, 8.8 lb | drawing |
 | Things to buy | about $2,550, plus metal and the Haas kits | shop prices and estimates, December 2026 |
@@ -56,7 +56,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 ## Not settled yet
 
 - The vise drives stick out 4.5 in past the front of the vises. That is 3 in past the tip of the vise’s hex. Measure from there to the door, and try the [fit gauge](step/fit_gauge/DX6_fit_gauge.stl) on your vises, before you cut the housings.
-- The battery bay makes each drive 11.3 in wide. Between the two drives that leaves 2.8 in. Batteries come out at the front.
+- Each drive is 9.1 in wide with its battery. Between the two drives that leaves 5.0 in. Batteries come out at the front.
 - The joint maker's drawings don't label the hole angles. Check them on the part, along with the 24.3 mm circle on the gripper's joint.
 - The battery shop doesn't list the size of its pack. With its protection board taped on it has to fit 72 x 58 x 46 mm. Measure it before you cut the housing.
 - Nobody knows yet how long the gripper runs on a charge.

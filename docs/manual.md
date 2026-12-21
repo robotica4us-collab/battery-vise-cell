@@ -15,7 +15,7 @@ Eight things decide whether this works on your machine as drawn. Look inside the
 | Control software 100.19.000.1400 or newer | From that version on, RESET, E-STOP and alarms drop these relays. | Ask your Haas dealer for the update before you run the cell. |
 | Macros | In MDI, run `#500=1.` An alarm means the option is missing. | Use the [no_macros](../gcode/no_macros) folder of the G-code. |
 | Room at the front | The vise drives stick out 4.5 in past the front of the vises, which is 3 in past the tip of the hex. Bring the table all the way forward and measure from that tip to the inside of the door. With 6.5 in there, 3.4 in is left. | Don't cut the housings until it clears. |
-| Room beside each drive | The battery bay makes each drive 11.3 in wide. It reaches 7.2 in to your left of the vise screw and 4.0 in to your right. Between the two drives that leaves 2.8 in. Batteries come out at the front, so nothing has to fit in there. | Move the vises apart a little, and the offsets with them. |
+| Room beside each drive | Each drive is 9.1 in wide. It reaches 5.1 in to your left of the vise screw and 4.0 in to your right. Between the two drives that leaves 5.0 in. Batteries come out at the front, so nothing has to fit in there. | Move the vises apart a little, and the offsets with them. |
 | Side windows | A loaded tray needs an opening 14.5 in wide, measured front to back, and 8 in high above the table. | Leave the trays in and load them through the front door. |
 | Three tool pockets in a row | The gripper is a large tool. It needs an empty pocket on each side. | Move your other tools. |
 
@@ -71,7 +71,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 
 ## 4. Mount the vises and their drives
 
-1. **Fit gauge, before you cut any metal.** Print DX6_fit_gauge.stl, front face down. Slide it on each vise with the notch to your left, until its two pads stand on the bed. It should go on with a little play and touch nothing else, and the hex should sit in the middle of the round hole. The bottom edge is as low as the drive goes. The real drive goes on another 3.2 in to your left for the battery, so look for hoses there. The print is only for looking. Never clamp with it.
+1. **Fit gauge, before you cut any metal.** Print DX6_fit_gauge.stl, front face down. Slide it on each vise with the notch to your left, until its two pads stand on the bed. It should go on with a little play and touch nothing else, and the hex should sit in the middle of the round hole. The bottom edge is as low as the drive goes. The real drive goes on another 1.1 in to your left for the battery, so look for hoses there. The print is only for looking. Never clamp with it.
 2. **Vises.** Fronts flush with the table edge or just past it, 7.05 in left and right of the middle of the table, fixed jaws at the back. Indicate the fixed jaws.
 3. **Step jaws.** The jaw with the pin goes on the moving side. The pin has to slide freely and spring back out about 0.05 in.
 4. **Drive.** Slide the hub over the hex of the vise screw and the arms over the bed. Set the two M6 height screws so that the hub turns freely with Nudge, then tighten the side clamps to about 4 ft-lb. With the drive on, don't open the vise past 8 in: at 8.2 in the moving jaw runs into the arms.

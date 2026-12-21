@@ -1,6 +1,6 @@
 ISO-10303-21;
 HEADER;
-FILE_DESCRIPTION(('DX6 clamp drive rev B5, S4_fixed_step_jaw_6061'),'2;1');
+FILE_DESCRIPTION(('DX6 clamp drive rev B6, S4_fixed_step_jaw_6061'),'2;1');
 FILE_NAME('S4_fixed_step_jaw_6061.step','2026-12-18T21:30:00',('Claude'),(''),'vise drive step writer','','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;

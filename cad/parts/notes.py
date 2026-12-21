@@ -12,22 +12,21 @@ def flat(ax, at, where=None): return lambda q: q.k == 'plane' and abs(q.n[ax]) >
 def any_(*F): return lambda q: any(f(q) for f in F)
 DRIVE, JAWS, GRIP, TRAY, FLIP = 'Vise drive', 'Jaws and clamp sensor', 'Gripper', 'Trays', 'Flip station'
 P = [
-dict(k='B1', n='Housing', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', 2.75, 3.625, 11.375), cuts='TBLK', how='Mill', notes=[
-  ('cut', 'The two bays beside the joint are 2.45 in deep. The corners are R 0.260, so a 1/2 in end mill fits, with 2.5 in of reach.', cyl(6.6), 'T'),
+dict(k='B1', n='Housing', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', 2.75, 3.625, 9.125), cuts='TBLK', how='Mill', notes=[
+  ('cut', 'Both bays, controller and battery, have the same R 0.260 corners. One 1/2 in end mill cuts them, with 2.5 in of reach. The battery bay is 2.12 in deep, the other 2.45 in.', cyl(6.6), 'T'),
   ('cut', 'Only 0.046 in of metal is left between the joint bore and the eight M4 screw holes. The robot joint sets that spacing.', any_(hole(4.4), cyl(30.65)), 'T'),
   ('cut', 'Both O-ring grooves are 0.110 in wide and 0.059 in deep. A 3/32 in end mill fits.', flat(1, 66.75), 'T'),
   ('fit', 'Seal bore 52 mm H8, which is 2.0472 in, +0.0018, -0. Joint bore 61.3 mm. Two 4 mm dowel holes, 34.00 mm each side of center.', any_(cyl(26), cyl(30.65), hole(4.0)), 'B'),
   ('save', 'It finishes 3.465 in wide. A 3-1/2 in bar would leave only 0.017 in a side. Trim the part to 3.44 in and 3-1/2 bar works.', any_(flat(2, 44), flat(2, -44)), 'F'),
-  ('cut', 'The battery’s room is 2.43 in deep with R 0.197 corners. A 3/8 in end mill with 2.5 in of reach does it.', cyl(5.0), 'T'),
-  ('cut', 'The 9 V pocket and the top edge of the battery bay have R 0.126 corners, for a 1/4 in end mill. The pocket is 1.7 in deep.', lambda q: q.k == 'cyl' and abs(q.R-3.2) < .01 and q.c[0] > 100, 'T'),
+  ('cut', 'The small wire pocket beside the joint is 1.12 in deep, and the notches into the controller bay are shallower. All have R 0.126 corners, for a 1/4 in end mill.', lambda q: q.k == 'cyl' and abs(q.R-3.2) < .01, 'T'),
   ('fit', 'Seat for an Amass XT60E-M plug, 0.65 x 0.34 in, with two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill.', any_(cyl(1.5), hole(2.05)), 'T'),
-  ('cut', 'A 10.2 mm hole drilled from the battery end, 3.7 in deep, takes the wires through to the controller. Tap only the outer wall, M12 x 1.5, for a plug.', any_(hole(10.5, where=lambda q: q.c[0] > 80), hole(10.2)), 'L')]),
-dict(k='B2', n='Cover', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', 2, 3.625, 8.25), cuts='TB', how='Mill', notes=[
-  ('cut', 'The two side pods are 1.6 in deep with R 0.157 corners. A 5/16 in end mill only just fits. A 1/4 in one turns them better, at 6.4 diameters of reach.', cyl(4.0), 'B'),
+  ('cut', 'A 10.2 mm hole goes in 3.57 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay. Tap only the outer wall, M12 x 1.5, for a plug.', any_(hole(10.5, where=lambda q: q.c[0] > 80), hole(10.2)), 'L')]),
+dict(k='B2', n='Cover', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', 2, 3.625, 6), cuts='TB', how='Mill', notes=[
+  ('cut', 'The plug pocket beside the can is 1.59 in deep with R 0.157 corners, and the two wire pockets are 1.57 in with R 0.126. A 1/4 in end mill does all three, at 6.4 diameters of reach.', any_(cyl(4.0), cyl(3.2)), 'B'),
   ('cut', '{chips}% of the block turns into chips and the flange ends up 0.315 in thick. Rough both sides before you finish the sealing face.', flat(1, 68.25), 'B'),
   ('fit', 'Can bore 77.2 mm, 1.65 in deep. The sealing face has to be flat.', any_(cyl(38.6), flat(1, 68.25)), 'B'),
-  ('save', 'Where the pods meet the round can outside, the corners are drawn sharp. Leave your cutter’s radius.', cyl(43.6, hole=False), 'T'),
-  ('fit', 'The battery end is square with a small 0.08 in corner. It stops 0.02 in short of the battery cover, so each cover comes off alone.', flat(0, 102), 'L')]),
+  ('save', 'Where the bumps meet the round can outside, the corners are drawn sharp. Leave your cutter’s radius.', cyl(43.6, hole=False), 'T'),
+  ('fit', 'The battery end is square with a small 0.08 in corner. It stops 0.02 in short of the battery cover, so each cover comes off alone.', flat(0, 46.5), 'L')]),
 dict(k='B3', n='Hub', g=DRIVE, q=2, mat=SS.replace(' stainless', ' stainless'), up='-Y', right='+X', stock=('round', 1.625, 1.75), cuts='TB', how='Lathe, then mill', notes=[
   ('cut', 'Drill the six 7.2 mm holes first. They take out the corners of the hex, so a 5/16 in end mill can finish the flats, 1.28 in deep.', any_(hole(7.2), lambda q: q.k == 'plane' and abs(q.n[1]) < .01 and hypot(q.c[0], q.c[2]) < 11), 'T'),
   ('fit', 'Hex 19.25 mm across the flats, for the 3/4 in vise screw.', lambda q: q.k == 'plane' and abs(q.n[1]) < .01 and hypot(q.c[0], q.c[2]) < 11, 'T'),
@@ -43,9 +42,9 @@ dict(k='B5', n='Clamp arm, right', g=DRIVE, q=2, mat=PH, up='+X', right='+Z', st
 dict(k='B6', n='Clip holder', g=DRIVE, q=1, mat=AL, up='-Y', right='+X', stock=('round', 2.5, 1.5), keep='outside', cuts='TRLK', how='Lathe, then mill', notes=[
   ('fit', 'Only for charging from a robot. Measure your power clip first: 37 mm for its outside is a guess.', cyl(18.8), 'T'),
   ('cut', 'The two M4 set screws sit a quarter turn apart, so each one is its own setup.', hole(3.3), 'K')]),
-dict(k='B7', n='Battery cover', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', .75, 3.625, 3.25), cuts='TB', how='Mill', notes=[
+dict(k='B7', n='Battery cover', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', 1.125, 3.625, 3.25), cuts='TB', how='Mill', notes=[
   ('fit', 'The back face seals on the O-ring in the housing. Keep it flat.', flat(1, 68.25), 'B'),
-  ('cut', 'The pocket is 0.54 in deep with R 0.126 corners. A 1/4 in end mill fits.', cyl(3.2), 'B'),
+  ('cut', 'The pocket is 0.90 in deep with the same R 0.260 corners as the bay. A 1/2 in end mill fits.', cyl(6.6), 'B'),
   ('fit', 'Six M4 clearance holes, counterbored 0.295 in across and 0.173 in deep. Drill them from the same layout as the tapped holes in the housing.', hole(4.5), 'T')]),
 dict(k='S1', n='Moving jaw with sensor', g=JAWS, q=2, mat=AL, alt='or steel', up='+Y', right='-X', stock=('bar', 1, 2, 6.125), cuts='TB', how='Mill', notes=[
   ('fit', 'Pin hole 8.06 mm. A 0.317 in reamer does it.', hole(8.06), 'B'),
