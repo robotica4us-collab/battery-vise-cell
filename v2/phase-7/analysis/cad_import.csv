@@ -1,0 +1,6 @@
+Name,Bodies,Before mm3,After mm3
+H-Travel-stop,1,2080.0,2080.0
+J-Pin-gauge,1,491.3658,491.3658
+G1-strip-with-gauges,16,120046.5982,120046.5979
+G2-strip-at-contact,14,119063.8666,119063.8668
+G3-strip-open,13,116983.8666,116983.8665

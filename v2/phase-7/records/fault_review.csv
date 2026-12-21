@@ -1,0 +1,11 @@
+Challenge,What the model or mechanism predicts,Required evidence or response,Physical result
+One stop stays high,The other can retract but the plate touches the high pin at 0.35 mm nominal,Do not force the slide. Maintain support and isolation. Measure each side.,Pending
+Both stops trapped low,The plate can move and release the heads,Independent protection is essential. Verify both actual stop positions before restoration.,Pending
+Power lost after initial travel,An offset hole can keep a pin from re-entering,Retain isolation and positive support until controlled recovery. Do not assume relock.,Pending
+Pin pressed against the underside,Drop from home is 2.80 mm nominal versus 3.20 mm fully retracted,Require reliable intermediate-state interpretation. Open and closed are distinct.,Pending
+Re-entry bind,The slide may look closed with a partially extended pin,Check both full engagement depths and reject contradictory evidence.,Pending
+Stud missing and follower stuck,The plate can close with the stud absent,Verify each head and attachment independently including transitions and a lodged broken head.,Pending
+Plate moved slowly or reversed,Delay could exhaust the reserve,Characterize the full waveform. Prevent early separation. Require controlled recovery.,Pending
+Shorted coil driver or common supply fault,Actual position may differ from commanded position,Prove independent paths and isolation. Reject stale feedback or loss of supervision.,Pending
+Support lost before alignment,Head overlap drops rapidly near the end of travel,Preserve positive support. Do not rely on the plate as a lift support.,Pending
+Metal chips or coolant present,Sensor reading or mechanical return can become unreliable,Verify sealing and fault response with representative samples before any machine trial.,Pending

@@ -1,0 +1,6 @@
+FreeCAD ['1', '0', '0']
+G1-strip-with-gauges.step 16 True 120046.5979
+G2-strip-at-contact.step 14 True 119063.8668
+G3-strip-open.step 13 True 116983.8665
+H-Travel-stop.step 1 True 2080.0
+J-Pin-gauge.step 1 True 491.3658

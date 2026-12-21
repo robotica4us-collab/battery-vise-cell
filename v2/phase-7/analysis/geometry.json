@@ -1,0 +1,14 @@
+{
+  "nominal_full_land": 4.35,
+  "nominal_first_pass": 9.51329208296719,
+  "flat_bound": 4.975,
+  "escape_bound": 8.576162790714056,
+  "minimum_indicated": 5.475,
+  "maximum_indicated": 8.076162790714056,
+  "test_position": 6.5,
+  "remaining_land": 1.5250000000000004,
+  "remaining_to_escape": 2.076162790714056,
+  "slot_land": 1.625,
+  "edge_land": 1.7249999999999996,
+  "nominal_shift_under_spring": 0.4
+}

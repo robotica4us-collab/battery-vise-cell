@@ -1,0 +1,17 @@
+Hole diameter,Error per axis,Min radial entry margin mm,Latest first obstruction mm,Outer web estimate mm,Assessment
+4.7,0.12,0.10529,0.545,1.48,geometric only
+4.7,0.15,0.06287,0.575,1.45,geometric only
+4.7,0.2,-0.00784,0.625,1.4,possible bind
+4.7,0.25,-0.07855,0.675,1.35,possible bind
+4.7625,0.12,0.13654,0.57625,1.44875,geometric only
+4.7625,0.15,0.09412,0.60625,1.41875,geometric only
+4.7625,0.2,0.02341,0.65625,1.36875,geometric only
+4.7625,0.25,-0.0473,0.70625,1.31875,possible bind
+4.8,0.12,0.15529,0.595,1.43,geometric only
+4.8,0.15,0.11287,0.625,1.4,geometric only
+4.8,0.2,0.04216,0.675,1.35,geometric only
+4.8,0.25,-0.02855,0.725,1.3,possible bind
+5.0,0.12,0.25529,0.695,1.33,geometric only
+5.0,0.15,0.21287,0.725,1.3,geometric only
+5.0,0.2,0.14216,0.775,1.25,geometric only
+5.0,0.25,0.07145,0.825,1.2,geometric only

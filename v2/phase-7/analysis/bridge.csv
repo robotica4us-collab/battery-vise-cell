@@ -1,0 +1,31 @@
+Candidate,Pull X mm,Interference with receiver mm3,Sum other intersections mm3,Affected excluding receiver,Breakdown mm3
+bridge high,0,1528.925179,0,none,{}
+bridge low,0,1528.925179,0,none,{}
+bridge sweep,0,3159.778704,0,none,{}
+single below bridge,-48,35.783617,0,none,{}
+single below bridge,-44,656.665287,0,none,{}
+single below bridge,-40,1463.209896,0,none,{}
+single below bridge,-36,1617.155385,65.19028,M4_mount_04 | M4_seal_04,"{""M4_mount_04"": 52.05173, ""M4_seal_04"": 13.138552}"
+single below bridge,-32,1458.7033,196.77482,REF_joint | M4_mount_04 | M4_seal_04,"{""REF_joint"": 20.95292, ""M4_mount_04"": 146.283986, ""M4_seal_04"": 29.537913}"
+single below bridge,-28,1356.136498,270.21691,REF_joint | REF_rotary_seal | M4_mount_04 | M4_seal_04,"{""REF_joint"": 149.866993, ""REF_rotary_seal"": 7.088483, ""M4_mount_04"": 96.197338, ""M4_seal_04"": 17.064097}"
+single below bridge,-24,1171.288397,412.61976,H03_drive_hub | REF_joint | REF_rotary_seal | M4_seal_04,"{""H03_drive_hub"": 0.000197, ""REF_joint"": 321.380055, ""REF_rotary_seal"": 90.513571, ""M4_seal_04"": 0.725935}"
+single below bridge,-20,819.870023,654.00136,H03_drive_hub | REF_joint | REF_rotary_seal,"{""H03_drive_hub"": 50.094512, ""REF_joint"": 409.29158, ""REF_rotary_seal"": 194.615268}"
+single below bridge,-16,530.886975,791.03036,H03_drive_hub | REF_joint | REF_rotary_seal | M4_mount_03 | Hub_locator_2,"{""H03_drive_hub"": 193.758253, ""REF_joint"": 394.795961, ""REF_rotary_seal"": 187.1824, ""M4_mount_03"": 5.598261, ""Hub_locator_2"": 9.695485}"
+single below bridge,-12,328.543388,958.73245,H03_drive_hub | REF_joint | REF_rotary_seal | M4_mount_03 | M4_hub_3 | Hub_locator_2,"{""H03_drive_hub"": 314.403573, ""REF_joint"": 382.766148, ""REF_rotary_seal"": 152.122974, ""M4_mount_03"": 33.516834, ""M4_hub_3"": 13.778378, ""Hub_locator_2"": 62.144546}"
+single below bridge,-8,272.478546,1071.54902,H03_drive_hub | REF_joint | REF_rotary_seal | M4_hub_3 | Hub_locator_2,"{""H03_drive_hub"": 341.631763, ""REF_joint"": 415.731936, ""REF_rotary_seal"": 136.929596, ""M4_hub_3"": 119.306193, ""Hub_locator_2"": 57.949531}"
+single below bridge,-4,221.228043,1157.67108,H03_drive_hub | REF_joint | REF_rotary_seal | M4_hub_3 | Hub_locator_2,"{""H03_drive_hub"": 417.865576, ""REF_joint"": 495.92741, ""REF_rotary_seal"": 128.877757, ""M4_hub_3"": 112.896628, ""Hub_locator_2"": 2.10371}"
+single below bridge,0,205.834826,1192.25898,H03_drive_hub | REF_joint | REF_rotary_seal | M4_hub_2 | M4_hub_3,"{""H03_drive_hub"": 492.511871, ""REF_joint"": 564.002074, ""REF_rotary_seal"": 125.313375, ""M4_hub_2"": 5.215801, ""M4_hub_3"": 5.215861}"
+single below bridge,4,221.227887,1157.6666,H03_drive_hub | REF_joint | REF_rotary_seal | M4_hub_2 | Hub_locator_1,"{""H03_drive_hub"": 417.865195, ""REF_joint"": 495.919823, ""REF_rotary_seal"": 128.878034, ""M4_hub_2"": 112.89983, ""Hub_locator_1"": 2.103717}"
+single below bridge,8,272.478823,1071.54793,H03_drive_hub | REF_joint | REF_rotary_seal | M4_hub_2 | Hub_locator_1,"{""H03_drive_hub"": 341.631915, ""REF_joint"": 415.728189, ""REF_rotary_seal"": 136.930476, ""M4_hub_2"": 119.307706, ""Hub_locator_1"": 57.949643}"
+single below bridge,12,328.543233,958.73033,H03_drive_hub | REF_joint | REF_rotary_seal | M4_mount_02 | M4_hub_2 | Hub_locator_1,"{""H03_drive_hub"": 314.402573, ""REF_joint"": 382.765284, ""REF_rotary_seal"": 152.123404, ""M4_mount_02"": 33.515737, ""M4_hub_2"": 13.778778, ""Hub_locator_1"": 62.144559}"
+single below bridge,16,530.887277,791.03046,H03_drive_hub | REF_joint | REF_rotary_seal | M4_mount_02 | Hub_locator_1,"{""H03_drive_hub"": 193.758139, ""REF_joint"": 394.795907, ""REF_rotary_seal"": 187.182699, ""M4_mount_02"": 5.598222, ""Hub_locator_1"": 9.69549}"
+single below bridge,20,819.87314,653.99984,H03_drive_hub | REF_joint | REF_rotary_seal,"{""H03_drive_hub"": 50.094508, ""REF_joint"": 409.291462, ""REF_rotary_seal"": 194.613871}"
+single below bridge,24,1171.285501,412.62294,H03_drive_hub | REF_joint | REF_rotary_seal | M4_seal_01,"{""H03_drive_hub"": 0.000197, ""REF_joint"": 321.38334, ""REF_rotary_seal"": 90.513472, ""M4_seal_01"": 0.725936}"
+single below bridge,28,1356.144052,270.2169,REF_joint | REF_rotary_seal | M4_mount_01 | M4_seal_01,"{""REF_joint"": 149.86762, ""REF_rotary_seal"": 7.088481, ""M4_mount_01"": 96.196704, ""M4_seal_01"": 17.064097}"
+single below bridge,32,1458.712007,196.77358,REF_joint | M4_mount_01 | M4_seal_01,"{""REF_joint"": 20.952897, ""M4_mount_01"": 146.282722, ""M4_seal_01"": 29.537964}"
+single below bridge,36,1617.160816,65.18988,M4_mount_01 | M4_seal_01,"{""M4_mount_01"": 52.051324, ""M4_seal_01"": 13.138552}"
+single below bridge,40,1463.209896,0,none,{}
+single below bridge,44,656.665287,0,none,{}
+single below bridge,48,35.783617,0,none,{}
+independent E catalog proxy,-48.0,0.0,0,none,{}
+independent E catalog proxy,48.0,0.0,0,none,{}
