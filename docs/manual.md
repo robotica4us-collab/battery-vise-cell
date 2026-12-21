@@ -117,12 +117,13 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 
 These steps are for the macro version. Without macros, send the orders with `M98 P8131` to `P8137`, check the offsets by jogging, and run O08150. It always runs one full tray of 12 and has nothing to set.
 
-1. **Settings.** Open O08101 and put in your part size. It is set for 4 x 6 x 1.5 in blanks. Trays, caps and the flip shoe are drawn for that size.
+1. **Settings.** Open O08101 and put in your part size. It is set for 4 x 6 x 1.5 in blanks. Trays, caps and the flip shoe are drawn for that size. Put your probe's tool number in `#10027`, or 0 for no probe check.
 2. **Orders, one at a time.** Door closed, gripper high above the table. In MDI: `G65 P8110 C6.` opens the jaws, `C5.` grips, `C7.` closes them for the carousel. `C1.` and `C2.` clamp and open vise 1, `C3.` and `C4.` vise 2.
 3. **Look at every offset.** With the gripper in the spindle, run `G65 P8101`, then `G154 P21`, then `G65 P8111 X0 Y0`. It stops high above the first stack. Jog down and look. Repeat for P22 to P25.
-4. **A full tray without cutting.** Run O08100 in single block with rapids at 5% and your hand on FEED HOLD. Nothing is counted yet, so it starts with the tray swap. Put a cap on every stack. The cutting programs are still empty and only stop with M00.
+4. **A full tray without cutting.** Run O08100 in single block with rapids at 5% and your hand on FEED HOLD. Nothing is counted yet, so it starts with the tray swap. Put a cap on every stack. The cutting programs are still empty and only stop with M00. Set `#10027` to 0 for this one, because uncut parts are too tall for the probe check.
 5. **Watch these spots.** The cap settles on the stack. The part lands flat on the jaw steps. Its edge goes into the flip shoe without lifting it.
 6. **Add your cutting.** Op 1 goes in O08001, Op 2 in O08002. End each one with the spindle and coolant off and M99.
+7. **Turn the probe check on.** After the chip fan and before the gripper reaches in, the probe touches the left and right side of each part and two spots on top. A part more than 0.02 in off the middle, or 0.005 in off in height, stops the cell with the vise still clamped. Pick flat, finished spots with `#10030` and `#10031`. The probe has to be calibrated, with 2 in of bare stylus. To try it, let one part be cut, then set `#10004` 0.02 in too big. It has to stop.
 
 ## Every day
 
@@ -152,12 +153,14 @@ The box beeps, and your phone shows the reason in words.
 |---|---|
 | Tight, but the clamp sensor does not feel a part | Open the vise, clean the jaw and the steps, clamp again. If it comes back, check the pin and its cable. |
 | The clamp sensor is on when it should be off | A chip or a burr holds the pin in. Clean it and push it in and out a few times. |
-| The clamp sensor let go while the vise was clamped | The part moved. Look at it before you cut another chip. In the middle of a cut the Haas doesn't stop for this by itself, so wire relay 5 to a light or a horn. |
+| The clamp sensor let go while the vise was clamped | The part moved. Look at it before you cut another chip. The Haas finishes the cutting program first. Then the probe check stops it before the gripper reaches in. For a warning during the cut, wire relay 5 to a light or a horn. |
 | No part found, or stopped early | Wrong size, or a chip behind the part. After changing parts, teach it again with Learn part. |
 | It does not know where the jaws are | Learn part for a vise, Find zero for the gripper. |
 | Battery out, running on the 9 V backup | A pack is unplugged or flat. Put a charged one in and send the order again. |
 | No answer by radio | The pack and the 9 V cell first, then the antenna and the window in front of it. |
-| CELL STOPPED PARTWAY, on the Haas | You pressed RESET in the middle of handling. Follow the steps below. |
+| PART MOVED SIDEWAYS, or PART LIFTED OR TILTED, on the Haas | The probe check found a part out of place. The vise is still clamped. Look at the part, the tool and the jaws. If it's scrap, open the vise, take it out and count that vise as 0. Then follow the steps below. |
+| PATH OBSTRUCTED, or another probe alarm | A part stands too high or is gone, or the probe has a problem. Jog the probe up and look. Then follow the steps below. |
+| CELL STOPPED PARTWAY, on the Haas | You pressed RESET in the middle of handling, or the probe check stopped it. Follow the steps below. |
 
 ### Starting again after a stop
 

@@ -14,7 +14,9 @@ IN = 25.4
 mach = lambda x, y, z: (x/IN-25.0, y/IN-19.0, z/IN-29.2)         # cell mm (z = height over the table) -> machine inches of the spindle nose
 cellp = lambda p: np.array([(p[0]+25)*IN, (p[1]+19)*IN, (p[2]+29.2)*IN])
 OFFS = {21: mach(TX, TY0, ZB), 22: mach(XV[1], YJ, ZP), 23: mach(*FLIP), 24: mach(XV[2], YJ, ZP), 25: mach(-TX, TY0, ZB)}
-LEN = {20: GAUGE_TIP/IN, 21: 196.0/IN}                          # gripper to the fingertips, chip fan
+WALLX = (WALL_X, -WALL_X)
+PROBE = 190.0; BALL = 3.0; STYLUS = 50.0; PRB = 31.5              # probe : gauge line to the ball, ball radius, bare stylus above it, body radius
+LEN = {20: GAUGE_TIP/IN, 21: 196.0/IN, 25: PROBE/IN}            # gripper to the fingertips, chip fan, probe
 ACC, RAP = 4500.0, 1400*IN/60                                   # mm/s2, rapid mm/s
 def seg_time(L, v, a=ACC): return 0 if L < 1e-9 else (L/v+v/a if L > v*v/a else 2*math.sqrt(L/a))
 class Obj:
@@ -39,7 +41,7 @@ class Cell:
     def fail(s, t): raise AssertionError('%.1f s, at %s : %s' % (s.t, s.where(), t))
     def where(s): return 'O%05d line %d' % s.h.where
     def pads(s): return np.array([s.nose[0], s.nose[1], s.nose[2]-GAUGE_TIP+PAD_UP+s.press])
-    def out(s, kind, **k): getattr(s, 'on_'+kind)(**k)
+    def out(s, kind, **k): return getattr(s, 'on_'+kind)(**k)
     def on_set(s, n, v): pass
     def on_look(s, p): s.look = p
     def on_alarm(s, text): s.notes.append('ALARM '+text)
@@ -100,6 +102,29 @@ class Cell:
             if k % 5 == 0 or k == n: s.frame()
         s.held.turned = not s.held.turned; h = s.held.h; s.grab = np.array([g0[0], -g0[1], -(g0[2]+h)]); s.follow(); s.ev.append((s.t, 'arc1', s.held.id)); s.pad = p0+d; s.frame()
         if abs(abs(d)-math.pi) > 1e-3: s.fail('not half a turn')
+    slip = None; probed = 0                                         # slip : {vise: (dx, dz, drop over the part's width) in mm, or None for a part that is gone}
+    def on_probe(s, do, a=None, b=None, f=None, at=None, z=None, w=None, r=None):
+        """the probe body (a 63 mm can on a 50 mm stylus) and its ball against the part, the jaws and the splash walls. gives back machine inches"""
+        if do in ('on', 'off'): s.tool == 25 or s.fail('probe %s with tool %d' % (do, s.tool)); s.t += 1.0; return
+        def where(p): q = cellp(p); q[2] -= PROBE; return q
+        def clear(q, what):
+            i = 1 if q[0] > 0 else 2; v = s.vise[i]; X0, Z0 = XV[i], ZP; o = v['part']; e = (s.slip or {}).get(i, (0, 0, 0)); dx, dz = (e[0], e[1]) if e else (0, 0)
+            abs(q[0]-X0) < 110 and abs(q[1]-(YJ-BY/2)) < BY/2 or s.fail(what+' is not over a vise'); wall = min(abs(abs(q[0])-abs(W)) for W in WALLX); wall > PRB or s.fail('%s : probe body %.1f mm from a splash wall' % (what, wall-PRB))
+            if e and o and abs(q[0]-X0-dx) < BX/2+PRB and Z0+dz+o.h > q[2]-BALL+STYLUS: s.fail(what+' : probe body hits the part')
+            return i, X0, Z0, o, e
+        if do == 'move':
+            A, B_ = where(a), where(b); T = seg_time(float(np.linalg.norm(B_-A)), f*IN/60)
+            for k in range(41):
+                q = A+(B_-A)*k/40; i, X0, Z0, o, e = clear(q, 'protected move')
+                if e and o and abs(q[0]-X0-e[0]) < BX/2+BALL and q[2]-BALL < Z0+e[1]+abs(e[2])+o.h: raise Err('PATH OBSTRUCTED')
+            s.nose = cellp(b); s.t += T; s.frame(); return
+        s.probed += 1; q = where(at); i, X0, Z0, o, e = clear(q, do); s.t += 6.0 if do == 'web' else 3.0
+        if not e or not o: raise Err('PROBE FOUND NOTHING')
+        if do == 'top': T_ = Z0+o.h+e[1]+e[2]*(q[0]-X0)/BX; return (T_-29.2*IN+0)/IN+PROBE/IN
+        for sd in (1, -1):                                          # down beside the part, clear of the jaws' steps
+            h = where((at[0], at[1], z)); h[0] = X0+sd*(w*IN/2+r*IN+BALL); clear(h, 'beside the part'); h[2]-BALL > Z0 or s.fail('ball goes below the jaw steps'); h[2]-BALL < Z0+17 or s.fail('ball touches above the jaws')
+            sd*(h[0]-X0-e[0])-BALL > BX/2 or s.fail('ball comes down on the part')
+        return (X0+e[0])/IN-25.0
     def on_tool(s, n):
         if s.tool == 20: s.jaw != 'closed' and s.fail('gripper goes back to the carousel with its jaws open'); s.held and s.fail('gripper goes back holding something')
         s.nose[2] = 29.2*IN; s.t += 3.6; s.tool = n; s.frame(); s.ev.append((s.t, 'tool', n))
@@ -161,9 +186,13 @@ class Cell:
             i = c//2; v = s.vise[i]; s.held is v['part'] and s.held is not None or s.fail('opens a vise nobody is holding'); s.t += T; v['open'] = True; v['part'] = None; s.ev.append((s.t, 'vise', i, 1))
         elif c != 0: s.fail('order %d' % c)
         s.ev.append((s.t, 'done', c)); s.frame(); s.take('wait')
-def play(folder, blanks=12, done=0, v1=0, v2=0, main=8100, caps=2, extra=None):
-    """v1, v2 : 0 empty, 1 loaded, 2 cut"""
-    c = Cell(blanks, done, v1, v2, caps); c.caps_on = caps
+def with_setting(folder, a, b):
+    """a copy of the programs with one setting changed"""
+    import tempfile, shutil; F = tempfile.mkdtemp(); [shutil.copy(f, F) for f in __import__('glob').glob(folder+'/*.nc')]; p = F+'/O08101.nc'; t = open(p, newline='').read(); assert t.count(a) == 1, a; open(p, 'w', newline='').write(t.replace(a, b)); return F
+def play(folder, blanks=12, done=0, v1=0, v2=0, main=8100, caps=2, extra=None, slip=None, probe=True):
+    """v1, v2 : 0 empty, 1 loaded, 2 cut.   slip : parts that moved, see Cell.slip.   probe=False runs with the probe check switched off"""
+    if not probe: folder = with_setting(folder, '#10027=25.', '#10027=0')
+    c = Cell(blanks, done, v1, v2, caps); c.caps_on = caps; c.slip = slip
     if v1 == 2: c.vise[1]['part'].stage = 1; c.vise[1]['part'].h = T1
     if v2 == 2: c.vise[2]['part'].stage = 2; c.vise[2]['part'].h = T2
     if v2: c.vise[2]['part'].turned = True
@@ -176,8 +205,22 @@ def tries(folder=GC+'with_macros'):
     for kw in (dict(), dict(blanks=12, v1=2, v2=2), dict(blanks=0, v1=2, v2=2, done=10), dict(blanks=3, v1=1, v2=0, done=0), dict(blanks=5, v1=0, v2=2, done=6), dict(blanks=1, v1=1, v2=1, done=9), dict(blanks=12, caps=1), dict(blanks=12, caps=0), dict(blanks=7, v1=2, v2=0, done=3, caps=1)):
         F = folder
         if kw.get('caps', 2) != 2:
-            import tempfile, shutil; F = tempfile.mkdtemp(); [shutil.copy(f, F) for f in __import__('glob').glob(folder+'/*.nc')]; p = F+'/O08101.nc'; t = open(p, newline='').read(); assert '#10013=2.' in t; open(p, 'w', newline='').write(t.replace('#10013=2.', '#10013=%d.' % kw['caps']))
+            F = with_setting(folder, '#10013=2.', '#10013=%d.' % kw['caps'])
         c, h = play(F, **kw); fin = c.gone; tot = kw.get('blanks', 12)+kw.get('done', 0)+(kw.get('v1', 0) > 0)+(kw.get('v2', 0) > 0); assert not any(o.kind == 'part' for o in c.objs); print('%-60s %3d orders %5.1f min  finished %d of %d  %s' % (kw, len(c.orders), c.t/60, fin, tot, c.notes)); assert fin == tot
+def slips():
+    """parts that moved while they were cut : the program has to stop before the gripper reaches in, and must not start again by itself"""
+    for name, sl, want in (('nothing moved', {}, None), ('0.015 in sideways, inside the limit', {1: (.38, 0, 0)}, None), ('vise 1, 0.03 in sideways', {1: (.76, 0, 0)}, 'SIDEWAYS'), ('vise 2, 0.03 in the other way', {2: (-.76, 0, 0)}, 'SIDEWAYS'), ('vise 1, lifted 0.01 in', {1: (0, .254, 0)}, 'LIFTED'), ('vise 2, tilted 0.02 in', {2: (0, 0, .508)}, 'LIFTED'), ('vise 1, sunk 0.01 in', {1: (0, -.254, 0)}, 'LIFTED'), ('vise 1, standing 0.6 in high', {1: (0, 15, 0)}, 'OBSTRUCTED'), ('vise 2, gone', {2: None}, 'NOTHING')):
+        c = h = None; hold = []; real = Haas.__init__
+        def keep(s, *a, **k): real(s, *a, **k); hold.append(s)
+        Haas.__init__ = keep
+        try: c, h = play(GC+'with_macros', blanks=8, v1=2, v2=2, slip=sl); got = None
+        except Err as e: h = hold[0]; got = str(e)
+        finally: Haas.__init__ = real
+        if want is None: assert got is None and c.probed > 6, (name, got); print('%-38s ran to the end, %d touches' % (name, c.probed)); continue
+        why = got if 'alarm' not in got else ' '.join(h.out.__self__.notes); held = h.common[10054]; cell = h.out.__self__; assert want in why and held == 1 and not cell.orders, (name, why, held, cell.orders)
+        try: play(GC+'with_macros', extra=dict(h.common)); raise AssertionError('started again')
+        except Err as e: assert 'alarm' in str(e)
+        print('%-38s stopped: %s' % (name, why))
 if __name__ == '__main__':
-    tries()
-    c, h = play(GC+'with_macros'); print('%d lines run, %.1f minutes, %d orders, %d cuts' % (h.lines, c.t/60, len(c.orders), c.cut)); print('rough tray left', h.common[10050], 'finished', h.common[10051], 'vises', h.common[10052], h.common[10053]); done = [o for o in c.objs if o.kind == 'part']; print('parts finished and taken out on the left:', c.gone, 'caps on nests:', sum(o.kind == 'cap' and any(abs(o.p[0]-x)+abs(o.p[1]-y) < 1 for x, y in c.nest.values()) for o in c.objs)); t = [e for e in c.ev if e[1] == 'cut']; print('cuts start at', [round(e[0]) for e in t[:8]])
+    tries(); slips()
+    c, h = play(GC+'with_macros', probe=False); print('without the probe check %.1f minutes' % (c.t/60)); c, h = play(GC+'with_macros'); print('%d lines run, %.1f minutes, %d orders, %d cuts' % (h.lines, c.t/60, len(c.orders), c.cut)); print('rough tray left', h.common[10050], 'finished', h.common[10051], 'vises', h.common[10052], h.common[10053]); done = [o for o in c.objs if o.kind == 'part']; print('parts finished and taken out on the left:', c.gone, 'caps on nests:', sum(o.kind == 'cap' and any(abs(o.p[0]-x)+abs(o.p[1]-y) < 1 for x, y in c.nest.values()) for o in c.objs)); t = [e for e in c.ev if e[1] == 'cut']; print('cuts start at', [round(e[0]) for e in t[:8]])

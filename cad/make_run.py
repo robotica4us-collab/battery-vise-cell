@@ -11,7 +11,7 @@ CELL = [None]; _C = cs.Cell
 class Cell2(_C):
     def __init__(s, *a, **k): super().__init__(*a, **k); CELL[0] = s; s.all0 = list(s.objs); s.start = [(o.kind, tuple(float(v) for v in o.p)) for o in s.objs]
 cs.Haas = Log; cs.Cell = Cell2
-c, h = cs.play(cs.GC+'with_macros'); print(len(c.kf), 'keyframes,', len(c.ev), 'events,', len(c.all0), 'things,', '%.0f s' % c.t, len(LOG), 'calls')
+c, h = cs.play(cs.GC+'with_macros', probe=False); print(len(c.kf), 'keyframes,', len(c.ev), 'events,', len(c.all0), 'things,', '%.0f s' % c.t, len(LOG), 'calls')
 
 KF = [list(map(float, k)) for k in c.kf]; EV = [tuple(float(x) if isinstance(x, (np.floating,)) else x for x in e) for e in c.ev]
 # ---- example cuts : a face mill goes over the part while the program waits at the M00

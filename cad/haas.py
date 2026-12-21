@@ -67,6 +67,7 @@ class Haas:
             o.append((L, t[i:j])); i = j
         return o
     def run(s, n, local=None):
+        if n in (9810, 9811, 9812, 9832, 9833): return s.probe(n, s.loc[-1])
         if n not in s.prog: raise Err('program O%05d is not there' % n)
         L = s.prog[n]; s.depth += 1; assert s.depth <= 9, 'too deep'; lab = {}
         for i, l in enumerate(L):
@@ -84,6 +85,17 @@ class Haas:
                 i = lab[r[1]]
             elif r[0] == 'end': s.depth -= 1; return r[1]
         raise Err('O%05d ran off its end, no M99' % n)
+    def probe(s, n, a):
+        """the parts of Renishaw Inspection Plus that O08124 uses. X, Y, Z are in the active offset ; results in #185 and #187, as in the Haas version of its manual"""
+        if n in (9832, 9833): s.probing = n == 9832; s.out('probe', do='on' if s.probing else 'off'); return
+        assert s.modal['wcs'] and s.modal['h'] == s.tool and s.tool, 'probe without offsets'; assert getattr(s, 'probing', 0), 'probe is not switched on'
+        o = s.off[s.modal['wcs']]; z0 = o[2]+s.len[s.tool]
+        if n == 9810:
+            assert set(a) <= {24, 25, 26, 9} and set(a) & {24, 25, 26}, a
+            if 9 in a: s.pf = a[9]
+            p = [a.get(24, s.pos[0]-o[0])+o[0], a.get(25, s.pos[1]-o[1])+o[1], a.get(26, s.pos[2]-z0)+z0]; s.out('probe', do='move', a=tuple(s.pos), b=tuple(p), f=s.pf); s.pos = p
+        elif n == 9811: assert set(a) == {26}, a; s.common[187] = s.out('probe', do='top', at=tuple(s.pos), z=a[26]+z0)-z0
+        else: assert set(a) == {24, 26, 18}, a; s.common[185] = s.out('probe', do='web', at=tuple(s.pos), w=a[24], z=a[26]+z0, r=a[18])-o[0]
     def block(s, t, raw):
         m = re.match(r'IF\s*(\[.*\])\s*GOTO\s*(\d+)$', t)
         if m: return ('goto', int(m.group(2))) if s.val(m.group(1)) else None

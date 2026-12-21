@@ -30,7 +30,7 @@ class Rec(Haas):
         REC.append(' '.join(o)+c); return r
 def build(out=cs.GC+'no_macros'):
     haas_old = cs.Haas; cs.Haas = Rec; REC.clear()
-    c, h = cs.play(cs.GC+'with_macros', blanks=12); cs.Haas = haas_old; assert c.gone == 12
+    c, h = cs.play(cs.GC+'with_macros', blanks=12, probe=False); cs.Haas = haas_old; assert c.gone == 12
     i = next(k for k, l in enumerate(REC) if l.startswith('(SWAP')); body = REC[:i]; L = ['%', 'O08150 (VISE CELL WITHOUT MACROS. 12 BLANKS, %s X %s X %s IN)' % tuple('%g' % (v/25.4) for v in (cs.BX, cs.BY, cs.BZ)), '(START WITH BOTH VISES EMPTY, RIGHT TRAY FULL, LEFT TRAY EMPTY, ALL CAPS ON)', '(IT CANNOT REMEMBER WHERE IT WAS. AFTER A STOP, FINISH BY HAND AND START OVER)', 'M00 (CHECK: VISES EMPTY, RIGHT TRAY FULL, LEFT TRAY EMPTY, CAPS ON)']; n = 0
     for l in body:
         if l == 'T20 M06': n += 1; L.append('N%d (ROUND %d)' % (n*10, n))

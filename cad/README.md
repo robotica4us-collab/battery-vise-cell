@@ -8,7 +8,7 @@ sh build_libs.sh
 python3 make_step.py            writes ../step
 python3 parts/make_parts.py     writes the parts list, and the parts page in ../web
 python3 make_web.py             writes the solids for the other 3D views
-python3 cellsim.py              runs the G-code from nine starting points
+python3 cellsim.py              runs the G-code from nine starting points, and with parts that slipped
 ```
 
 The comments and names are terse. The code was written fast, for one machine.

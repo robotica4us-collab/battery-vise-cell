@@ -27,9 +27,10 @@ Use your own offsets if you like. Leave the spindle and coolant off at the end. 
 | Tool | What | Notes |
 |---|---|---|
 | T20 | gripper | Length offset to the fingertips, jaws closed. Mark it Large and Heavy in the tool table, and keep the pockets on both sides of it empty. **Never turn it with M03.** |
+| T25 | probe | For the check below. The Haas probe with Renishaw Inspection Plus, calibrated, with 2 in of bare stylus. No probe: set `#10027=0`. |
 | T21 | chip fan | Length offset to its bottom. 5,000 to 8,000 rpm. |
 
-Other numbers: change `#10020` and `#10021` in O08101.
+Other numbers: change `#10020`, `#10021` and `#10027` in O08101.
 
 ## Work offsets
 
@@ -50,6 +51,24 @@ On the phone page, before the first part:
 - **Both vises:** Opens by 0.25 in. The gripper leaves 0.1 in at the fixed jaw when it sets a part down.
 - **Torque:** Op 1 is usually 5 to 20 ft-lb. Op 2 can be in inch-pounds.
 - **Gripper:** Opens to 4.4 in and Smallest part 3.85 in, for a 4 in blank.
+
+## Probe check
+
+After the cutting and the chip fan, and before the gripper reaches in, O08123 probes every part that was just cut. It touches the left and right side and two opposite corners of the top. If a part moved, the Haas stops with an alarm, the vise stays clamped and the gripper stays in the carousel. The next start stops too, until somebody has looked and set `#10054` back to 0.
+
+| Setting | What |
+|---|---|
+| `#10027` | tool number of the probe, 0 = no check |
+| `#10028` | how far a part may sit off the middle, 0.02 in |
+| `#10029` | how far the top may be off, 0.005 in |
+| `#10030`, `#10031` | where the top is touched, from the middle of the part. Pick flat, finished spots |
+| `#10032` | how high above the jaw steps the sides are touched, 0.4 in. That part of the side has to stay uncut, or be cut evenly on both sides |
+
+- It finds a slip after the cut, not during it. The cutting program runs to its end first.
+- It reads the results in `#185` and `#187`, where the Haas version of the software puts them. If yours uses other numbers, the check stops with an alarm and never passes by mistake.
+- It takes about 45 seconds a round in the simulation, for both vises together.
+- Turn it off for a dry run. Uncut parts are taller than it expects.
+- `no_macros` doesn't have it. The probe software needs macros.
 
 ## First run
 
@@ -89,5 +108,6 @@ The blanks have to be where the count says. Each stack is used up before the nex
 | O08113 | put down | O08121 | into the left tray |
 | O08114 | cap off | O08122 | take a blank |
 | O08115 | cap back on | O08001, O08002 | your cutting |
+| O08123, O08124 | probe check | | |
 
 `no_macros` has the main program O08150, your cutting in O08001 and O08002, and the orders O08130 to O08137.
