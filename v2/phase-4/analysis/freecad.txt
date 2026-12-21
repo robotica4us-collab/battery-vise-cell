@@ -1,0 +1,4 @@
+FreeCAD ['1', '0', '0']
+DX6-Logic-Fit-D.step 68 True 1456070.3982
+Electronics-envelopes-only.step 6 True 51480.032
+Pilot-study-overlap-only.step 1 True 3126.761

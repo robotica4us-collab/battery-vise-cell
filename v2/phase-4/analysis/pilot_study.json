@@ -1,0 +1,22 @@
+{
+  "status": "Overlay only. Two known conflicts. No cuts applied.",
+  "bounds_mm": [
+    21.0,
+    33.0,
+    19.0,
+    33.0,
+    37.0,
+    56.0
+  ],
+  "intersection_mm3": {
+    "H01C_receiver_body": 1151.964594,
+    "P01_cartridge": 658.265482
+  },
+  "nearby_mm": {
+    "REF_contact_face_seal": 2.5,
+    "SPACE_isolation_electronics": 3.0,
+    "SPACE_protected_pack_148x67x30": 7.5,
+    "SPACE_collar_fixed": 6.1
+  },
+  "ideal_min_bore_web_mm": 3.5441
+}

@@ -1,0 +1,7 @@
+Proxy,Xmin,Xmax,Ymin,Ymax,Zmin,Zmax,Closest Rev C body,Gap mm
+E01_Eaton_60F_body_max,-75.25,-56.75,18.0,60.0,-20.25,-1.75,H01C_receiver_body,3.0
+E02_Eaton_60F_body_max,-75.25,-56.75,18.0,60.0,1.75,20.25,H01C_receiver_body,3.0
+E03_logic_board_space,-84.0,-48.0,63.0,64.6,-24.0,24.0,H01C_receiver_body,3.0
+E04_THN_15_4811WI_body,-82.7,-57.3,64.6,74.5,-12.7,12.7,H01C_receiver_body,4.3
+E05_backup_IC_and_passives_space,-82.0,-50.0,64.6,73.0,14.0,22.0,H01C_receiver_body,4.3944
+E06_motor_gate_space,49.0,83.0,48.0,60.0,-22.0,22.0,H01C_receiver_body,4.0

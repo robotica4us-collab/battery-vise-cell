@@ -1,0 +1,10 @@
+Scope,Function,Status,Required evidence before selection
+Each cartridge,Protected 8S source and qualified charging cradle,PR-CU-R484 candidate only,"Pack drawing, PCM data, allowable transient and regenerative current, connector compatibility, charge profile and supplier-approved harness."
+Each cartridge,"Fuse, output disconnect, source supervisor and limited start",Design open,"Trip curves, interruption rating, off-state isolation in both directions, hot and cold loss, blocked bootstrap when unlatched."
+Every mated pair,High-current feedthrough with pilot,Dry SBS Mini placeholder only,"Sealed keyed and shrouded, pilot order, no accidental opening, mate force, contact rating, touch safety, reverse insertion and qualified current-free separation."
+Each drive and cartridge,"Trapped release, captive retention and independent lock evidence",Concept only,"Fail-locked under any credible single fault, supported removal, no power-dependent retention, recoverable under energy control."
+Each drive,"Contact, motor bus and current proof",Architecture open,"Measured decay, fail detection, thresholds, timing, independence, instrument noise, sense wire fault, reverse feed, isolation."
+Each drive,"Controller, isolated communications, force and position signals",Integration open,"I/O budget, radio and sensor load trace, CAN power domains, loss of feedback and cabinet link behavior."
+Each drive,"Bolted electronics carrier, thermal stack, fusing, insulation and strain relief",Bodies and volumes only,"Creepage, clearance, case bonding strategy, ingress protection, fatigue and temperature."
+Cell-wide,Machine safeguarding and event logging,Unreleased,"Haas control, approved independent response during cut, verified process handshake, site safety review and hazardous energy procedure."
+Shared bench,Qualified instruments and containment,Excluded from subtotal,"Calibrated isolated channels, source and sink limits, insulated current-limited fixtures, force measurement and controlled test procedures."
