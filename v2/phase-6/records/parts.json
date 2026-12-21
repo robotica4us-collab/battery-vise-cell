@@ -1,0 +1,650 @@
+[
+  {
+    "id": "F01",
+    "group": "Seat & lock",
+    "name": "Stud sensor",
+    "mpn": "AC1-AP-3A",
+    "qty": [
+      1,
+      2,
+      2,
+      4
+    ],
+    "low": 3550,
+    "high": 3550,
+    "vendor": "AutomationDirect",
+    "src": "https://www.automationdirect.com/adc/shopping/catalog/sensors_-z-_encoders/inductive_proximity_sensors/4mm_tubular/ac1-ap-3a",
+    "doc": "https://www.datasensing.com/eng/sensors/ac1/ac1-ap-3a/AC1-AP-3A-pm-3163.html",
+    "note": "Ø4 × 30.2 mm. PNP NO, 10–30 V. Confirm lead time. Validate the actual curved head, both offsets and metal surroundings."
+  },
+  {
+    "id": "F02",
+    "group": "Seat & lock",
+    "name": "Stud or slide guide",
+    "mpn": "01672492 · 11671827",
+    "qty": [
+      1,
+      4,
+      6,
+      10
+    ],
+    "low": 385,
+    "high": 385,
+    "vendor": "Motion",
+    "src": "https://www.motion.com/products/sku/11671827",
+    "doc": "https://www.mscdirect.com/product/details/01672492",
+    "note": "Stock shown. Ø6 × 8 shoulder, Ø10 × 5 head. Check the socket discrepancy, fillets, reach and lot material. Two per pack plus two per drive."
+  },
+  {
+    "id": "F03",
+    "group": "Seat & lock",
+    "name": "Plate position switch",
+    "mpn": "D2HW-BR203M",
+    "qty": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "low": 729,
+    "high": 729,
+    "vendor": "DigiKey",
+    "src": "https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2HW-BR203M/1811864",
+    "doc": "https://components.omron.com/us-en/datasheet_pdf/B105-E1.pdf#page=5",
+    "note": "Sealed switch. Check actuation force and travel against the plate. Separate positive mechanical retention and full travel proof required."
+  },
+  {
+    "id": "F04",
+    "group": "Power contacts",
+    "name": "Two-pole housing",
+    "mpn": "B02265G1",
+    "qty": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "low": 211,
+    "high": 211,
+    "vendor": "DigiKey",
+    "src": "https://www.digikey.com/en/products/detail/anderson-power-products-inc/B02265G1/10650609",
+    "doc": "https://www.andersonpower.com/content/dam/ideal-anderson-power-dotcom/product-assets/default/data-sheets/DS-SBSMINI.pdf#page=1",
+    "note": "Dry specimen. One per drive and pack plus one on the common charge fixture. Validate mating, retention, wear and seals."
+  },
+  {
+    "id": "F05",
+    "group": "Power contacts",
+    "name": "Crimp contact",
+    "mpn": "1331-BK",
+    "qty": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "low": 48,
+    "high": 48,
+    "vendor": "DigiKey",
+    "src": "https://www.digikey.com/en/products/detail/anderson-power-products-inc/1331-BK/10650602",
+    "doc": "https://www.andersonpower.com/content/dam/ideal-anderson-power-dotcom/product-assets/default/data-sheets/DS-SBSMINI.pdf#page=1",
+    "note": "Two per housing. Check conductor, insulation, applicator and crimp. No spare contacts or volume breaks included."
+  },
+  {
+    "id": "F06",
+    "group": "Power contacts",
+    "name": "Pilot spring pin",
+    "mpn": "0906-2-15-20-75-14-11-0",
+    "qty": [
+      0,
+      4,
+      4,
+      8
+    ],
+    "low": 91,
+    "high": 91,
+    "vendor": "DigiKey",
+    "src": "https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/0906-2-15-20-75-14-11-0/1147050",
+    "doc": "https://www.mill-max.com/products/datasheet/pinsrecs/0906-2-15-20-75-14-11-0",
+    "note": "Four per drive in two low-energy loops. Test preload and contact bounce. Cartridge pads and charge permissions are separate."
+  },
+  {
+    "id": "F07",
+    "group": "Controls",
+    "name": "12 V test regulator",
+    "mpn": "U3V40F12 · 4016",
+    "qty": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "low": 995,
+    "high": 995,
+    "vendor": "Pololu",
+    "src": "https://www.pololu.com/product/4016",
+    "doc": "https://www.pololu.com/product/4016/specs",
+    "note": "Active listing. Compare a single backed 12 V rail for both sensors and two 38 AWG coils. Needs protection and separate switching."
+  },
+  {
+    "id": "F08",
+    "group": "Controls",
+    "name": "100 F reserve cell",
+    "mpn": "HV1860-2R7107-R",
+    "qty": [
+      0,
+      0,
+      2,
+      4
+    ],
+    "low": 1529,
+    "high": 1529,
+    "vendor": "Newark",
+    "src": "https://www.newark.com/eaton-electronics/hv1860-2r7107-r/cap-100f-2-7v-edlc-th/dp/01T0106",
+    "doc": "https://www.eaton.com/content/dam/eaton/products/electronic-components/resources/data-sheet/eaton-hv-supercapacitors-cylindrical-cells-data-sheet.pdf#page=2",
+    "note": "26 listed at review, standard lead 20 weeks. Use two equal 2.7 V cells in series. Bench evaluation only. Replaces both 60 F cells."
+  },
+  {
+    "id": "F09",
+    "group": "Controls",
+    "name": "Isolated 5 V converter",
+    "mpn": "THN 15-4811WI",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": 4592,
+    "high": 4592,
+    "vendor": "DigiKey",
+    "src": "https://www.digikey.com/en/products/detail/traco-power/THN-15-4811WI/9383331",
+    "doc": "https://www.tracopower.com/model/thn-15-4811wi",
+    "note": "Check 5 V transfer, thermal derating and shutdown current. Do not assume the evaluation board can carry every simultaneous load."
+  },
+  {
+    "id": "F10",
+    "group": "Controls",
+    "name": "Controller trial",
+    "mpn": "C008 ATOM Lite",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": 800,
+    "high": 800,
+    "vendor": "DigiKey",
+    "src": "https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/C008/12088545",
+    "doc": "",
+    "note": "20 Dec budget reference. Reconfirm lifecycle, price, radio window, I/O capacity and load. Independent safety hardware remains open."
+  },
+  {
+    "id": "F11",
+    "group": "Controls",
+    "name": "CAN trial",
+    "mpn": "A103 ATOMIC CANBus",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": 750,
+    "high": 750,
+    "vendor": "M5Stack",
+    "src": "https://shop.m5stack.com/products/atomic-canbus-base-ca-is3050g",
+    "doc": "",
+    "note": "Verify CAN mode, isolation, termination and exact drive firmware. Trial module only."
+  },
+  {
+    "id": "F12",
+    "group": "Drive & jaw",
+    "name": "Servo with bought reduction",
+    "mpn": "DM-J6248P-2EC · R2509261",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": 26700,
+    "high": 26700,
+    "vendor": "Foxtech",
+    "src": "https://store.foxtech.com/dm-j6248p-2ec-mit-driven-brushless-servo-joint-motor-for-robotic-arms/",
+    "doc": "https://www.foxtechrobot.com/dm-j6248p-2ec-mit-driven-brushless-servo-joint-motor-for-robotic-arms.html",
+    "note": "Verify revision, stock and 48:1 integrated gearing. Confirm loaded voltage, torque and peak current before commitment. No shop gears."
+  },
+  {
+    "id": "F13",
+    "group": "Drive & jaw",
+    "name": "Double lip seal",
+    "mpn": "OSVDL40527",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": 810,
+    "high": 810,
+    "vendor": "Orings and More",
+    "src": "https://oringsandmore.com/fkm-oil-shaft-seal-40-x-52-x-7mm-dbl-lip-price-for-1-pc/",
+    "doc": "",
+    "note": "40 × 52 × 7 mm. Confirm FKM compatibility with coolant, journal finish and lip direction."
+  },
+  {
+    "id": "F14",
+    "group": "Drive & jaw",
+    "name": "Jaw switch sample",
+    "mpn": "D2HW-BR203M",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": 729,
+    "high": 729,
+    "vendor": "DigiKey",
+    "src": "https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2HW-BR203M/1811864",
+    "doc": "https://components.omron.com/us-en/datasheet_pdf/B105-E1.pdf#page=5",
+    "note": "Separate from the plate switch. Contact sensing alone cannot establish clamping force or jaw position."
+  },
+  {
+    "id": "F15",
+    "group": "Battery & shared",
+    "name": "Protected 8S module",
+    "mpn": "PR-CU-R484 family",
+    "qty": [
+      0,
+      0,
+      2,
+      3
+    ],
+    "low": 16995,
+    "high": 17820,
+    "vendor": "BatterySpace",
+    "src": "https://www.batteryspace.com/custom-li-ion-18650-battery-28-8v-3-0ah-86wh-20a-rated-1x8s-s-18650-hg2.aspx",
+    "doc": "",
+    "note": "5–10 business days listed. 148 × 67 × 30 mm, 20 A nominal listing. Confirm terminal variant, return current, cutoff behavior and approved lead exit. Output isolation still required."
+  },
+  {
+    "id": "F16",
+    "group": "Battery & shared",
+    "name": "Off-machine charger",
+    "mpn": "CH-L2961 · 2783",
+    "qty": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "low": 5744,
+    "high": 5744,
+    "vendor": "BatterySpace",
+    "src": "https://www.batteryspace.com/smartcharger10afor296vli-ionpolymerrechargeablebatterypack.aspx",
+    "doc": "",
+    "note": "One shared unit, 1 A. Require supplier agreement on the exact battery, pack supervision and charge fixture."
+  },
+  {
+    "id": "F17",
+    "group": "Battery & shared",
+    "name": "Setup adapter",
+    "mpn": "DAMIAO 2610101",
+    "qty": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "low": 2390,
+    "high": 2390,
+    "vendor": "Foxtech",
+    "src": "https://store.foxtech.com/damiao-dual-channel-usb-to-can-fd-adapter-for-can-fd-communication-sdk-development/",
+    "doc": "",
+    "note": "One shared USB to CAN FD tool. Confirm utility compatibility. Enter zero if already available."
+  },
+  {
+    "id": "F18",
+    "group": "Shared lab",
+    "name": "Backup evaluation board",
+    "mpn": "DC2642A-A",
+    "qty": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "low": 14123,
+    "high": 14123,
+    "vendor": "DigiKey",
+    "src": "https://www.digikey.com/en/products/detail/analog-devices-inc/DC2642A-A/9557976",
+    "doc": "https://www.analog.com/media/en/technical-documentation/user-guides/dc2642a_ug-1320.pdf#page=1",
+    "note": "Test as supplied. Get approval for any capacitor change. Stock evaluation cells stay separate from the proposed two-cell bank."
+  },
+  {
+    "id": "F19",
+    "group": "Shared lab",
+    "name": "Motor path evaluation",
+    "mpn": "TPS48111Q1EVM",
+    "qty": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "low": 23296,
+    "high": 23296,
+    "vendor": "DigiKey",
+    "src": "https://www.digikey.com/en/products/detail/texas-instruments/TPS48111Q1EVM/17797894",
+    "doc": "https://www.ti.com/lit/ug/sluuck8a/sluuck8a.pdf",
+    "note": "Shared dummy-load testing. No automatic retry. This line does not include final power semiconductors, safety hardware or board."
+  },
+  {
+    "id": "F20",
+    "group": "Shared lab",
+    "name": "Lock travel witnesses",
+    "mpn": "EE-SX1103",
+    "qty": [
+      0,
+      0,
+      4,
+      4
+    ],
+    "low": 175,
+    "high": 175,
+    "vendor": "DigiKey",
+    "src": "https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/EE-SX1103/355306",
+    "doc": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx1103.pdf",
+    "note": "Dry instrument only. Two ends of travel per guided stop, external power. Require displacement reference and independent fault detection."
+  },
+  {
+    "id": "F21",
+    "group": "Quote",
+    "name": "Release actuator",
+    "mpn": "SDT1020L · 38 AWG",
+    "qty": [
+      0,
+      2,
+      2,
+      4
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "NSF Controls",
+    "src": "https://nsfcontrols.co.uk/products/solenoids/tubular-solenoid/",
+    "doc": "https://nsfcontrols.co.uk/wp-content/uploads/SDT-1020L-REV02.25.pdf",
+    "note": "Quote one force sample first. Then two per station. 62.6 Ω at 20 °C, nominal 12 V continuous column. Require minimum pull over 3.2 mm."
+  },
+  {
+    "id": "F22",
+    "group": "Quote",
+    "name": "Load-bearing stop assembly",
+    "mpn": "Two per drive",
+    "qty": [
+      0,
+      2,
+      2,
+      4
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Design + quote",
+    "src": "",
+    "doc": "",
+    "note": "Guided Ø4 stop, spring, coupler, bushing, retention, seal and actual extended and retracted proof. Solenoid billed separately."
+  },
+  {
+    "id": "F23",
+    "group": "Quote",
+    "name": "Independent return assembly",
+    "mpn": "Two per drive",
+    "qty": [
+      0,
+      2,
+      2,
+      4
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Design + quote",
+    "src": "",
+    "doc": "",
+    "note": "Follower, guide, seal and spring. Verify nonconductive sensing zone. Allow for debris, tilt, fatigue, sticking and drain paths."
+  },
+  {
+    "id": "F24",
+    "group": "Quote",
+    "name": "Sense and control board",
+    "mpn": "One per drive",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Design + quote",
+    "src": "",
+    "doc": "",
+    "note": "Backed supervision, pilot logic, isolated PNP inputs, actual seat and lock feedback interfaces, driver protection, balancing and harness. Exclude separately priced modules."
+  },
+  {
+    "id": "F25",
+    "group": "Quote",
+    "name": "Power protection set",
+    "mpn": "One per drive",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Design + quote",
+    "src": "",
+    "doc": "",
+    "note": "Isolated motor paths, discharge, precharge, current and voltage checks, protection, thermal sensing, regeneration and shutdown. EVM excluded."
+  },
+  {
+    "id": "F26",
+    "group": "Quote",
+    "name": "Cartridge electrical set",
+    "mpn": "One per pack",
+    "qty": [
+      0,
+      0,
+      2,
+      3
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Pack integration",
+    "src": "",
+    "doc": "",
+    "note": "Pack fuse and output isolation, supervision, temperature, safe charge and cold start, strain relief, insulation, target pads and seals. Exclude separately priced battery and contacts."
+  },
+  {
+    "id": "F27",
+    "group": "Quote",
+    "name": "Drive mount and dock kit",
+    "mpn": "One per drive",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Shop + supplier",
+    "src": "",
+    "doc": "",
+    "note": "Pads, guides, adjustment, dowels, eight cover screws, motor hardware, retained support, protective cover, dock seal and retention. Check all grip and thread lengths."
+  },
+  {
+    "id": "F28",
+    "group": "Quote",
+    "name": "Cartridge assembly kit",
+    "mpn": "One per pack",
+    "qty": [
+      0,
+      0,
+      2,
+      3
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Shop + supplier",
+    "src": "",
+    "doc": "",
+    "note": "Eight lid fasteners, gasket and module restraints. Confirm clearance and access across all packs and stations."
+  },
+  {
+    "id": "F29",
+    "group": "Quote",
+    "name": "Jaw sensing hardware",
+    "mpn": "One set per drive",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Shop + supplier",
+    "src": "",
+    "doc": "",
+    "note": "Instrumented jaw, pin, cover, position feedback and independent force verification. Exclude listed jaw switch and existing vise."
+  },
+  {
+    "id": "F30",
+    "group": "Quote",
+    "name": "Charge cradle and interlock",
+    "mpn": "One shared",
+    "qty": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Design + quote",
+    "src": "",
+    "doc": "",
+    "note": "Guarding, supervision, keyed fixture, appropriate pilot and safe harness. Charger and SBS power components counted above."
+  },
+  {
+    "id": "F31",
+    "group": "Stock",
+    "name": "H01E receiver",
+    "mpn": "6061-T651 · 4 × 3.625 × 8.25 in",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Midwest Steel",
+    "src": "https://www.midweststeelsupply.com/store/6061aluminumplate",
+    "doc": "",
+    "note": "Request cut price including saw variation. Receiver on hold pending sensor, cable, lock and seal trials."
+  },
+  {
+    "id": "F32",
+    "group": "Stock",
+    "name": "H02C cover",
+    "mpn": "6061-T651 · 2 × 3.75 × 8.25 in",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Midwest Steel",
+    "src": "https://www.midweststeelsupply.com/store/6061aluminumplate",
+    "doc": "",
+    "note": "Preliminary cut size. Confirm guide capture, workholding and service removal."
+  },
+  {
+    "id": "F33",
+    "group": "Stock",
+    "name": "H03 hub",
+    "mpn": "17-4 PH · Ø1.625 × 1.75 in",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "OnlineMetals",
+    "src": "https://www.onlinemetals.com/en/buy/stainless-steel/1-625-stainless-round-bar-17-4-ph-cond-a-cold-finish/pid/7280",
+    "doc": "",
+    "note": "Condition A source. Check condition after treatment, end facing and chuck allowance."
+  },
+  {
+    "id": "F34",
+    "group": "Stock",
+    "name": "L01 plate",
+    "mpn": "17-4 PH · 0.625 × 1 × 7.75 in",
+    "qty": [
+      0,
+      0,
+      1,
+      2
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "OnlineMetals",
+    "src": "https://www.onlinemetals.com/en/buy/stainless-steel/0-625-stainless-plate-17-4-ph-cond-a/pid/20072",
+    "doc": "",
+    "note": "Quote plate cut. Confirm minimum width, machining stress, flatness and heat treatment."
+  },
+  {
+    "id": "F35",
+    "group": "Stock",
+    "name": "P01E pack tray",
+    "mpn": "6061-T651 · 2 × 4.5 × 8.25 in",
+    "qty": [
+      0,
+      0,
+      2,
+      3
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Midwest Steel",
+    "src": "https://www.midweststeelsupply.com/store/6061aluminumplate",
+    "doc": "",
+    "note": "Check radius, undercuts, seat tolerances, workholding and module lead exit before purchase."
+  },
+  {
+    "id": "F36",
+    "group": "Stock",
+    "name": "P02 lid",
+    "mpn": "6061 · 0.1875 × 4.25 × 6.625 in",
+    "qty": [
+      0,
+      0,
+      2,
+      3
+    ],
+    "low": null,
+    "high": null,
+    "vendor": "Midwest Steel",
+    "src": "https://www.midweststeelsupply.com/store/6061aluminumplate",
+    "doc": "",
+    "note": "Request thin stock option. Use larger clamping margins or alternate sheet source as necessary."
+  }
+]

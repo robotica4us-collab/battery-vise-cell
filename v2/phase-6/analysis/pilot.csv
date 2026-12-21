@@ -1,0 +1,7 @@
+Seated target mm,Error magnitude mm,Lift mm,Min height mm,Max height mm,To 3.6 mm floor,To 5.0 mm free end,Within range only
+4.3,0.15,0.2,4.15,4.65,0.55,0.35,yes
+4.3,0.15,0.35,4.15,4.80,0.55,0.20,yes
+4.3,0.15,0.6,4.15,5.05,0.55,-0.05,no
+4,0.15,0.2,3.85,4.35,0.25,0.65,yes
+4,0.15,0.35,3.85,4.50,0.25,0.50,yes
+4,0.15,0.6,3.85,4.75,0.25,0.25,yes

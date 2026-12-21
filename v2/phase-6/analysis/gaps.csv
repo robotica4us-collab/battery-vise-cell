@@ -1,0 +1,4 @@
+Configuration,Set mm,Position error mm,Setting error mm,Head radius error mm,Near gap mm,Far gap mm,Flat stainless estimate mm,Excess at far edge mm,Meets proposed 0.20 mm physical clearance and estimate
+Rev E fit trial,0.7,0.325,0.1,0.05,0.225,1.175,0.7187,-0.4563,no
+Rev E with close sensor,0.45,0.325,0.1,0.05,-0.025,0.925,0.7187,-0.2063,no
+Tight fit target only,0.45,0.06,0.04,0.05,0.300,0.600,0.7187,0.1187,arithmetic only

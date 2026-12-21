@@ -1,0 +1,41 @@
+Case,Group,Low USD,High USD,Unpriced lines
+Single probe,Seat & lock,39.35,39.35,0
+Single probe,Power contacts,0.00,0.00,0
+Single probe,Controls,0.00,0.00,0
+Single probe,Drive & jaw,0.00,0.00,0
+Single probe,Battery & shared,0.00,0.00,0
+Single probe,Shared lab,0.00,0.00,0
+Single probe,Quote,0.00,0.00,0
+Single probe,Stock,0.00,0.00,0
+Single probe,Listed without lab,39.35,39.35,0
+Single probe,Listed with lab,39.35,39.35,0
+Dry layout,Seat & lock,93.69,93.69,0
+Dry layout,Power contacts,9.78,9.78,0
+Dry layout,Controls,9.95,9.95,0
+Dry layout,Drive & jaw,0.00,0.00,0
+Dry layout,Battery & shared,0.00,0.00,0
+Dry layout,Shared lab,0.00,0.00,0
+Dry layout,Quote,0.00,0.00,3
+Dry layout,Stock,0.00,0.00,0
+Dry layout,Listed without lab,113.42,113.42,3
+Dry layout,Listed with lab,113.42,113.42,3
+One drive,Seat & lock,101.39,101.39,0
+One drive,Power contacts,15.92,15.92,0
+One drive,Controls,101.95,101.95,0
+One drive,Drive & jaw,282.39,282.39,0
+One drive,Battery & shared,421.24,437.74,0
+One drive,Shared lab,381.19,381.19,0
+One drive,Quote,0.00,0.00,10
+One drive,Stock,0.00,0.00,6
+One drive,Listed without lab,922.89,939.39,16
+One drive,Listed with lab,1304.08,1320.58,16
+Two drives,Seat & lock,195.08,195.08,0
+Two drives,Power contacts,25.70,25.70,0
+Two drives,Controls,203.90,203.90,0
+Two drives,Drive & jaw,564.78,564.78,0
+Two drives,Battery & shared,591.19,615.94,0
+Two drives,Shared lab,381.19,381.19,0
+Two drives,Quote,0.00,0.00,10
+Two drives,Stock,0.00,0.00,6
+Two drives,Listed without lab,1580.65,1605.40,16
+Two drives,Listed with lab,1961.84,1986.59,16

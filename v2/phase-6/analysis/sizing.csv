@@ -1,0 +1,13 @@
+Case,5 V base incl other supervision mA,Instrument add mA,Pair pulse s,60 F each s,100 F each s,Min whole F per cell at 72 s
+High rail low R 75 percent,130,0,2,76.51,135.88,57
+High rail low R 75 percent,130,0,5,57.56,117.02,70
+High rail low R 75 percent,130,0,15,10.86,53.02,113
+High rail low R 75 percent,130,80,2,56.32,100.11,75
+High rail low R 75 percent,130,80,5,42.18,86.05,88
+High rail low R 75 percent,130,80,15,10.26,38.17,131
+High rail low R 75 percent,200,0,2,58.26,103.55,73
+High rail low R 75 percent,200,0,5,43.66,89.02,85
+High rail low R 75 percent,200,0,15,10.33,39.60,129
+High rail low R 75 percent,200,80,2,45.60,81.10,90
+High rail low R 75 percent,200,80,5,34.01,69.58,103
+High rail low R 75 percent,200,80,15,9.77,30.25,147

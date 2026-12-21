@@ -1,0 +1,6 @@
+FreeCAD ['1', '0', '0']
+F01-sensor-saddle.step 1 True 6386.2967
+F02-dry-sample.step 5 True 7528.5833
+F03-receiver-section-only.step 5 True 14543.1853
+F04-paired-probes-layout.step 17 True 29029.5132
+F05-reserve-space-only.step 6 True 45029.5675
