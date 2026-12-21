@@ -1,0 +1,15 @@
+{
+  "head_first_passage_x_mm": 9.51329208296719,
+  "open_clearance_to_stop_mm": 1.4867079170328097,
+  "follower_max_return_from_open_mm": 1.8710680594715599,
+  "follower_stop_x_mm": 9.12893194052844,
+  "blocked_pin_radial_mm": 0.35,
+  "min_float_mm": 0.2,
+  "max_float_mm": 0.6,
+  "min_pilot_reserve_mm": 0.1,
+  "nominal_float_mm": 0.35,
+  "nominal_pilot_reserve_mm": 0.35,
+  "base_to_top_in": 5.188157480314961,
+  "base_to_lift80_in": 8.33776377952756,
+  "reach_in": 4.498031496062993
+}

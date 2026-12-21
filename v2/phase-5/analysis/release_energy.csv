@@ -1,0 +1,13 @@
+Scenario,Coil watts each,Supply stage efficiency,Base 5V mA,Extra 5V equivalent mA,Pulse s,Peak combined 5V A,Estimated logic s when under 2.5A,Screen
+D assumption,1.25,1,200,500.0,2,0.700,98.46,Energy screen only
+Pair 100 pct column,2.3,0.85,200,1082.4,2,1.282,92.39,Energy screen only
+Pair 50 pct column,4.6,0.85,200,2164.7,2,2.365,80.52,Energy screen only
+Pair 25 pct column,9.2,0.85,200,4329.4,2,4.529,N/A,Exceeds current screen
+D assumption,1.25,1,250,500.0,2,0.750,78.36,Energy screen only
+Pair 100 pct column,2.3,0.85,250,1082.4,2,1.332,73.49,Energy screen only
+Pair 50 pct column,4.6,0.85,250,2164.7,2,2.415,63.97,Below 72 s
+Pair 25 pct column,9.2,0.85,250,4329.4,2,4.579,N/A,Exceeds current screen
+D assumption,1.25,1,300,500.0,2,0.800,64.95,Below 72 s
+Pair 100 pct column,2.3,0.85,300,1082.4,2,1.382,60.88,Below 72 s
+Pair 50 pct column,4.6,0.85,300,2164.7,2,2.465,52.93,Below 72 s
+Pair 25 pct column,9.2,0.85,300,4329.4,2,4.629,N/A,Exceeds current screen

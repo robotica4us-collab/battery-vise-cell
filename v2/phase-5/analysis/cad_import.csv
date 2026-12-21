@@ -1,0 +1,9 @@
+File,Solids,Reimport absolute volume error mm3
+H01E_receiver.step,1,0.0
+P01E_tray.step,1,0.0
+L01_slide.step,1,0.0
+DX6-Phase5-Locked.step,98,7e-07
+DX6-Phase5-Life-size-dock.step,76,1e-07
+DX6-Phase5-Cartridge.step,22,0.0
+DX6-Phase5-Open.step,98,7e-07
+Latch-interface-only.step,13,0.0

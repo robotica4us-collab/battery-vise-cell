@@ -1,0 +1,20 @@
+{
+  "old_gate_hit_mm3": 267.5468074,
+  "new_gate_gap_mm": 19.1,
+  "new_gate_to_motor_mm": 11.0,
+  "new_gate_to_cover_mm": 4.0,
+  "follower_to_upper_can_mm": 1.2309351,
+  "pilot_to_gasket_mm": 2.65,
+  "max_forward_mm": 114.25,
+  "max_top_mm": 95.0,
+  "pack_to_tray_mm": 1.5,
+  "rod_rise_before_stud_entry_mm": 9.8,
+  "poses": 47,
+  "pairs_across_poses": 59790,
+  "reversed_hit_mm3": 251.5711999,
+  "subset_kg": 1.2953203,
+  "subset_CG_Y_mm": 65.2306964,
+  "3g_example_N": 38.1082583,
+  "plate_volume_mm3": 14583.0270467,
+  "3g_example_total_stud_reaction_N": 46.5831549
+}

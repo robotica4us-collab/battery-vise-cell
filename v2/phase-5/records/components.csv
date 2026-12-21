@@ -1,0 +1,18 @@
+Scope,Reference,Status,One drive two packs,Two drives three packs,USD each,Source,Action
+Drive,H01E,Revise,1,2,,,"6061-T651, verify deck, bore walls, strain relief, gasket and datum plan. Reprice before ordering."
+Pack,P01E,Revise,2,3,,,"One-piece tray. Verify height, support and interchange before production blanks."
+Drive,L01,New,1,2,,,"17-4 PH study only. Confirm material condition, thickness, support and treatment."
+Drive,L02 guides 01672492,Candidate,2,4,3.85,https://www.motion.com/products/sku/11671827,Confirm actual drawing and fastener retention before use.
+Pack,L02 studs 01672492,Candidate,4,6,3.85,https://www.motion.com/products/sku/11671827,"Same nominal dimensions. Confirm shoulder length, M5 thread engagement, hex and head fillets."
+Alternative source,01672492,Same reference only,,,,https://www.mscdirect.com/product/details/01672492,Do not double count.
+Dimension reference,SSH-M5-8-A2,Listed out of stock,,,,https://accu-components.com/us/metric-socket-shoulder-screws/10395-SSH-M5-8-A2,Do not count toward quantities. Confirm any replacement by drawing.
+Drive,0906-2-15-20-75-14-11-0,Dry pilot trial,4,8,,https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/0906-2-15-20-75-14-11-0/1147050,Two diagnostic loops. Check actual working height and use only in sealed insulated carrier.
+Alternative source,0906-2-15-20-75-14-11-0,Same reference only,,,,https://www.mouser.com/ProductDetail/Mill-Max/0906-2-15-20-75-14-11-0?qs=0Yv9N841VHWTMTRKhI9oxQ%3D%3D,Do not double count.
+Pack,Pilot target set,Open,2,3,,,"Four isolated target positions in one trial insert per pack. Confirm protection, case isolation and distinct fault detection."
+Drive,SDT1020L,Envelope study,2,4,,https://nsfcontrols.co.uk/wp-content/uploads/SDT-1020L-REV02.25.pdf,"Request coil and sample data before selection. Includes no rated guard, return spring or safety sensors."
+Drive,Guided lock module,Concept,2,4,,,"One assembly per actuator including mechanical stop, load path, return, proof and seal. Avoid double counting actuator if integrated."
+Drive,Stud presence follower,Concept,2,4,,,"7.7 mm rise. Spring captured and sealed. Provide service access, independent return checks and debris relief."
+Drive,Independent head sensing,Unselected,2,4,,,Evidence distinct from follower and slide state. Physical fit remains unmodeled.
+Drive,Slide state indication,Unselected,1,2,,,"Validate lock and open end sensing. Define safe status for intermediate positions, loss of power or jam."
+Drive,Release energy and driver,Unselected,1,2,,https://www.analog.com/en/products/ltc4041.html,"Check both coils, transient and stuck load, independent inhibit and feedback. Do not drive from an unqualified logic rail."
+Cell,Power boundaries and lift support,Unresolved,,,,,Retain prior electrical and guarding tasks. No cell-wide price implied.

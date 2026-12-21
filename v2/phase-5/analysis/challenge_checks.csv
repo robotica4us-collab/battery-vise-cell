@@ -1,0 +1,24 @@
+Challenge,Side,Affected body,Slide X mm,Body dz mm,Interference mm3,Expected geometry,Matched
+One pin extended,1,SPACE_blocking_pin_1,0.5,0,0.953448,blocked,True
+One pin extended,1,SPACE_blocking_pin_1,1.0,0,6.148677,blocked,True
+Lift while locked,1,L02_stud_1,0,0.5,7.129689,blocked,True
+Still captive at 9,1,L02_stud_1,9,2.0,0.947151,blocked,True
+Head free at 10,1,L02_stud_1,10,2.0,0.0,clear,True
+Partial seat +0.5,1,L02_stud_1,5.0,0.5,2.949461,blocked,True
+Partial seat +3,1,L02_stud_1,5.0,3.0,27.528304,blocked,True
+No stud / follower up,1,SPACE_follower_1,9.0,7.7,0.078965,blocked,True
+No stud / follower up,1,SPACE_follower_1,6.0,7.7,13.702121,blocked,True
+No stud / failed low,1,SPACE_follower_1,0,0,0.0,clear,True
+Both pins withdrawn,1,SPACE_blocking_pin_1,5.0,-3.2,0.0,clear,True
+One pin extended,2,SPACE_blocking_pin_2,0.5,0,0.953448,blocked,True
+One pin extended,2,SPACE_blocking_pin_2,1.0,0,6.148677,blocked,True
+Lift while locked,2,L02_stud_2,0,0.5,7.129689,blocked,True
+Still captive at 9,2,L02_stud_2,9,2.0,0.947151,blocked,True
+Head free at 10,2,L02_stud_2,10,2.0,0.0,clear,True
+Partial seat +0.5,2,L02_stud_2,5.0,0.5,2.949461,blocked,True
+Partial seat +3,2,L02_stud_2,5.0,3.0,27.528304,blocked,True
+No stud / follower up,2,SPACE_follower_2,9.0,7.7,0.078965,blocked,True
+No stud / follower up,2,SPACE_follower_2,6.0,7.7,13.702121,blocked,True
+No stud / failed low,2,SPACE_follower_2,0,0,0.0,clear,True
+Both pins withdrawn,2,SPACE_blocking_pin_2,5.0,-3.2,0.0,clear,True
+Reversed centered,0,Tray vs both guides,11,12,251.5712,blocked,True
