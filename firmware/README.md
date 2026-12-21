@@ -1,6 +1,6 @@
 # Program for the vise drives, the gripper and the relay box
 
-Version 3.2, December 19, 2026. Two Arduino sketches:
+Version 3.3, December 20, 2026. Two Arduino sketches:
 
 | Folder | Goes in | Board |
 |---|---|---|
@@ -22,17 +22,18 @@ Changed since 3.1: it won't compile until you pick your own key and password. No
 
 ## Bench test, with no vise and no machine
 
-You need one joint, one battery, one drive board, the power switch, the converter and the relay box.
+You need one joint, one swap pack with its battery plug, a 9 V cell, one drive board, the power switch, the converter and the relay box.
 
 | From | To |
 |---|---|
-| battery +, through the 15 A fuse | power switch VIN, and the converter's input |
-| battery - | power switch GND, and the converter's ground |
+| battery plug +, through the 15 A fuse | power switch VIN, and the converter's input through a 1N5819, band toward the converter |
+| battery plug - | power switch GND, the converter's ground, and the 9 V cell's - |
+| 9 V cell + | the converter's input through a 1N4001, band toward the converter |
 | power switch VOUT and GND | the joint's red and black |
 | joint CAN H and CAN L | H and L on the CAN base, with a 120 ohm resistor across them |
 | Grove plug red and black | the converter's 5 V output and ground |
 | Grove plug yellow | CTRL on the power switch, through 1k |
-| Grove plug white | battery + through 100k, and ground through 10k and 100 nF. The push button connects this wire to ground |
+| Grove plug white | the converter's input, after both diodes, through 100k, and ground through 10k and 100 nF. The push button connects this wire to ground |
 | pin G33 on the CAN base | one wire of the clamp sensor, and 3V3 through 3.3k. The sensor's other wire goes to ground. Vises only |
 
 Clamp the joint down firmly. Keep hands and sleeves away from the hub whenever it has power.
@@ -49,8 +50,9 @@ With the joint unplugged, load the program, then open the Serial Monitor at 1152
    - Drag in the joint, in Nm = 1.356 x (page at 10 - wrench at 10 / correction)
    - Type both in and check once more at 15 ft-lb.
    - For light clamps check again at 40 in-lb with an inch-pound wrench. The drag number matters most down there. Adjust it until the wrench agrees.
-6. **Power cut.** Nudge it, wait 5 seconds, take the battery off and put it back, then press Open. If it says every time that it doesn't know where the jaws are, something is wrong.
-7. **Range.** Put the controller inside a closed metal box with a 1.1 in hole, at the distance it will have in the machine. The phone page should still call the signal good or fair.
+6. **Battery swap.** With the joint at rest, pull the battery plug. The controller has to stay on, and the page has to say "Battery out, running on the 9 V backup". Press Open: it must refuse. Plug the pack back in and press Open again: it has to open.
+7. **Power cut.** Nudge it, wait 5 seconds, unplug the pack and the 9 V cell and put them back, then press Open. If it says every time that it doesn't know where the jaws are, something is wrong.
+8. **Range.** Put the controller inside a closed metal box with a 1.1 in hole, at the distance it will have in the machine. The phone page should still call the signal good or fair.
 
 ## The clamp sensor
 
@@ -111,4 +113,4 @@ sh test/run.sh long     many more random moves
 sh test/serve.sh        the phone page with simulated vises behind it, at http://127.0.0.1:8123
 ```
 
-What they cover: 91 checks of everyday cycles and 96 kinds of wiring fault, 1,734 stops at every moment of the start of a move, and random moves with RESETs, lost radio, power cuts and joint errors thrown in. The rule they hold it to is that the box never reports "clamped" when the simulated vise is loose or empty, or "holding" when the simulated gripper isn't. The longest run so far was 228,000 random moves without breaking it. Simulated clamps from 20 in-lb to 25 ft-lb land within about 7 in-lb of the setting.
+What they cover: 95 checks of everyday cycles and 96 kinds of wiring fault, 1,734 stops at every moment of the start of a move, and random moves with RESETs, lost radio, power cuts and joint errors thrown in. The rule they hold it to is that the box never reports "clamped" when the simulated vise is loose or empty, or "holding" when the simulated gripper isn't. The longest run so far was 228,000 random moves without breaking it. Simulated clamps from 20 in-lb to 25 ft-lb land within about 7 in-lb of the setting.

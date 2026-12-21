@@ -6,7 +6,7 @@ How to put the relay box, the vise drives, the gripper and the trays on a Haas V
 
 ## Check these first
 
-Seven things decide whether this works on your machine as drawn. Look inside the cabinet only with the power off, as in step 1.
+Eight things decide whether this works on your machine as drawn. Look inside the cabinet only with the power off, as in step 1.
 
 | What | Where to look | If it isn't there |
 |---|---|---|
@@ -14,7 +14,8 @@ Seven things decide whether this works on your machine as drawn. Look inside the
 | M-FIN connector | A round 4-pin plug on the side of the cabinet. | Haas 93-MFININ, and the outside cable, part CNC, 15 ft long. |
 | Control software 100.19.000.1400 or newer | From that version on, RESET, E-STOP and alarms drop these relays. | Ask your Haas dealer for the update before you run the cell. |
 | Macros | In MDI, run `#500=1.` An alarm means the option is missing. | Use the [no_macros](../gcode/no_macros) folder of the G-code. |
-| Room at the front | The vise drives stick out 4.5 in past the vises. Bring the table all the way forward and measure to the door. | Don't cut the housings until it clears. |
+| Room at the front | The vise drives stick out 4.5 in past the front of the vises, which is 3 in past the tip of the hex. Bring the table all the way forward and measure from that tip to the inside of the door. With 6.5 in there, 3.4 in is left. | Don't cut the housings until it clears. |
+| Room beside each drive | The battery box makes each drive 10.5 in wide, 2.5 in past its housing on your left. Between the two drives that leaves 3.6 in, enough to take the door off and slide a pack out. | Move the vises apart a little, and the offsets with them. |
 | Side windows | A loaded tray needs an opening 14.5 in wide, measured front to back, and 8 in high above the table. | Leave the trays in and load them through the front door. |
 | Three tool pockets in a row | The gripper is a large tool. It needs an empty pocket on each side. | Move your other tools. |
 
@@ -70,19 +71,21 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 
 ## 4. Mount the vises and their drives
 
-1. **Vises.** Fronts flush with the table edge or just past it, 7.05 in left and right of the middle of the table, fixed jaws at the back. Indicate the fixed jaws.
-2. **Step jaws.** The jaw with the pin goes on the moving side. The pin has to slide freely and spring back out about 0.05 in.
-3. **Drive.** Slide the hub over the hex of the vise screw and the arms over the bed. Set the two M6 height screws so that the hub turns freely with Nudge, then tighten the side clamps to about 4 ft-lb.
-4. **Sensor cable.** Through the gland in the top of the housing. Leave a loop for all the jaw travel you use, and keep it out of the chips.
-5. **Settings.** Manual switch on. For both vises set Opens by to 0.25 in. Then set the torque: 5 to 20 ft-lb is usual for Op 1, and Op 2 can be in inch-pounds.
-6. **Teach the part.** Put a real part in, hold it down on the steps and press Learn part. Do it on each vise with the part that belongs there.
-7. **Test the sensor.** Take the part out and press Clamp. It has to report a fault. If it says Clamped with nothing in the jaws, stop and find out why.
+1. **Fit gauge, before you cut any metal.** Print DX6_fit_gauge.stl, front face down. Slide it on each vise with the notch to your left, until its two pads stand on the bed. It should go on with a little play and touch nothing else, and the hex should sit in the middle of the round hole. The bottom edge is as low as the drive goes. The print is only for looking. Never clamp with it.
+2. **Vises.** Fronts flush with the table edge or just past it, 7.05 in left and right of the middle of the table, fixed jaws at the back. Indicate the fixed jaws.
+3. **Step jaws.** The jaw with the pin goes on the moving side. The pin has to slide freely and spring back out about 0.05 in.
+4. **Drive.** Slide the hub over the hex of the vise screw and the arms over the bed. Set the two M6 height screws so that the hub turns freely with Nudge, then tighten the side clamps to about 4 ft-lb. With the drive on, don't open the vise past 8 in: at 8.2 in the moving jaw runs into the arms.
+5. **Sensor cable.** Through the gland in the top of the housing. Leave a loop for all the jaw travel you use, and keep it out of the chips.
+6. **Battery.** A charged pack and a 9 V cell in each drive, as in Swapping a battery below.
+7. **Settings.** Manual switch on. For both vises set Opens by to 0.25 in. Then set the torque: 5 to 20 ft-lb is usual for Op 1, and Op 2 can be in inch-pounds.
+8. **Teach the part.** Put a real part in, hold it down on the steps and press Learn part. Do it on each vise with the part that belongs there.
+9. **Test the sensor.** Take the part out and press Clamp. It has to report a fault. If it says Clamped with nothing in the jaws, stop and find out why.
 
 ## 5. Get the gripper ready
 
 1. **Square the jaws.** Before you cut the flat on the shank, put it in its end mill holder with the set screw just snug. Run M19. Turn the gripper until the jaws open left and right, indicate a finger along X, and mark the shank at the set screw. Cut the flat there.
 2. **Tool table.** Tool 20, GRIPPER. Mark it Large and Heavy, and leave the pockets on both sides empty.
-3. **Find zero.** With nothing in the jaws, press Find zero on your phone. The jaws close until they meet the stop ring, then park 3.63 in apart.
+3. **Find zero.** With nothing in the jaws, press Find zero on your phone. The jaws close until they meet the stop ring, then park 3.60 in apart.
 4. **Widths.** For a 4 in blank: Opens to 4.4 in, Smallest part 3.85 in.
 5. **Length offset.** Touch off on the fingertips with the jaws closed.
 6. **Charge it.** Unscrew the cap on top and plug the charger cord in, 25.2 V and 3 A or less. Put the cap back on before the gripper goes into the machine.
@@ -127,7 +130,19 @@ These steps are for the macro version. Without macros, send the orders with `M98
 - **Caps.** One on every stack, also on the empty left tray.
 - **Sensor pins.** Push each one with a finger. Your phone has to change from "is off" to "feels a part".
 - **Cleaning.** Wipe the jaw steps and the pads. Blow out the gripper's screw channel and the flip shoe.
-- **Batteries.** Your phone shows all three. The vise drives should last for days. Charge the gripper every night until you know how long it runs, out of the machine, through the socket on its top. Use a charger of 3 A or less, and put the cap back on.
+- **Batteries.** Your phone shows all three. A vise drive's pack should last for days. Swap it at about 20%. Charge the gripper every night until you know how long it runs, out of the machine, through the socket on its top. Use a charger of 3 A or less, and put the cap back on.
+
+## Swapping a battery
+
+Each drive runs on a pack in a sealed box on its left end. A 9 V cell keeps the controller on while the pack is out, so nothing restarts and the vise screw holds the part.
+
+1. **When.** When your phone shows a drive at about 20%, or the lamp in the relay box turns yellow. Swap with the program stopped and the vise at rest: at a side-window stop, at an M00, or after the last part.
+2. **Door off.** Loosen the six M4 screws with a 3 mm key. They stay in the door. Lift it off and lay it O-ring side up, away from the chips.
+3. **Pack out.** Pull the plug by its body, not the wires, and slide the pack out by its tab. Your phone now says Battery out, running on the 9 V backup.
+4. **Pack in.** Slide a charged pack in, tab toward you, plug it in and tuck the lead in beside the plug. Your phone shows the new voltage within a few seconds.
+5. **Door on.** Wipe the face and the O-ring and check that it sits in its groove all the way round. Tighten the screws in a cross pattern, snug, about 2 ft-lb.
+6. **Charge the other one.** On the bench, with the charger lead, 25.2 V and 3 A or less. Every pack has its own protection board, so it can charge on its own.
+7. **The 9 V cell.** Change it once a year, or when your phone shows less than 6.8 V while a pack is out. Do it with a pack plugged in, so the controller stays on. A lithium cell lasts longest.
 
 ## If something stops
 
@@ -137,10 +152,11 @@ The box beeps, and your phone shows the reason in words.
 |---|---|
 | Tight, but the clamp sensor does not feel a part | Open the vise, clean the jaw and the steps, clamp again. If it comes back, check the pin and its cable. |
 | The clamp sensor is on when it should be off | A chip or a burr holds the pin in. Clean it and push it in and out a few times. |
-| The clamp sensor let go while the vise was clamped | The part moved. Look at it before you cut another chip. |
+| The clamp sensor let go while the vise was clamped | The part moved. Look at it before you cut another chip. In the middle of a cut the Haas doesn't stop for this by itself, so wire relay 5 to a light or a horn. |
 | No part found, or stopped early | Wrong size, or a chip behind the part. After changing parts, teach it again with Learn part. |
 | It does not know where the jaws are | Learn part for a vise, Find zero for the gripper. |
-| No answer by radio | Battery first, then the antenna and the window in front of it. |
+| Battery out, running on the 9 V backup | A pack is unplugged or flat. Put a charged one in and send the order again. |
+| No answer by radio | The pack and the 9 V cell first, then the antenna and the window in front of it. |
 | CELL STOPPED PARTWAY, on the Haas | You pressed RESET in the middle of handling. Follow the steps below. |
 
 ### Starting again after a stop
@@ -158,6 +174,7 @@ The version without macros can't remember where it was. Finish the parts in the 
 - Run the cell with the door closed. Before you reach in, press RESET. That drops the relays, and a move stops within about half a second.
 - A jaw can crush a finger even at 20 in-lb. Keep the Manual switch off unless you are using the phone page, and tell whoever is near.
 - The battery packs are lithium. Use the right charger, don't charge them unattended, and take a pack out if it swells, gets hot or got wet.
+- Swap packs only with the program stopped and the vise at rest. Keep coolant out of the open bay, and don't short the plug of a loose pack.
 
 ## What isn't proven yet
 

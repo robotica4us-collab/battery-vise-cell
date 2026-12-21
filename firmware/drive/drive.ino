@@ -16,10 +16,11 @@
 // ---------------------------------------------------------------- pins
 const gpio_num_t CAN_TX = GPIO_NUM_22, CAN_RX = GPIO_NUM_19;   // fixed by the CAN base
 const int PIN_SWITCH = 26;   // Grove yellow or white, see the wiring list : to CTRL on the power switch, through 1k
-const int PIN_SENSE  = 32;   // battery through 100k, with 10k and 100 nF to ground. The push button shorts it to ground
+const int PIN_SENSE  = 32;   // converter input (the pack, or the 9 V backup when the pack is out) through 100k, with 10k and 100 nF to ground. The push button shorts it to ground
 const int PIN_CLAMP  = 33;   // clamp sensor in the moving jaw : closes to ground when a part pushes the pin in. 3.3k up to 3V3. Vises only
 const int PIN_LAMP   = 27, PIN_TOP = 39;                       // light and button on the ATOM itself
 const float SENSE_RATIO = 11.0f;                               // (100k + 10k) / 10k
+const float PACK_DIODE = 0.2f;                                 // the sense wire sits after the 1N5819 from the pack, so it reads about this much low
 const float BATTERY_TRIM = 1.00f;                              // meter reading / reading on the phone page
 
 // ---------------------------------------------------------------- how it sleeps
@@ -46,7 +47,8 @@ public:
     float v = analogReadMilliVolts(PIN_SENSE) * 0.001f;
     if (v < 0.25f) { if (!down) { down = true; downAt = now; } return; }
     if (down) { down = false; asked = false; return; }
-    v *= SENSE_RATIO * BATTERY_TRIM; volts = volts < 1 ? v : volts + (v - volts) * 0.08f;
+    v *= SENSE_RATIO * BATTERY_TRIM; if (v > PACK_GONE) v += PACK_DIODE;   // below PACK_GONE it is the 9 V backup, read through its own 1N4001
+    volts = volts < 1 || fabsf(v - volts) > 4 ? v : volts + (v - volts) * 0.08f;   // a pack going in or out is a step, not noise
   }
   bool pressed(uint32_t now) { if (down && !asked && now - downAt >= 60) { asked = true; return true; } return false; }
   void canStop() { twai_status_info_t s; if (twai_get_status_info(&s) == ESP_OK) { if (s.state == TWAI_STATE_RUNNING) twai_stop(); twai_driver_uninstall(); } }
@@ -88,7 +90,7 @@ void typed(uint32_t now) {
     if (w == "learn") unit.bench(DO_LEARN, now); else if (w == "clamp") unit.bench(DO_CLAMP, now); else if (w == "open") unit.bench(DO_OPEN, now); else if (w == "home") unit.bench(DO_HOME, now); else if (w == "park") unit.bench(DO_PARK, now);
     else if (w == "in") unit.bench(DO_JOG_CLOSE, now); else if (w == "out") unit.bench(DO_JOG_OPEN, now); else if (w == "stop") unit.benchStop(now);
     else if (w == "torque") { key = KEY_TORQUE; x *= FTLB; } else if (w == "inlb") { key = KEY_TORQUE; x *= FTLB / 12; } else if (w == "turns") key = KEY_OPEN; else if (w == "window") key = KEY_WINDOW; else if (w == "scale") key = KEY_SCALE; else if (w == "drag") key = KEY_DRAG; else if (w == "direction") key = KEY_DIRECTION; else if (w == "speed") key = KEY_FAST; else if (w == "miss") key = KEY_END; else if (w == "parkat") key = KEY_PARK; else if (w == "base") key = KEY_BASE; else if (w == "sensor") key = KEY_SENSOR;
-    else if (w != "status") Serial.println("Words: status learn clamp open in out stop home park, or torque 10, inlb 60, turns 2.5, window 0.5, scale 1, drag 0, direction 1, speed 46, sensor 1. Gripper: miss 1.2, parkat 0.3, base 90.5");
+    else if (w != "status") Serial.println("Words: status learn clamp open in out stop home park, or torque 10, inlb 60, turns 2.5, window 0.5, scale 1, drag 0, direction 1, speed 46, sensor 1. Gripper: miss 1.2, parkat 0.15, base 90.5");
     if (key && got == 2 && !unit.m.change(key, x)) Serial.println("Not now, it is moving."); say(now);
   }
 }

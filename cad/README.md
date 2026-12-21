@@ -44,6 +44,7 @@ Units are mm. The vise drive's origin is the axis of the vise screw at the front
 | File | What it writes |
 |---|---|
 | `make_step.py` | `../step` |
+| `fit_gauge.py` | `../step/fit_gauge`, a print of the drive's mounting side to try on the vise |
 | `make_web.py` | `joint.json`, `gripper.json` and `cell.json` in `../web` |
 | `make_run.py` | `run.json`, the recorded run the page plays back |
 | `make_no_macros.py` | `../gcode/no_macros`, from the macro version |

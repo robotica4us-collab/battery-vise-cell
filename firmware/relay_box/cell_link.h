@@ -24,7 +24,7 @@ enum Fault : uint8_t {
   F_STOPPED, F_LOST_BOX, F_NO_JOINT, F_JOINT, F_SETUP, F_NO_PART, F_BLOCKED, F_STUCK, F_SLIPPED,
   F_SLOW, F_LOST_PLACE, F_BATTERY, F_HOT, F_WILD, F_REFUSED, F_RESTARTED,
   F_NO_ANSWER, F_BAD_CODE, F_NOT_OK, F_SWAPPED,
-  F_NO_SENSE, F_SENSE_ON, F_LET_GO,
+  F_NO_SENSE, F_SENSE_ON, F_LET_GO, F_PACK_OUT,
   FAULTS
 };
 
@@ -54,6 +54,7 @@ inline const char *faultText(uint8_t f) {
     case F_SENSE_ON:   return "The clamp sensor is on when it should be off. Open the vise. If it stays on, the pin is stuck.";
     case F_LET_GO:     return "The clamp sensor let go while the vise was clamped. Check the part.";
     case F_SWAPPED:    return "The wires on inputs 2 and 3 are swapped, or the M25 relay is stuck on.";
+    case F_PACK_OUT:   return "Battery out. It is running on its 9 V backup and won't move until a pack is back in.";
   }
   return "Unknown fault.";
 }

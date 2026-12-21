@@ -91,7 +91,7 @@ export function pose(run, byId, meshes, t, now, on) {
 Run.prototype.stateA = function (t) { const i = this.i, a = this.state(t).a; this.i = i; return a; };
 
 export const D = {
-  file: 'cell.json', bytes: 792055, run: 'run.json', size: 'Two vises, two trays, one gripper', front: 'table', tabs: ['run', 'parts', 'checks'],
+  file: 'cell.json', bytes: 846944, run: 'run.json', size: 'Two vises, two trays, one gripper', front: 'table', tabs: ['run', 'parts', 'checks'],
   shell: [], home: { az: -1.22, el: .62 }, open: { az: -1.22, el: .62 }, homeTall: { az: -1.16, el: .74 }, openTall: { az: -1.16, el: .74 },
   views: { top: [-Math.PI / 2, Math.PI / 2], front: [-Math.PI / 2, 0.02], side: [0, 0.02], under: [-Math.PI / 2, -Math.PI / 2] },
   fitPts: [[-660, -115, -40], [660, -115, -40], [-660, 457, 0], [660, 457, 0], [-560, 60, 190], [560, 60, 190], [-560, 400, 190], [560, 400, 190], [0, 228, 330]], viseFit: [],

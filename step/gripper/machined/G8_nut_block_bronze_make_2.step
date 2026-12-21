@@ -1,6 +1,6 @@
 ISO-10303-21;
 HEADER;
-FILE_DESCRIPTION(('Radio gripper rev A2, G8_nut_block_bronze_make_2'),'2;1');
+FILE_DESCRIPTION(('Radio gripper rev A3, G8_nut_block_bronze_make_2'),'2;1');
 FILE_NAME('G8_nut_block_bronze_make_2.step','2026-12-18T21:30:00',('Claude'),(''),'vise drive step writer','','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;

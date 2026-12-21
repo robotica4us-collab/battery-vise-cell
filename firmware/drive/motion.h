@@ -39,6 +39,7 @@ struct Limits {
 };
 const Limits VISE_LIMITS = {75, 25, 5.0f, 6.0f, 2.5f, 0.33f, 140, 40, 0.12f, 8, 1.0f, 0.08f, 0.08f, 120, 20.4f, 19.2f, 16.5f};
 const Limits GRIP_LIMITS = {5, 1.2f, 0.10f, 0.05f, 10.0f, 0.003f, 1.0f, 300, 0.30f, 99, 3.0f, 0.30f, 0.30f, 120, 20.4f, 19.2f, 16.5f};
+const float PACK_GONE = 13.0f;   // volts : below this a vise drive runs on its 9 V backup, so its pack is out (a 6S pack is never this low)
 
 struct SetRange { float least, most, start; };
 inline SetRange settingRange(bool grip, uint8_t key) {
@@ -47,7 +48,7 @@ inline SetRange settingRange(bool grip, uint8_t key) {
     case KEY_OPEN:      return grip ? SetRange{0.5f, 6.7f, 3.6f} : SetRange{0.1f, 10.0f, 2.5f};    // 2.5 turns is 1/4 in on a DX6, what the pick-and-place G-code needs. The gripper's 3.6 turns is 4.39 in, enough for a 4 in part
     case KEY_WINDOW:    return SetRange{0.0f, 2.0f, grip ? 0.0f : 0.5f};
     case KEY_END:       return SetRange{0.0f, 6.5f, 1.2f};                                          // 3.84 in
-    case KEY_PARK:      return SetRange{0.1f, 6.5f, 0.3f};
+    case KEY_PARK:      return SetRange{0.1f, 6.5f, 0.15f};
     case KEY_SCALE:     return SetRange{0.5f, 1.5f, 1.0f};
     case KEY_DRAG:      return SetRange{0.0f, 6.0f, 0.0f};
     case KEY_DIRECTION: return SetRange{-1.0f, 1.0f, 1.0f};
@@ -105,6 +106,7 @@ public:
     if (act == DO_PARK && (!grip || s.state == IS_CLAMPED) || act == DO_HOME && !grip || act == DO_LEARN && grip) { fault = F_REFUSED; return; }
     if (opens && !known || grip && act == DO_CLAMP && !known || !grip && act == DO_CLAMP && s.set[KEY_WINDOW] > 0 && !(known && s.learned)) { fault = F_LOST_PLACE; return; }
     if (act == DO_CLAMP && fitted() && (felt || b->clampSensor()) && s.state != IS_CLAMPED) { fault = F_SENSE_ON; return; }      // it has to be off first, or it would prove nothing. Learning is done by a person who is looking
+    if (!grip && volts < PACK_GONE) { fault = F_PACK_OUT; return; }       // swapping the pack : the 9 V cell only runs the controller
     if (volts < lim.empty) { fault = F_BATTERY; return; }
     before = s.state; moved = warm = cooling = false; haveAngle = false; asking = false; step = 0; tries = 0; begun = now; sagFor = wildFor = edgeFor = 0; pMaxAsked = false;
     s.moving = 1; b->store(s); b->jointPower(true); go(WAKE, now); lastTick = now; lastNews = now;
@@ -233,7 +235,7 @@ private:
     base = turns = s.turns + dir() * d / TURN; firstAngle = unrolled = lastAngle;
   }
   bool guards(uint32_t now) {
-    sagFor = volts < lim.sag && phase != SHUT ? sagFor + dt : 0; if (sagFor > 0.06f && working()) { end(F_BATTERY, now); return true; }
+    sagFor = volts < lim.sag && phase != SHUT ? sagFor + dt : 0; if (sagFor > 0.06f && working()) { end(!grip && volts < PACK_GONE ? F_PACK_OUT : F_BATTERY, now); return true; }
     if (phase < APPROACH || phase == SHUT || phase == LETGO) return true;
     if (since(now, lastNews, 40)) { cut(F_NO_JOINT, now); s.place = 0; return false; }
     if (news.status != 1) { detail = news.status; cut(F_JOINT, now); return false; }

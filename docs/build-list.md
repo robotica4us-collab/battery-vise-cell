@@ -1,16 +1,16 @@
 # Build list
 
-Everything to buy comes to about **$2,295**, without the metal, without the Haas kits and without the mill. Prices were looked up on December 19 and 20, 2026, without tax or shipping. Every row links to a shop. Where it also says estimate, the price is my guess, because the shop didn’t list one for that exact part. Nothing here has been ordered or tried yet.
+Everything to buy comes to about **$2,546**, without the metal, without the Haas kits and without the mill. Prices were looked up on December 19 and 20, 2026, without tax or shipping. Every row links to a shop. Where it also says estimate, the price is my guess, because the shop didn’t list one for that exact part. Nothing here has been ordered or tried yet.
 
 | For | Total |
 |---|---:|
-| Vise drives (two of them) | $1,056.42 |
-| Charging and setup | $79.99 |
-| Gripper | $591.10 |
+| Vise drives (two of them) | $1,169.48 |
+| Charging and setup | $193.98 |
+| Gripper | $615.30 |
 | Relay box and Haas | $81.73 |
 | Trays and fan | $485.97 |
 
-Rows marked **first** are one of each for the [bench test](../firmware/README.md#bench-test-with-no-vise-and-no-machine) of a single vise drive, about $514.49. Buy those, run the test, and order the rest once it passes.
+Rows marked **first** are one of each for the [bench test](../firmware/README.md#bench-test-with-no-vise-and-no-machine) of a single vise drive, about $562.02. Buy those, run the test, and order the rest once it passes.
 
 The parts to cut are in [parts-and-stock.md](parts-and-stock.md).
 
@@ -23,24 +23,31 @@ The parts to cut are in [parts-and-stock.md](parts-and-stock.md).
 | CAN base **(first)** | 2 | $7.50 | M5Stack Atomic CAN Base, A103 | [M5Stack](https://shop.m5stack.com/products/atomic-canbus-base-ca-is3050g) | The controller plugs into it. Put a 120 ohm resistor across its two CAN screws. |
 | 5 V converter **(first)** | 2 | $13.95 | Pololu 2831, 36 V input, 5 V at 1 A, 0.5 x 0.7 in | [Pololu](https://www.pololu.com/product/2831) | Runs the controller from the battery. Out of stock on Dec 20, but Pololu takes back orders. No. 2858, 2.5 A, fits too and costs $26.95. |
 | Power switch **(first)** | 2 | $8.95 | Pololu 2813, up to 40 V and about 16 A, 0.8 x 1.0 in | [Pololu](https://www.pololu.com/product/2813) | Shuts the joint off between clamps. |
-| Battery pack **(first)** | 2 | $68.79 | Auline 6S 18650 pack, 22.2 V, 3 Ah, XT60. The bay takes up to 72 x 60 x 40 mm | [RaceDayQuads](https://www.racedayquads.com/products/auline-22-2v-6s-3000mah-10c-li-ion-battery-xt60) | Check its size before you order. The shop does not list one. |
-| Battery protection **(first)** | 2 | $15.00 | 6S Li-ion board with balancing, 20 A or more | [Walmart](https://www.walmart.com/ip/6S-20A-BMS-22-2V-Lithium-Battery-Protection-Board-Balanced-25-2V-18650-Protection-Board/17786862253), estimate | I could not confirm the size of this one. It has to be 64 x 38 x 5 mm or smaller, so ask before you order. |
+| Battery pack **(first)** | 2 | $92.99 | Auline 6S 18650 pack, 22.2 V, 3 Ah, XT60 | [RaceDayQuads](https://www.racedayquads.com/products/auline-22-2v-6s-3000mah-10c-li-ion-battery-xt60) | Every pack gets its own protection board, taped to its big face, with the XT60 on the board’s output. With the board on it has to fit 72 x 58 x 46 mm. The shop doesn’t list the size. |
+| Battery protection **(first)** | 2 | $15.00 | 6S Li-ion board with balancing, 20 A or more | [Walmart](https://www.walmart.com/ip/6S-20A-BMS-22-2V-Lithium-Battery-Protection-Board-Balanced-25-2V-18650-Protection-Board/17786862253), estimate | One on every pack, the spare too. On the pack’s big face it can be up to 66 x 52 mm and 6 mm thick. I could not confirm the size of this one. |
+| Battery plug **(first)** | 2 | $3.40 | Amass XT60E-M, panel mount, 2 x M2.5 | [AndyMark](https://www.andymark.com/products/xt60-panel-mount-m) | The only fixed part in the bay. Check its screw spacing, about 20.4 mm, before you drill the box. AndyMark’s stock was unclear on Dec 20. |
+| 9 V backup cell **(first)** | 2 | $18.19 | Energizer Ultimate Lithium 9 V, L522BP | [Zoro](https://zoro.com/energizer-ultimate-lithium-9v-lithium-battery-9v-dc-l522bp/i/G5233886) | Runs the controller while the pack is out. Any 9 V works. An alkaline one costs about $5 but can leak, so change it every year. |
+| 9 V clip and snap **(first)** | 2 | $1.24 | Keystone 79 clip, Keystone 233 snap with 6 in leads | [Clip, DigiKey](https://www.digikey.com/en/products/detail/keystone-electronics/79/316812), [Snap, DigiKey](https://www.digikey.com/en/products/detail/keystone-electronics/233/68726) | The clip screws to the back wall of the bay with one M3. |
 | Clamp sensor switch **(first)** | 2 | $6.87 | Omron D2HW-BR203M, sealed, with leads | [DigiKey](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/D2HW-BR203M/1811864) | A spring pin in the moving jaw presses it when the jaw is on a part. |
 | Clamp sensor small parts | 2 | $18.00 | Spring 0.36 in across, 0.5 in long, 39 lb/in, McMaster 9657K275. O-ring 6 x 1 mm. Cable gland M12 x 1.5. 14 in of 2-wire cable | [Spring, McMaster](https://www.mcmaster.com/9657K275/), [O-ring, McMaster](https://www.mcmaster.com/products/o-rings/system-of-measurement~metric/id~6-mm/width~1-mm/), [Gland, McMaster](https://www.mcmaster.com/products/cord-grips/thread-size~m12-3/), [Cable, McMaster](https://www.mcmaster.com/products/security-cable/number-of-wires~2/), estimate | The spring sets the trip force, about 8 lb. It comes 12 to a pack. |
-| Small electrical parts **(first)** | 2 | $8.00 | 15 A fuse, Grove cable, 100 nF capacitor, resistors: 120 ohm, 1k, 3.3k, 10k, 100k | [Fuse, DigiKey](https://www.digikey.com/en/products/detail/littelfuse-inc/0251015-MXL/776752), [Grove cable, M5Stack](https://shop.m5stack.com/products/4pin-buckled-grove-cable), [Capacitor, McMaster](https://www.mcmaster.com/products/circuit-board-capacitors/), [Resistors, McMaster](https://www.mcmaster.com/products/resistors/), estimate | One set for each drive. Get the 50 cm Grove cables, two in a bag, and cut a plug off. |
+| Small electrical parts **(first)** | 2 | $8.50 | 15 A fuse, Grove cable, 100 nF capacitor, resistors: 120 ohm, 1k, 3.3k, 10k, 100k. Diodes 1N5819 and 1N4001 | [Fuse, DigiKey](https://www.digikey.com/en/products/detail/littelfuse-inc/0251015-MXL/776752), [Grove cable, M5Stack](https://shop.m5stack.com/products/4pin-buckled-grove-cable), [Capacitor, McMaster](https://www.mcmaster.com/products/circuit-board-capacitors/), [Resistors, McMaster](https://www.mcmaster.com/products/resistors/), [1N5819, DigiKey](https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N5819-E3-73/4764824), [1N4001, DigiKey](https://www.digikey.com/en/products/detail/diotec-semiconductor/1N4001/13164614), estimate | One set for each drive. Get the 50 cm Grove cables, two in a bag, and cut a plug off. The diodes go at the converter’s input, band toward the converter. |
 | Button and vent | 2 | $25.20 | Sealed 12 mm push button, McMaster 8185K14. M12 breather, Amphenol VENT-PS1NBK-O8001 | [Button, McMaster](https://www.mcmaster.com/products/push-button-switches/panel-cutout-diameter~12-mm/), [Vent, DigiKey](https://www.digikey.com/en/products/detail/amphenol-ltw/VENT-PS1NBK-O8001/7898275), estimate | The cover is 8 mm thick there, with room 19 mm across and 21 mm deep behind it. Check the button against that before you order. |
 | Power port | 2 | $34.00 | Rosenberger MagCode 24 V port, M2S112-3XX, 28 mm hole | [Mouser](https://www.mouser.com/c/connectors/power-connectors/dc-power-connectors/?m=Rosenberger), [Nakatanenga](https://nakatanenga.de/en/magcode-powersystem-and-powersystem-pro-plugs/MAG-PS24V-PORT), estimate | Contacts stay dead until the clip is on. |
 | Shaft seal | 2 | $7.72 | McMaster 1199N324, 40 x 52 x 7 mm, Buna-N | [McMaster](https://www.mcmaster.com/1199N324/) | Spring side faces the vise. Buna-N is fine with water-based coolant. |
 | Cover seal | 2 | $2.81 | O-ring, 160 x 2 mm, McMaster 1302N146 | [McMaster](https://www.mcmaster.com/1302N146/) | Comes as a pair. Or 510 mm of 2 mm cord, glued. |
 | Side clamp screws | 4 | $6.96 | M8 x 13 set screw with a ball tip, McMaster 93339A223 | [McMaster](https://www.mcmaster.com/93339A223/) | Two for each drive. Turn a brass pad for each, 16 mm across and 5 mm thick, with a drill point for the ball. About 5 Nm is enough. |
-| Screws, washers, dowels | 2 | $15.00 | See Hardware below | estimate |  |
+| Screws, washers, dowels | 2 | $18.00 | See Hardware below | estimate |  |
+| Battery box seals and pad | 2 | $6.00 | Buna-N O-rings, 100 x 2 mm for the door and 32 x 2 mm for the box. 3 mm closed-cell foam for the door | [O-rings, McMaster](https://www.mcmaster.com/products/o-rings/system-of-measurement~metric/width~2-mm/), estimate | Or 2 mm O-ring cord glued to length: 340 mm for the door, 110 mm for the box. |
 | Wire and plugs **(first)** | 2 | $10.00 | XT60, 7-pin balance plug, silicone wire from 16 to 28 AWG | [XT60, RaceDayQuads](https://www.racedayquads.com/products/xt60-connector-1pc-choose-your-version), [Balance plugs, RaceDayQuads](https://www.racedayquads.com/products/6s-balance-lead-jst-xh-10pcs-6s1p-balance-connector-male-female-plug), [Silicone wire, McMaster](https://www.mcmaster.com/products/silicone-wire/), estimate | Lengths are in Wires below. |
 
 ## Charging and setup
 
 | Part | Qty | Each | Size or number | Price from | Notes |
 |---|---:|---:|---|---|---|
-| Charger **(first)** | 1 | $17.20 | SuPower 25.2 V, 2 A, for 6S Li-ion | [Battery Supports](https://www.batterysupports.com/Li-Ion-Li-Po-25-2V-22-2V-2A-6S-Wall-Socket-Battery-Charger-AC-DC-P-488-1) | One does everything. Don't use one over 3 A, that is the recommended charge rate for this pack. |
+| Charger **(first)** | 1 | $17.20 | SuPower 25.2 V, 2 A, for 6S Li-ion | [Battery Supports](https://www.batterysupports.com/Li-Ion-Li-Po-25-2V-22-2V-2A-6S-Wall-Socket-Battery-Charger-AC-DC-P-488-1) | One does everything: packs on the bench, the drives through their port, and the gripper. Don't use one over 3 A, that is the recommended charge rate for this pack. |
+| Spare battery pack | 1 | $92.99 | One more of the same Auline pack | [RaceDayQuads](https://www.racedayquads.com/products/auline-22-2v-6s-3000mah-10c-li-ion-battery-xt60) | Build it like the others, with its own board. It charges on the bench while the drives run. |
+| Board for the spare | 1 | $15.00 | The same protection board | [Walmart](https://www.walmart.com/ip/6S-20A-BMS-22-2V-Lithium-Battery-Protection-Board-Balanced-25-2V-18650-Protection-Board/17786862253), estimate |  |
+| Charger lead for the packs | 1 | $6.00 | An XT60 male on a short lead, with the charger’s plug on the other end | [XT60, RaceDayQuads](https://www.racedayquads.com/products/xt60-connector-1pc-choose-your-version), estimate | Charges a pack out of the drive. |
 | Power clip | 1 | $28.00 | Rosenberger MagCode 24 V clip, M2K212-1AE | [Mouser](https://www.mouser.com/c/connectors/power-connectors/dc-power-connectors/?m=Rosenberger), [DigiKey](https://www.digikey.com/en/products/detail/rosenberger/M2K212-1AE/19477491), estimate | Charges the vise drives, by hand or from a robot. Only IP42 while connected, so dock with the coolant off. |
 | Charger cord for the gripper | 1 | $15.79 | M8, 3 pins, male, 2 m with bare wires. Murrelektronik 7000-08001-2100200 | [Zoro](https://www.zoro.com/murrelektronik-cordset-pvc-cable-jacket-2-m-l-cable-7000-08001-2100200/i/G811207367/) | Put the same plug on this cord and on the clip, so both fit the charger. |
 | Joint setup adapter **(first)** | 1 | $19.00 | DAMIAO USB to CAN adapter | [Foxtech](https://store.foxtech.com/can-debugger-usb-to-can-communication-debug-tool-for-mit-servo-motors/) | Sets each joint's address and torque limit from a PC. |
@@ -61,7 +68,7 @@ The parts to cut are in [parts-and-stock.md](parts-and-stock.md).
 | CAN base | 1 | $7.50 | M5Stack Atomic CAN Base, A103 | [M5Stack](https://shop.m5stack.com/products/atomic-canbus-base-ca-is3050g) |  |
 | 5 V converter | 1 | $13.95 | Pololu 2831 | [Pololu](https://www.pololu.com/product/2831) |  |
 | Power switch | 1 | $8.95 | Pololu 2813 | [Pololu](https://www.pololu.com/product/2813) |  |
-| Battery pack | 1 | $68.79 | Same 6S pack as the vises. This bay takes up to 71 x 57 x 38 mm | [RaceDayQuads](https://www.racedayquads.com/products/auline-22-2v-6s-3000mah-10c-li-ion-battery-xt60) | Measure the pack before you cut the body. |
+| Battery pack | 1 | $92.99 | Same 6S pack as the vises. This bay takes up to 71 x 57 x 38 mm | [RaceDayQuads](https://www.racedayquads.com/products/auline-22-2v-6s-3000mah-10c-li-ion-battery-xt60) | Measure the pack before you cut the body. |
 | Battery protection | 1 | $15.00 | Same board as the vises | [Walmart](https://www.walmart.com/ip/6S-20A-BMS-22-2V-Lithium-Battery-Protection-Board-Balanced-25-2V-18650-Protection-Board/17786862253), estimate | Here it has to be 64 x 38 x 4.5 mm or smaller. |
 | Charging socket | 1 | $22.41 | M8, 3 pins, female, front mounting with an M8 x 0.5 thread. Phoenix Contact 1500350. Plus a cap | [RSP Supply](https://rspsupply.com/p-158755-phoenix-contact-1500350-device-connector-front-mounting-sacc-e-m-8fs-3con-m805.aspx) | Rated 4 A. Screws into the top of the body. |
 | Small electrical parts | 1 | $8.00 | Same set as a vise drive, without the 3.3k | [Fuse, DigiKey](https://www.digikey.com/en/products/detail/littelfuse-inc/0251015-MXL/776752), [Grove cable, M5Stack](https://shop.m5stack.com/products/4pin-buckled-grove-cable), [Capacitor, McMaster](https://www.mcmaster.com/products/circuit-board-capacitors/), [Resistors, McMaster](https://www.mcmaster.com/products/resistors/), estimate |  |
@@ -128,6 +135,11 @@ McMaster sells screws by the pack, 25 to 100 at a time and roughly $10 a pack. T
 | M6 x 8 set screw | 4 | Height screws | Rest on the vise bed. | [McMaster](https://www.mcmaster.com/products/set-screws/thread-size~m6-2/length~8-mm/) |
 | M3 x 6 flat head | 4 | Sensor cover to jaw |  | [McMaster](https://www.mcmaster.com/products/flat-head-screws/thread-size~m3/length~6-mm/) |
 | M4 x 12 set screw | 2 | Clip in its holder | Only for charging from a robot. | [McMaster](https://www.mcmaster.com/products/set-screws/thread-size~m4-1/length~12-mm/) |
+| M4 x 10 cap head, stainless | 12 | Battery doors | Slip a 3 x 1 mm O-ring over each one behind the door, so it stays in the door. | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m4-1/length~10-mm/) |
+| O-ring 3 x 1 mm | 12 | On the door screws |  | [McMaster](https://www.mcmaster.com/products/o-rings/system-of-measurement~metric/id~3-mm/width~1-mm/) |
+| M4 x 12 flat head | 8 | Battery box to housing, from inside the bay |  | [McMaster](https://www.mcmaster.com/products/flat-head-screws/thread-size~m4-1/length~12-mm/) |
+| M2.5 x 6 cap head | 4 | Battery plug |  | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m2-5/length~6-mm/) |
+| M3 x 5 button head | 2 | 9 V clip | The hole goes through the back wall. Thread sealant. | [McMaster](https://www.mcmaster.com/products/button-head-screws/thread-size~m3/length~5-mm/) |
 | M6 cap head | 4 | Clip holder to robot | Length to suit your robot flange. | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m6-2/) |
 
 ### Gripper
@@ -164,8 +176,11 @@ Lengths have an inch or more to spare.
 
 | From | To | AWG | Color | Cut to, in | Notes |
 |---|---|---|---|---:|---|
-| Battery board P+ | Switch VIN | 16 | Red | 2 | 15 A fuse in the middle. |
-| Battery board P- | Switch GND | 16 | Black | 2 |  |
+| Battery plug, + | Switch VIN | 16 | Red | 5 | 15 A fuse in the middle. Through the slot, from the battery box. |
+| Battery plug, - | Switch GND | 16 | Black | 5 |  |
+| 9 V snap, - | Battery plug, - | 26 | Black | 2.5 | The snap’s own lead, soldered on with the black 16 AWG. |
+| 9 V snap, + | Backup wire | 26 | Red | 2 | The snap’s own lead, spliced in the slot. |
+| Backup wire | Converter IN | 26 | Red | 16.5 | Runs behind the joint with the others. 1N4001 at the converter, band toward it. |
 | Switch VOUT | Joint plug, + | 16 | Red | 2 |  |
 | Switch GND | Joint plug, - | 16 | Black | 2 |  |
 | Switch VIN | Power port, + | 18 | Red | 10 | Runs behind the joint. |
@@ -173,18 +188,25 @@ Lengths have an inch or more to spare.
 | Joint plug, CAN H | CAN base, H | 26 | White | 11.5 | 120 ohm between H and L at the base. |
 | Joint plug, CAN L | CAN base, L | 26 | Green | 12 |  |
 | Switch CTRL | Grove plug, yellow | 26 | Yellow | 12.5 | 1k in the line. |
-| Power port, + | Converter IN | 24 | Red | 3.5 |  |
+| Power port, + | Converter IN | 24 | Red | 3.5 | 1N5819 at the converter, band toward it. |
 | Power port, - | Converter GND | 24 | Black | 2.5 |  |
 | Converter 5 V | Grove plug, red | 26 | Red | 4 |  |
 | Converter GND | Grove plug, black | 26 | Black | 4 |  |
-| Power port, + | Sense board | 28 | Red | 3 | 100k in the line. The sense board is a bit of perfboard. |
+| Converter IN, after both diodes | Sense board | 28 | Red | 3 | 100k in the line. The sense board is a bit of perfboard. |
 | Power port, - | Sense board, ground | 28 | Black | 2.5 | 10k and 100 nF go from the white wire to this ground. |
-| Sense board | Grove plug, white | 26 | White | 3.5 | Reads the battery and the push button. |
+| Sense board | Grove plug, white | 26 | White | 3.5 | Reads the pack, or the 9 V cell when the pack is out, and the push button. |
 | Push button | Sense board, white wire | 28 | Blue | 4 |  |
 | Push button | Sense board, ground | 28 | Blue | 4 |  |
 | Clamp sensor in the jaw | Gland in the top of the housing | 2 x 24 | Gray cable | 18 | Leave a loop for all the jaw travel you use. |
 | Clamp sensor cable | Controller pin G33 | 28 | Brown | 3.5 | 3.3k from G33 up to 3V3. |
 | Clamp sensor cable | Controller ground | 28 | Blue | 4 |  |
+
+### Each swap pack
+
+| From | To | AWG | Color | Cut to, in | Notes |
+|---|---|---|---|---:|---|
+| Pack board P+ | XT60, female | 14 | Red | 3 | The protection board’s output. Long enough for the plug to reach the socket in the bay. |
+| Pack board P- | XT60, female | 14 | Black | 3 |  |
 
 ### Gripper
 

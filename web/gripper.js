@@ -49,7 +49,7 @@ export const ITEMS = [
 ];
 
 export const D = {
-  file: 'gripper.json', bytes: 430458, size: '12.5 in from the gauge line, 8.8 lb', front: 'gwin', tabs: ['grip', 'explode', 'section', 'parts', 'measure', 'checks'],
+  file: 'gripper.json', bytes: 430635, size: '12.5 in from the gauge line, 8.8 lb', front: 'gwin', tabs: ['grip', 'explode', 'section', 'parts', 'measure', 'checks'],
   shell: ['gwin', 'gcover', ...R('gws', 6), ...R('gcs', 4)], shellAll: ['gbody'],
   home: { az: -1.02, el: 0.20 }, open: { az: -1.02, el: 0.22 }, homeTall: { az: -1.0, el: 0.20 }, openTall: { az: -1.0, el: 0.24 },
   views: { top: [-Math.PI / 2, Math.PI / 2], front: [-Math.PI / 2, 0], side: [0, 0], under: [-Math.PI / 2, -Math.PI / 2] }, bgName: 'Part',
@@ -73,7 +73,7 @@ export const NOTES = [
     look: { az: -1.0, el: .2, at: [0, 0, -100], r: 96 }, marks: [{ k: 'tag', c: [62, 0, -111], t: 'Turns here', o: [20, 80] }] },
   { t: 'What sizes can it pick up?', vise: true, p: ['3.6 to 5.1 in wide with the fingers in the outer holes. Move them one row in, 12 mm each, for 2.65 to 4.1 in.', 'It grips the middle of the part’s edges, so it needs about an inch of height there.', 'Type the new widths in on your phone after moving the fingers.'],
     look: { az: -1.15, el: -.35, at: [24, 0, -30], r: 56 }, hide: ['gpart'], sel: ['gAfing', 'gBfing'], marks: [{ k: 'tag', c: [37.5, 2, -27], t: 'Finger holes', o: [30, 80] }] },
-  { t: 'Does it fit the VF-4SS carousel?', vise: false, p: ['Yes, as a large and heavy tool. With the jaws closed it is 4.94 in across, so the pockets on both sides have to stay empty. Mark it L and H in the tool table.', 'It is 12.53 in below the gauge line and weighs 8.8 lb with the holder. The limits are 13 in and 12 lb.', 'The program closes the jaws before every tool change, so it goes into the pocket at its smallest.'],
+  { t: 'Does it fit the VF-4SS carousel?', vise: false, p: ['Yes, as a large and heavy tool. With the jaws parked it is 4.92 in across. The limit is 5 in, and the pockets on both sides have to stay empty. Mark it L and H in the tool table.', 'It is 12.53 in below the gauge line and weighs 8.8 lb with the holder. The limits are 13 in and 12 lb.', 'The program closes the jaws before every tool change, so it goes into the pocket at its smallest.'],
     look: { az: -1.0, el: .12, at: [0, 0, 72], r: 110, h: 204 }, marks: [{ k: 'dim', a: [0, -70, 193.2], b: [0, -70, -125], t: '12.53 in', o: [96, 0] }] },
   { t: 'It must never spin', vise: false, p: ['The battery and the jaws are not balanced and not made for it. Nothing in my G-code turns the spindle with the gripper in it.', 'Name it GRIPPER in the tool table, and never run a cutting program with its tool number.'],
     look: { az: -1.0, el: .2, at: [0, 0, 70], r: 110, h: 212 }, marks: [] },
