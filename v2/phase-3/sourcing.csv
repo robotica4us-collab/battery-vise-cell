@@ -1,0 +1,18 @@
+Status,Item,Reference,Trial qty,Pair qty,Conditions,Source URL
+Make,P01 tray,6061-T651,2,3,1.75 x 4.50 x 8.25 in estimate. Check clamping and allowance.,
+Make,P02 lid,6061,2,3,3/16 x 4.25 x 6.625 in estimate. Review sheet and flatness.,
+Revise,H01C and H02C,One updated pair per vise,1,2,Replaces the Phase 2 pair for the dock. Interface only.,
+Buy candidate,Protected module,PR-CU-R484,2,3,"BatterySpace listing, 14 AWG lead option. Confirm geometry and limits.",https://www.batteryspace.com/custom-li-ion-18650-battery-28-8v-3-0ah-86wh-20a-rated-1x8s-s-18650-hg2.aspx
+Buy candidate,Off-machine charger,CH-L2961,1,1,"Confirm matched 8S charger, protected charge connection and keying.",https://www.batteryspace.com/smartcharger10afor296vli-ionpolymerrechargeablebatterypack.aspx
+Quote,Knob,QCTH0525-10-SUS,4,6,IMAO drawing. US stock unconfirmed. Includes three M2 screws per lock.,https://www.imao.com/files/en/pdf/qcth_qcthl_qcthh-e.pdf
+Quote,Receiver,QCTH0525-B-SUS,2,4,"IMAO drawing. Confirm motion, timing, stock and matching hardware. Three M2 screws each.",https://www.imao.com/files/en/pdf/qcth-n_qcth-b-e.pdf
+Check fit,Guide pin,"8 x 25 mm, MSY8-25 candidate",2,4,"Check actual lead-in, tolerance sections, engagement and chemical resistance.",https://us.misumi-ec.com/vona2/detail/110300257020/?HissuCode=MSY8-25
+Dry screen,SBS Mini housing,B02265G1,4,6,One per drive and cartridge plus one shared charge connection. Red housing alone cannot separate charge and run functions.,https://www.digikey.com/en/products/detail/anderson-power-products-inc/B02265G1/10650609
+Dry screen,Anderson silver contacts,1331-BK,8,12,Two per connector. Use a qualified harness and crimp process.,https://www.digikey.com/en/products/detail/anderson-power-products-inc/1331-BK/10650602
+Specify,M3 lid fasteners,M3 x 10 countersunk concept,16,24,"Check head geometry, locking, surface finish and seal.",
+Specify,Lid seal,Die cut profile,2,3,Compressed allowance 0.5 mm. Select by compression and coolant test.,
+Specify,Contact seal,Profile around opening,1,2,1.5 mm groove depth. Select cross section and load after force measurements.,
+Design,Insulated carrier and retained leads,One per drive and cartridge,3,5,Bonding or retention not finalized. Charge cradle requirements are additional.,
+Design,Independent proof of both locks,Monitored states per drive,2,4,"Function count only. Need safe release, diagnostics and vibration validation.",
+Design,Power isolation and off-machine protection,Per removable cartridge,2,3,"Provide fault protection, physical safeguarding and verified zero load. Electronics, caps and harness not released.",
+Design,Power gate and logic hold-up,Per fixed drive,1,2,Controls study pending. The pack protection circuit does not perform the interlock.,

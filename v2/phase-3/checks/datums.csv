@@ -1,0 +1,14 @@
+Reference,X,Y,Description in mm
+Turn1,-88.0,31.0,Receiver and knob common axis. Confirm clock and fit to print
+Turn2,88.0,31.0,Receiver and knob common axis. Confirm clock and fit to print
+Guide1,-90.0,80.0,Round on negative X. X relief slot on positive X
+Guide2,90.0,94.0,Round on negative X. X relief slot on positive X
+M31,-68.0,12.5,"Lid screw axis, length and thread detail provisional"
+M32,-78.7,48.0,"Lid screw axis, length and thread detail provisional"
+M33,-78.7,78.0,"Lid screw axis, length and thread detail provisional"
+M34,-78.7,105.5,"Lid screw axis, length and thread detail provisional"
+M35,68.0,12.5,"Lid screw axis, length and thread detail provisional"
+M36,78.7,48.0,"Lid screw axis, length and thread detail provisional"
+M37,78.7,78.0,"Lid screw axis, length and thread detail provisional"
+M38,78.7,105.5,"Lid screw axis, length and thread detail provisional"
+SBS1,53.0,26.0,Mated space split at Z44. Carrier design pending

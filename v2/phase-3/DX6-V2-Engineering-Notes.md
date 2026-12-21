@@ -1,0 +1,269 @@
+# DX6 battery vise cell V2 • Engineering notes
+
+**Rev C · 21 December 2026 · Phase 3 · Removable battery cartridge and fixed dock**
+
+**Recommendation.** Try a vertical lift with two captive quarter-turn knobs and staggered guides on a dry bench. Machine a one-piece tray with integral flanges, grips and rear support, plus a simple flat lid. Retain the purchased 48:1 joint and the Rev B hub. Check fit with the four unpowered prints before ordering production material. The gripper remains outside this phase.
+
+**Status.** Mechanical review. All results below are CAD checks, catalog inputs or planning estimates. There has been no physical fit, shock, seal, electrical or unattended-operation test. No purchases or external supplier messages. The [Phase 2 package is archived here](https://github.com/robotica4us-collab/battery-vise-cell/tree/c810510785d49882028a2980392653fd4d6539aa/v2/phase-2) on v2-hot-swap. Main was unchanged. Phase 3 is presented here for review before backup.
+
+### Current parts and manufacturing decisions
+
+| Item | Change for Rev C | Consequence |
+|---|---|---|
+| H01C | Twin recessed receivers and a contact opening in the upper face above the side bay | Add a top approach. Keep the two mounting ears and adjustment from B. Review the pilot ligament and the base contact spots on both machines. |
+| H02C | Flat top with two blind guide seats, replacing Rev B guide islands and split stops | The fixed cover remains installed throughout the exchange. Control pin fit, overlap, location and retention. Register H02C to H01C repeatably. |
+| H03 | Original V2 coupling retained | No shop-made gears. Verify the torque path as specified in Phase 1. |
+| P01 | One 6061-T651 tray, 203.4 × 109 × 38.5 mm | Estimate 1.75 × 4.50 × 8.25 in stock. Pocket and drill from above, finish underside, then the grip scallops from both sides. |
+| P02 | One 6061 service lid, 165 × 105 × 3 mm | Estimate 3/16 × 4.25 × 6.625 in stock if facing both sides. Eight recessed M3 screws remain installed for swaps. |
+
+- Nominal P01 and P02 mass is 0.622 kg. With one 1.1 lb module and two 40 g knobs the known subtotal is 1.201 kg, excluding interfaces, gaskets, cables, hardware and controls. Check both lift ergonomics and the drive mounting moment when complete.
+- Each cartridge requires two new machined metal pieces. Two drives plus a shared spare need three trays and three lids. The interface still requires purchased locks, guides, seals, connector retention, electrically insulating parts and sensing. The Phase 2 reduction of six pieces per vise remains confined to the drive mounting group.
+- The chamber is 35 mm deep from floor to lid underside, including the 0.5 mm lid gasket gap. The milled depth to the P01 rim is 34.5 mm. Four Ø6 corner reliefs bring the minimum clearance around the 148 × 67 × 30 mm square pack envelope from 0.46 to 1.50 mm. Leave 1.5 mm below and 3.5 mm above the modeled module. The allowances must absorb insulation, mechanical support, lead tolerances, pack variation and approved expansion space. Confirm real pack and protective circuit geometry by sample. No bare terminal can touch an aluminum shell.
+- The body and lid now span **203.4 × 109 × 42 mm**, replacing the 160 × 80 × 42 mm Rev B block. The lock spindles extend below the deck inside the receiver cavities. The installed front reach stays **4.498 in**, the top stays **4.834 in above the vise base** and the shell hangs **0.284 in below**. At the 80 mm trial lift the top is 7.983 in above the base before hands, tilt or overhead obstructions. Confirm both machine stations with the actual travel and service approach. The under-6-inch door assumption gives no minimum clearance.
+- A round opening and an X relief slot receive two 8 mm nominal guide pins, staggered by 14 mm in Y. Each pin projects 15 mm or 5.5 mm beyond the nominal lock-stem entry distance. Real lead-in and contact sequence remain open. The round hole allows 0.325 mm of nominal radial movement. The purchased locks require significantly tighter spacing. Verify the complete datum stack and use a floating receiver if actual repeatability demands it. The removable cover is currently located by its fasteners and gasket, so H02C replacement and interchange across two drives require explicit trials.
+- The two pressure relief grooves end outside the contact face seal. Validate actual drainage, lid gasket compression stops, insert bonding and seal integrity. A water-resistant pack, vent path, chemical compatibility, pressure relief, wire strain relief, case bonding or insulation, service caps, independent lock confirmation and positive prevention of unintended separation are open items. The concept has no proven anti-drop catch after both knobs are unlocked. Support it throughout service.
+
+### Component and supply review
+
+The quantities below cover either one drive with two cartridges, or two drives with three. Each system includes a separate off-machine charging connection. The sourcing CSV in the CAD archive also lists the other assumed items. Verify prices and dates before purchase.
+
+| Item | Trial | Pair | Current disposition |
+|---|---:|---:|---|
+| [BatterySpace PR-CU-R484](https://www.batteryspace.com/custom-li-ion-18650-battery-28-8v-3-0ah-86wh-20a-rated-1x8s-s-18650-hg2.aspx) | 2 | 3 | Vendor lists a protected 8S1P, 28.8 V, 3 Ah pack with 20 A maximum discharge through the protection circuit. The listing shows $169.95–178.20 depending on lead option and 5–10 business days. Obtain the 14 AWG harness drawing, lead end, PCM limits and written charger compatibility. |
+| [IMAO QCTH0525-10-SUS](https://www.imao.com/files/en/pdf/qcth_qcthl_qcthh-e.pdf) | 4 | 6 | Stainless knob with nominal 60 N clamp force. Six mm tabs use the direct mount. Confirm both cam states can be sensed. |
+| [IMAO QCTH0525-B-SUS](https://www.imao.com/files/en/pdf/qcth-n_qcth-b-e.pdf) | 2 | 4 | Embedded receptacle. [Fixtureworks catalog](https://www.fixtureworks.com/store/pc/catalog/One_Touch_Fasteners.pdf) shows this family. Confirm US stock, matched pairs, current prints, angular orientation and service spares before machining. |
+| [Ø8 × 25 guide candidate](https://us.misumi-ec.com/vona2/detail/110300257020/?HissuCode=MSY8-25) | 2 | 4 | Confirm tolerance segments, retention method, corrosion resistance and lead-in. The CAD cylinders are geometric proxies. |
+| [Anderson B02265G1](https://www.digikey.com/en/products/detail/anderson-power-products-inc/B02265G1/10650609) and [1331-BK silver contacts](https://www.digikey.com/en/products/detail/anderson-power-products-inc/1331-BK/10650602) | 4 / 8 | 6 / 12 | Distributor listings showed stock at review. Evaluate only in a dry fixture. Require a physically keyed and electrically safe charge cradle. Hold the production interface until the feedthrough, contact protection and mating trial pass. |
+
+The previous GN 831 latch remains an alternative. Two small quarter-turn fasteners give a balanced left and right hold and avoid a swing handle toward the door. The trade is two operations, tight hole-spacing control and more small screws. The earlier latch-switch count and system pricing do not apply to this revision. Reprice when hardware, isolation and sensing are selected.
+
+### Retention, electrical interface and evidence
+
+- The first layout used 18 mm between the rear edge and knob axes. Moving the axes from Y = 25.5 to 31 mm and the support edge from Y = 7.5 to 3.5 mm raises the ideal two-knob closing moment from 2.16 to 3.30 N·m. A rigid-body example with 1.201 kg at Y = 64.01 mm and net upward force of three times its weight gives 2.14 N·m. The 3g comparison is illustrative. With one knob the 1.65 N·m estimate falls short. Both lock states must be verified. No strength, shock or safety margin follows from this calculation.
+- The modeled seal footprint is 249.6 mm². An additional 51.6 N upward seal reaction at Y = 26 mm would consume the entire remaining ideal moment in that example. This is a warning threshold with zero reserve. Include the actual seal force, friction, acceleration, lateral moments, attachment stiffness, vibration, tolerances, fatigue and required engineering margin when sizing retention.
+- The [Anderson data sheet](https://media.distrelec.com/Web/Downloads/_t/ds/B02265G3_eng_tds.pdf) identifies an inline wire-to-wire connection and IP20 protection. Treat the red halves as a 22.5 × 12 × 49.7 mm mated allowance split at the deck. The source revisions have slight dimensional differences. The split masks the real overlapping noses. Obtain mating drawings. Confirm 14 AWG lead exit and bend in the 14.15 mm headroom. Do not assume blind-mating ability, insertion timing or sealing. Reject if the connector binds, remains live when exposed or fails the coolant exclusion test.
+- Cartridge exchanges are controlled stops. Independently verify workholding and machine stop, remove and verify motor power and isolate all load at the contacts before release. Require a controlled release interlock, protection against accidental disconnects, energy management and a safe, protected loose pack. Logic hold-up of 60 seconds, a 15-second exchange and 500 fault-free swaps remain targets. A missing lock, interrupted exchange, wet connector, controller reset or inconsistent clamp state must prevent re-arm. Recheck position, actual clamp force and latch status before a deliberate operator re-arm. This CAD does not implement those functions.
+- The 85-solid complete assembly and eight vise proxies passed the nominal seated check. The eight lift offsets were 0.5, 4, 8, 10, 14, 16, 25 and 80 mm. The full guide cylinders cleared P01. Centered reversed insertion interfered at a 12 mm stand-off as intended. Offset, tilted, contaminated or real connector approaches are unproven. All nine STEP files passed re-import checks. All four inert STLs passed paired-edge checks.
+- Use the desk mock-up only, with the inert module block. It screens geometry, handling and orientation. Use the blank record on page 4 for measurements. The machine envelope and Rev B mounting concerns still apply. Keep the machine isolated during physical fit checks. No machining release, live swap, cutting trial or unattended operation.
+
+### Phase boundary
+
+The next review should resolve the physical lock and contact samples, independent lock-state detection, electrical isolation, ride-through, power reserve and recovery. Keep the 30-minute-plus dwell requirement and the longest planned cycle in the test plan. Prove retention and recovery on inexpensive representative jobs under supervision before any unattended use. No electronics or firmware have been implemented in this phase.
+
+---
+
+## Phase 2 reference record
+
+The following Rev B text records the earlier housing study. The Rev C dock and cartridge take precedence wherever dimensions or purchased parts differ.
+
+**Rev B · 20 December 2026 · Phase 2 · Integrated vise drive housing**
+
+**Recommendation.** Keep the purchased DAMIAO DM-J6248P-2EC and a direct one-piece coupling. Check the open-top mounting ears against both DX6 castings with the stationary print before cutting metal. Use a fixed, sealed motor cover as the intended battery saddle. The top position is conditional on the actual machine envelope. Keep the side-pack option available.
+
+**Status.** Phase 2 CAD review only. The gripper, second build, battery retention, electrical design and control system remain outside this revision. No parts ordered, no physical tests, no repository update and no manufacturing or operating release. The shop's less-than-6-inch statement gives no minimum door clearance.
+
+### Current revision at a glance
+
+The working files are DX6-V2-Phase2-Review.pdf, DX6-V2-Viewer.html and DX6-V2-Phase2-CAD.zip. The CAD package includes editable CadQuery source, STEP files in one assembly frame, the print gauge, a nominal axis schedule and individual check results. See page 4 of the review for the print and page 5 for the fillable two-vise inspection record. The baseline and supplier work below are retained for traceability. This section takes precedence for dimensions, mounting details and counts.
+
+| Part | Nominal model, mm | Estimating blank, in | Estimated finished mass | Function |
+|---|---|---|---:|---|
+| H01 | 204 × 99.25 × 88 | 4 × 3.625 × 8.25, 6061-T651 | 2.082 kg | Open-top mounting ears, face stops, seal seat, motor pilot and two bays |
+| H02 | 204 × 45.5 × 93 | 2 × 3.75 × 8.25, 6061-T651 | 0.942 kg | Fixed motor cover with integral side guides and split front stops |
+| H03 | Ø39.98 × 41 | Ø1.625 × 1.75, 17-4 PH | 0.248 kg | Socket and rotary seal journal on one directly coupled hub |
+
+- The three machined pieces total about 3.27 kg before the motor, battery and hardware. Validate support of the full cantilevered mass. The protected pack is represented only by a 160 × 80 × 42 mm case allowance. Its two side neighbors at the rear of the joint in CAD are motor plug allowances, unrelated to the battery contacts.
+- The previous scope counted 11 parts against 3. Including the cover screws gives **17 against 11 per vise**. Two arms and six arm screws go away. The six cover screws become eight. That saves six pieces per vise or twelve on the pair in this group. Five custom parts become three per vise. Swivel pads, adjustment, dowels, seals, electronics, the cartridge, inserts and service hardware must be reconciled separately. Integrated guides incur extra machining. No total cost saving has been established.
+- The original 102.25 mm combined depth would not clean up from a 4 in blank. Moving the pad axes to Y = −17.5 mm and the hook ends to Y = −31 mm brings H01 to 99.25 mm. The 4 in direction has 2.35 mm total for squaring, including saw variation. H02 has 2.25 mm total in the 3.75 in direction. Choose a larger blank where needed for workholding or cleanup.
+- H01 has five feature approach directions on a three-axis mill. Plan the pilot and pocket side, the vise side, the two side taps and the underside adjuster taps. Check fixture reach and stiffness. The side bays have R10 corners and 53.25 mm depth. A 3/4 in end mill reaches 2.80 diameters in H01 and 2.24 in H02. Check root radii and burr removal before programming. CNC code and cutting parameters remain outside this review.
+- H02 has a 2.75 mm front wall, 4.5 mm roof and 2.5 mm axial clearance to the nominal motor tail. Allow for real plug bodies and strain relief. Side guides and forward stops leave a nominal 0.65 mm gap to the gauge. The guides alone do not retain the battery. Study the rear catch, captive removal, glove recess, drainage, latch and sealed contact path in Phase 3. Protect the motor cavity throughout a swap. No coolant rating is claimed.
+- H03 uses six Ø7.30 screw recesses as corner relief for the 19.25 mm across-flats socket. The assumed vise hex is 19.05 mm across flats. There is 31.584 mm nominal axial overlap before lead-ins and 1.216 mm from screw tip to recessed heads. Check heat treatment, runout, seal finish, bearing load, socket wall/contact, corner relief machining and breakaway fatigue.
+
+### Preserve the carrier travel
+
+The [DX6 catalog](https://www.kurtworkholding.com/product/kurt-dx6-crossover-vise/) gives a 9 in standard opening. Using the [reference jaw stack](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/cad/vise.py), the front setback at full opening is 16.810 − 2.312 − 2 × 0.725 − 4.000 − 9.000 = 0.048 in, or 1.2192 mm. A 12 mm upper lip would overlap the carrier by 10.78 mm along Y. A near-open trial at a 12.7 mm setback hid this conflict. The revised ears are open on top. Their upper surfaces lie 1.746 mm below the nominal bed, giving **2.129 mm** minimum modeled separation to the carrier at full standard opening.
+
+The stock list calls for two 0.922 in jaw plates per vise. If these replace two 0.725 in plates on unchanged seats, the maximum opening becomes **8.606 in** at the same carrier travel. Verify actual plates and their seating offsets. Recheck the workpiece, gripper approach, chip room and loading stroke.
+
+| Local fit | Nominal result | Physical evidence needed |
+|---|---:|---|
+| Hook below way | 0.771 mm | Measure the underside and radii on both sides and allow for chips, tilt and tolerances |
+| Inner cheek to cast web | 1.50 mm each side | Measure at the full insertion depth, including draft and fillets |
+| Height adjuster landing | 0.907 mm beyond the Ø6 footprint | Confirm continuous flat material at X = ±88, Y = −8 mm. The base uses an assumed R10 corner and 1.5 mm top chamfer |
+| Pilot to nearest fastener hole | 1.25 mm | Review local stress, fatigue, tolerance stack and dowel fits before approval |
+| Joint pilot radial clearance | 0.10 mm | Check vendor datum and locator strategy to avoid overconstraint |
+| Thread insertion, nominal | 5.0 / 5.8 / 9.6 mm | M4 × 30 housing, M4 × 10 hub and M5 × 50 cover respectively. Verify usable depths, head and washer geometry, pin bottoms and sealing |
+
+The M6 × 20 flat-point height screws install from the underside with sockets facing up. The Ø5 access bores are outside the carrier. The proposed feet bear on the base instead of the bed. The two M8 side studs and replaceable pad shapes are provisional. Validate the swivel joint, captive retention, travel, adjustment, anti-loosening, wear, base support and reaction under reversing torque. If the foot lands on a rough or sloped casting, relocate it or revert to the reversible steel arm option. Verify that the lower hooks limit lift without rocking or binding. Verify quick removal and manual recovery with residual clamp load handled safely.
+
+### Nominal checks and service envelope
+
+The model origin lies on the screw at the vise front. X is positive to the operator's left when facing the vise, Y toward the door and Z up. The active CAD uses the original 1.448 in screw center height as a reference. Neither of these two vises has been measured. The purchased joint is an envelope based on the maker's drawing and the inherited layout. Fasteners, thread cores, seal and motor internals are simplified.
+
+- Of 1,225 drive pairs and 400 drive-to-vise pairs, 144 needed solid intersection after bounding-box filtering. No positive overlap was found at the aligned, nominal pose. The 32 straight access probes cleared the tested solids. These checks exclude holder and fixture sweep, deflection, actual wire routes, thread form, contact preload and accumulated tolerances. The 50 solids in the drive STEP include reference hardware and space allowances. They are not a purchasing count.
+- The nominal installed reach is **114.25 mm / 4.498 in**, only 0.05 mm inside the preliminary packaging target. The shell extends 7.22 mm below the base. A seated gauge reaches 122.78 mm / 4.834 in above the base. Check closed-door running margins, table edge, guards, way covers, all tools, gripper and recovery moves on both stations. The shell must clear the table below.
+- A 50 mm aligned withdrawal clears the modeled vise. The nominal stroke to tangency is 31.584 mm. The 50 mm trial needs **164.25 mm / 6.467 in** of open-door reach from the vise face, plus hand and handling room. The 80 mm trial lift puts the top of the gauge **202.78 mm / 7.983 in** above the base. These are trial paths. The final latch, contacts and operator determine the actual requirement.
+- All six STEP files passed solid validity and count checks on re-import in CadQuery and FreeCAD 1.0. The print mesh has paired, oppositely directed triangle edges. The stationary gauge copies only the mounting side with an oversized Ø23 sight hole, Ø6 landing windows and a reduced front wall. It does not establish precise centering, alignment, available door clearance or structural performance. Print in millimeters at 100%, flat face down, 204 × 88 × 39.5 mm. Verify dimensions, include print error and support by hand on an isolated stationary machine. Remove before any motion. No load, torque, clamping or cutting with the print.
+- Before a production trial, confirm both castings, supplier print, pin clocking and motor limits. Then validate the force and load path on a controlled fixture. Confirm clamp force after power loss through at least 30 minutes and the longest planned job, verify release at low charge and prove safe recovery. Begin with inexpensive representative parts under supervision. The current work does not establish unattended operation.
+
+### Phase boundary
+
+Review this housing and the contact locations here before committing to tooling. Phase 3 will address the removable cartridge and fixed dock, subject to the machine envelope and actual component drawings. Keep the controlled-stop exchange, logic hold-up and deliberate re-arm requirements from Phase 1. Post revisions here before a GitHub backup to the separate v2-hot-swap branch. Leave main unchanged.
+
+---
+
+## Phase 1 reference record
+
+The following supplier screen and first-pass estimates are historical where superseded above. Supplier discussions, physical tests and orders remain open.
+
+## 1. Decisions and changes
+
+| Record | Direction | Reason and condition for changing it |
+|---|---|---|
+| 01 · Production | Preserve function first. Minimize parts, joints and assembly operations, then compare total manufacturing cost. | Additional three-axis work is worthwhile when it removes hardware without losing stiffness, access, sealing or recovery. Count fixtures, cycle minutes, inspection, scrap and assembly together. |
+| 02 · Mount | Machine the motor pilot, seal seat, reaction shoulders, mounting ears and control bosses into the load-bearing body. | Two 4140 arms disappear only if the replacement passes structural and wear checks. Use one reversible steel arm design twice as the fallback. |
+| 03 · Transmission | Keep the bought 48:1 servo on the screw axis. Machine a one-piece 17-4 hub with an internal hex and seal journal. | No shop-made gears, separate socket insert or universal adapter plate. The custom hub is a coupling. Confirm engagement, dowels and release torque. |
+| 04 · Door | The shop says to assume **less than 6 in**. Use **4.50 in maximum installed projection** as a preliminary packaging target. | Neither value is measured. Front stacking is off the shortlist. The door, way covers and table edge govern actual clearance. |
+| 05 · Swap | Use the fixed motor cover as the cartridge saddle, with integral guides, stops, drainage, latch catch geometry and a glove recess. | Keep a sealed dry wall in place during a swap. Use one bought latch with a safety catch plus a captive anti-drop feature. Do not rely on the plug for retention. |
+| 06 · Power | Exchange the pack at a controlled stop. Keep logic and communications alive for 60 s while motor power stays off. | Target an exchange within 15 s. Recheck physical clamp state, position and latch, then require deliberate re-arm. An interrupted or uncertain move invalidates the saved state. |
+| 07 · Scope | Same cartridge for both vises. One shared spare for the pair. Off-machine charging. | The optional robotic charging clip and B6 holder are excluded. In-place robot charging would require a separate option. Gripper interchangeability is undecided. |
+
+### Count the same functions on both designs
+
+| Scope per vise | Existing design | Integrated concept | Change |
+|---|---:|---:|---:|
+| Main body and separate steel arms | 3 | 1 | −2 |
+| Fixed cover and rotating hub | 2 | 2 | 0 |
+| Arm-to-housing M6 × 20 screws | 6 | 0 | −6 |
+| **Comparable group** | **11** | **3** | **−8** |
+
+Both drives together could lose four machined arms and twelve screws. **This count covers the mounting and drive group only.** It excludes the new removable cartridge, its closures, electrical contacts, latch, seals and any required inserts. The original drive already has a direct motor and a one-piece hub. No savings are claimed there. Keep height adjustment, replaceable swivel pads, torque dowels, mechanical recovery and positive stops. The finished total will be reconciled against the complete assembly.
+
+### Machining trade
+
+The old body stock is 2.75 × 3.625 × 8.25 in. Its arms reach 34 mm behind the datum and the body extends to 68.25 mm forward, a combined span of 102.25 mm or 4.026 in. A 4 in block is short even before cleanup if both end planes stay put. For estimating only, a 4.25 × 3.625 × 8.25 in blank has 127.1 in³ versus 82.2 in³ for the old aluminum body plus 12.5 in³ of separate steel arm stock. Ask for a saw-cut quote and compare a 4.5 in blank as well. No stock should be cut from this estimate.
+
+- Use 6061-T651 as the first housing material to assess. Compare a higher-strength alloy or steel arms if proof loading, fatigue, pad wear or thread life rules it out. Keep generous roots and avoid transferring the original thin pad walls into aluminum.
+- Check if the ears clear the vise during installation. Establish the motor pilot and seal bore from one datum. Prefer open pockets and straight drill access. Allow an extra side setup for the clamping features.
+- Check motor screw head access, the existing thin ligament by the pilot, seal changeout, manual drive removal and repeatable mount alignment. Retain an RF-transparent path and local status access on the sealed fixed side.
+- Keep the same jaw contact function. Prefer a one-piece pin if its extra setup costs less than inspection and assembly of a split pin.
+
+Evidence from the [original housing and arms](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/cad/drive_b.py#L7-L46), [assembly hardware](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/cad/drive_b.py#L55-L77), [mount schedule](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/docs/build-list.md#L95-L129) and [stock and machining notes](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/cad/parts/notes.py#L15-L50).
+
+## 2. Package the battery before cutting the housing
+
+The inherited body is 204 mm wide by 88 mm high. Its most forward surface is 114.25 mm from the vise face, about 4.50 in. The modeled screw axis is 1.448 in above the base. A centered 88 mm shell therefore reaches about 0.284 in below the base. Check the table edge, ways and guards over the complete travel envelope. The [original installation checks](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/docs/manual.md#L7-L19) and [Kurt DX6 dimensions on pages 8–9](https://www.kurtworkholding.com/wp-content/uploads/2024/05/Kurt-DX6_Manual_2024-05-30.pdf) are starting references.
+
+| Layout | Dimensional screen | Disposition |
+|---|---|---|
+| Across the front | 114.25 + 30 = 144.25 mm or 5.68 in before retaining or sealing hardware. Even at exactly 6 in only 8.15 mm would remain. | Reject for this revision. |
+| Top of fixed cover | The 148 × 67 × 30 mm protected pack fits inside the old 204 × 114.25 mm plan rectangle. A provisional **160 × 80 × 42 mm** dummy represents cells plus preliminary case space. | **First fit study.** Keep the complete assembly, including latch, within the provisional 4.50 in projection. Recess the contact pocket beside the pack. |
+| Side of motor | The original 72 × 60 × 40 mm internal bay is too small. A 76 × 67 × 48 mm pack in a redesigned wing provides a useful size reference. Only 58.4 mm gross remains between the modeled 43.6 mm motor cover radius and each outer edge. | **Alternate.** Request a protected 20 A or better configuration with an actual drawing. The [12 A catalog example](https://www.batteryspace.com/custom-li-ion-18650-battery-28-8v-3-0ah-86wh-12a-rated-2x4-inr18650hg2.aspx) is prototype-only and undersized for the 16 A peak screen. |
+
+The rectangular dummy is an interference check, not a case design. Including a 42 mm top addition, the provisional high point is 1.448 + (44 + 42) / 25.4 = **4.83 in above the vise base**. Check both vises for the lowest swept tool, holder, spindle nose, gripper, stock, chip fan and coolant hardware. Allow room to remove the pack in the service position. The dummy excludes unresolved connector and latch protrusions. An intrusion rules this layout out unless the housing changes. Keep running clearance separate from open-door service space.
+
+### Shop inputs to record
+
+| Measurement | Vise 1 | Vise 2 | Datum or evidence |
+|---|---|---|---|
+| Least closed-door or guard distance over the full travel range, in | Unknown | Unknown | DX6 front face to nearest obstruction |
+| Required running margin, in | Unknown | Unknown | Machine and shop risk review |
+| Lowest swept height over proposed pack, in | Unknown | Unknown | Above vise base, all programmed and recovery moves |
+| Rearward room around case and clear space below front lip, in | Unknown | Unknown | Base edge, table, ways and covers |
+| Open-door service path, in | Unknown | Unknown | Pack lift, glove access and latch travel |
+| Actual screw axis, hex across flats, engagement and front casting width | Unknown | Unknown | Both vises, including model and serial revision |
+
+Use machine drawings, an offline sweep and an inert gauge during a controlled setup. Never put a person or a loose gauge into a moving work envelope. Record the measurement source and date.
+
+## 3. Sourcing register
+
+Listings checked 20 December 2026. Prices are USD before freight, tax and discounts. Availability is a supplier-page observation and must be confirmed when ordering. “One” means one drive, two packs and a shared charger for a genuine exchange test. “Pair” means two drives, three packs, one charger and one setup adapter. The same shared lab equipment is counted once per scenario. Only the selected vise items below are priced.
+
+| Group | Part and vendor | One | Pair | Unit USD | Evidence and hold point |
+|---|---|---:|---:|---:|---|
+| Motion | Vise servo · [DM-J6248P-2EC · R2509261](https://store.foxtech.com/dm-j6248p-2ec-mit-driven-brushless-servo-joint-motor-for-robotic-arms/) · Foxtech | 1 | 2 | $267.00 | Order page lists a motor, driver and leads. Get a dated stock count and revision. Verify both setup software and the supply range in writing. |
+| Motion | Setup interface · [DAMIAO 2610101](https://store.foxtech.com/damiao-dual-channel-usb-to-can-fd-adapter-for-can-fd-communication-sdk-development/) · Foxtech | 1 | 1 | $23.90 | Shared dual-channel USB to CAN FD tool. Confirm it works with the motor utility before paying. Omit if an existing compatible adapter is available. |
+| Fit | Rotary seal · [OSVDL40527](https://oringsandmore.com/fkm-oil-shaft-seal-40-x-52-x-7mm-dbl-lip-price-for-1-pc/) · Orings and More | 1 | 2 | $8.10 | Stock shown. Double lip FKM, 40 × 52 × 7 mm. Check the journal, lip direction, surface finish and coolant compatibility. |
+| Fit | Contact and latch switches · [D2HW-BR203M](https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/D2HW-BR203M/1811864) · DigiKey | 2 | 4 | $7.29 | Stock shown. One at the jaw and one at the latch for evaluation. Verify stroke, minimum load and wiring fault detection. Neither is a safety interlock. |
+| Fit | Short latch with safety catch · [GN 831-100-S-NI-2](https://www.freertool.com/products/101enh5-s) · Freer Tool | 1 | 2 | $35.90 | Supplier requests lead-time confirmation. Check reach, closed height, keeper wear and full glove travel. Retain the supplied keeper until the integrated lip passes tests. |
+| Power | Protected pack · [PR-CU-R484 · 8S1P](https://www.batteryspace.com/custom-li-ion-18650-battery-28-8v-3-0ah-86wh-20a-rated-1x8s-s-18650-hg2.aspx) · BatterySpace | 2 | 3 | $169.95–$178.20 | 5–10 business days listed. Range covers terminal options. Request the 14 AWG lead version from a pack integrator with a finished, insulated harness. Require a drawing, temperature limits and protection data. |
+| Power | Off-machine charger · [CH-L2961 · 2783](https://www.batteryspace.com/smartcharger10afor296vli-ionpolymerrechargeablebatterypack.aspx) · BatterySpace | 1 | 1 | $57.44 | Stock shown. Pack vendor lists this 8S, 1 A charger. Require written confirmation of 33.6 V termination, keying and polarity for the finished charge dock. |
+| Power | Two-pole housing · [B02265G1 · SBS Mini](https://www.digikey.com/en/products/detail/anderson-power-products-inc/B02265G1/10650609) · DigiKey | 4 | 6 | $2.11 | Stock shown. One housing per pack, drive and shared charge dock. Dry-pocket evaluation only. Mechanical keys must separate service and charging functions. |
+| Power | Silver contact · [1331-BK](https://www.digikey.com/en/products/detail/anderson-power-products-inc/1331-BK/10650602) · DigiKey | 8 | 12 | $0.45 | Stock shown. Two per housing. Check 14 AWG lead and insulation fit with a qualified harness supplier. Pricing uses individual units. |
+| Controls | Logic supply · [THN 15-4811WI](https://www.mouser.com/en/ProductDetail/TRACO-Power/THN-15-4811WI?qs=ckJk83FOD0WN3fQUDxszeA%3D%3D) · Mouser | 1 | 2 | $42.15 | Stock shown. 18–75 V in, 5 V at 3 A out. Check hot ambient derating, available charging current, isolation and grounding. |
+| Controls | Prototype controller · [C008 ATOM Lite](https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/C008/12088545) · DigiKey | 1 | 2 | $8.00 | Stock shown. Baseline compatibility trial only. Check I/O, power, radio window and lifecycle before integration. |
+| Controls | Prototype CAN interface · [A103 ATOMIC CANBus](https://shop.m5stack.com/products/atomic-canbus-base-ca-is3050g) · M5Stack | 1 | 2 | $7.50 | Stock shown separately. Verify classic CAN mode, connector, termination and bus behavior with the exact joint firmware. |
+| Lab | Logic backup evaluation · [DC2642A-A · LTC4041](https://www.digikey.com/en/products/detail/analog-devices-inc/DC2642A-A/9557976) · DigiKey | 1 | 1 | $141.23 | Stock shown. Optional shared demonstration board, for a 5 V logic rail only. Verify actual supercapacitors populated. |
+| Lab | Motor supply evaluation · [TPS48110Q1EVM](https://www.digikey.com/en/products/detail/texas-instruments/TPS48110Q1EVM/17748476) · DigiKey | 1 | 1 | $199.20 | Stock shown. Optional shared high-side switch evaluation. Check fault latching and energy absorption separately. This board alone cannot guarantee safe isolation. |
+
+| Purchasing scope | One drive | Two drives |
+|---|---:|---:|
+| Actuator and setup adapter only | $290.90 | $557.90 |
+| Priced drive and swap components, including motion | $816.51–$833.01 | $1,375.71–$1,400.46 |
+| Optional shared evaluation boards | $340.43 | $340.43 |
+| All priced items including lab boards | $1,156.94–$1,173.44 | $1,716.14–$1,740.89 |
+
+**Do not add the motion line twice.** Excludes metal, machining, crimp services, control PCB, final backup and switching circuits, pack integration and harnesses, independent safety equipment, fasteners, seals beyond the shaft seal, instrument rental, regulated test supply, test fixture, shipping, tax and the gripper. This is not an installed price. For custom side packs, replace the catalog pack line with an actual quote. The 8S options are not compatible with the original 6S charger.
+
+### Alternatives and source checks
+
+- **Drive.** [Foxtech’s storefront](https://store.foxtech.com/dm-j6248p-2ec-mit-driven-brushless-servo-joint-motor-for-robotic-arms/) shows $267. Its [other listing](https://www.foxtechrobot.com/dm-j6248p-2ec-mit-driven-brushless-servo-joint-motor-for-robotic-arms.html) shows $257. [ZennixTek](https://www.zennixtek.com/products/damiao-dm-j6248p-2ec-integrated-joint-motor) lists $259 with the driver, a V1.1 manual and a V1.0 STEP link. [Robotics Center](https://www.roboticscenter.ai/store/product/damiao-dm-j6248p-2ec) listed $265 on backorder. Confirm which files match the shipped unit. The catalog drawing was reviewed. Downloadable solid models could not be validated.
+- **Larger motors.** The [CubeMars AK80-64](https://www.cubemars.com/product/ak80-64-kv80-robotic-actuator.html) is rated 48 N·m and measures Ø98 × 61.9 mm. It exceeds the present 88 mm body height and the [store](https://store.cubemars.com/products/ak80-64) showed sold out. The [51.6 N·m Oriental Motor BLV-R 100:1](https://catalog.orientalmotor.com/en-us/item/blv-r-series-brushless-dc-motor-speed-control/shop-blv-r-series-brushless-dc-motors/blmr6200sk-gfv-b-gfv6g100-blvd-krd) has a 110 mm frame and separate driver. Both require a new housing and controller review. Neither is a substitute for the selected joint.
+- **Pack supply.** [Nexus 8S1P P30B](https://nexusbatterysystems.com/products/8s1p-p30b) is a 159 × 22 × 67 mm candidate before packaging, leads and chosen protection. Require discharge and charge protection, temperature monitoring and a final drawing. For the side option request equivalent packages from [BatterySpace](https://www.batteryspace.com/custom-battery-pack.aspx) and [Nexus](https://nexusbatterysystems.com/pages/custom-battery-form). Avoid charge-only protection. A [Bosch 36 V 2 Ah tool pack](https://www.bosch-professional.com/gb/en/products/gba-36v-2-0ah-1600Z0003B) integrates a case and latch but requires more height and a supported OEM discharge interface.
+- **Dock.** The [SBS Mini data sheet](https://www.andersonpower.com/content/dam/ideal-anderson-power-dotcom/product-assets/default/data-sheets/DS-SBSMINI.pdf#page=1) gives a 49.7 mm mated length and IP20 protection. Silver contacts on 14 AWG are rated for 8,000 no-load cycles. The switch must interrupt motor power before withdrawal. Require a sealed, drained perimeter, dry protected contacts even during service, polarity control and a guided-mating wear trial. Do not assume the connector can blind-mate on its own. If the contact pocket cannot stay dry, reject this interface.
+- **Sealed dock alternative.** The [Amphenol DuraSwap AU10171110-B26BALF and AU10171111-B26BALF](https://www.digikey.com/en/product-highlight/a/amphenol-fci/duraswap-connectors) pair is listed at about $83. It supports [sealed blind mating](https://cdn.amphenol-cs.com/media/wysiwyg/files/documentation/datasheet/inputoutput/duraswap.pdf#page=1). The [battery socket drawing](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/10171110.pdf) and [drive plug drawing](https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/10171111.pdf) show a large flange and cable routing requirement. The 88 × 58 mm drive flange cannot sit flat beside the 148 mm pack in the remaining 56 mm strip. Retain only for a repackaged alternative.
+- **Control consolidation.** A [Waveshare ESP32-S3-RS485-CAN](https://www.waveshare.com/product/esp32-s3-rs485-can.htm) combines radio and CAN, but [its two exposed GPIOs](https://docs.waveshare.com/ESP32-S3-RS485-CAN) leave limited capacity for the sensors and power controls. A production PCB can combine these functions once requirements are proven. Separate bench boards are reusable test equipment.
+
+
+## 4. Compatibility and acceptance criteria
+
+### Direct drive
+
+The [DAMIAO drawing, page 15](https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf#page=15) specifies Ø76 × 62.5 mm, 48:1 reduction, 40 rpm rated, 30 N·m rated and 97 N·m peak. Catalog mounting groups include eight M4 holes on a 68 mm circle and six output M4 holes on 25 mm. Verify the actual pilot, clocking, pin fits, thread depths and side cable routing against the sample before releasing geometry.
+
+The [Kurt DX6 manual, page 4](https://www.kurtworkholding.com/wp-content/uploads/2024/05/Kurt-DX6_Manual_2024-05-30.pdf) gives approximately 500, 1,450 and 2,450 lbf at 10, 20 and 30 ft·lbf respectively. The 20 ft·lbf reference requires 27.12 N·m, leaving just 2.88 N·m to the continuous rating before losses. The 30 ft·lbf reference requires 40.67 N·m. The [legacy settings](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/firmware/drive/motion.h#L38-L47) allow up to 41 N·m and a 75 N·m breakaway ceiling. The [legacy release calculation](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/firmware/drive/motion.h#L190-L196) can exceed rated torque even from a lower clamping setpoint. None of these values is an approved job setting.
+
+1. Use an instrumented fixture and regulated supply capable of the tested transient and handling returned energy. Establish a safe test range with the motor and workholding suppliers. Check torque reaction in both directions, mounting slip, manual recovery, thread pullout margin and repeatability after removal.
+2. Record jaw force directly with a calibrated load cell, screw torque, actual release torque, current, voltage and temperature on both vises. [Allmatic PocketSense 70 kN, 6953018000155](https://www.allmatic.de/shop/en/Products/All_vices/PocketSense_70_kN.html) is one possible gauge for a 61 mm or larger opening. Verify low-range accuracy and jaw contact before choosing it.
+3. Establish the cutting-load requirement for an inexpensive representative part. Confirm actual clamp force and power-off retention after at least the intended 30-minute dwell and the longest planned job. Verify low-battery opening and safe recovery. No cut is authorized by a torque value or contact switch alone.
+4. Qualify each recipe. A larger actuator or a restricted recipe is required if the measured demand exceeds the validated limits for the motor, mount, hub or vise. Validate all peak pulses with the vendor's duration, duty and thermal limits.
+
+### Power and service
+
+- The motor family supports 24–48 V. Rated and peak supply currents at 24 V are 7 A and 16 A. Motor phase current is different. Confirm the purchased voltage variant and permitted regenerative energy. The pack rating is 28.8 V nominal, 33.6 V fully charged and 20 A maximum through its protection circuit. Four amps of nominal difference from the motor peak is only a screening comparison. Include electronics, cold sag, inrush and protection trip curves.
+- Use 24 V at the motor as the lower screening boundary pending written vendor limits. The 16 V pack protection cutoff is an emergency limit. Establish the normal low-charge stop and reserve from loaded tests. Do not carry over the old 20.4, 19.2 or 16.5 V thresholds. Validate energy absorption if the battery is full or disconnects while braking.
+- The [Pololu 2813](https://www.pololu.com/product/2813/specs) has a recommended 32 V maximum. Remove it from the 8S selection. Recheck the original fuse, ADC scaling, CAN interface power, wiring, transient protection and charge dock. The [D2HW reference minimum load](https://components.omron.com/us-en/datasheet_pdf/B105-E1.pdf#page=5) is 5 V at 1 mA. The [old 3.3 V pull-up circuit](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/docs/build-list.md#L174-L185) needs a suitable signal interface or a different sensing part. Keep the logic input within its own ratings.
+- Evaluate [TI TPS4811-Q1](https://www.ti.com/lit/ds/symlink/tps4811-q1.pdf) and its [evaluation board](https://www.ti.com/lit/ug/sluuco3a/sluuco3a.pdf#page=1) for fault-latched motor switching and current monitoring. Engineer separate fusing, inrush management, reverse-current behavior and transient handling. Validate actual isolation and current decay before unlatching. A single auxiliary switch cannot provide that assurance.
+- Evaluate the [THN supply](https://www.tracopower.com/model/thn-15-4811wi) and [DC2642A-A logic backup](https://www.analog.com/media/en/technical-documentation/user-guides/dc2642a_ug-1320.pdf#page=1) separately. The backup board has a 2.5 A default input limit, which rules out casually substituting a 1 A converter. Keep the backup on the regulated logic side only.
+- **60 s energy check.** Two nominal 10 F capacitors in series yield 5 F. With a 4.5 to 2.5 V screening window and 85% assumed efficiency, available energy is 0.5 × 5 × (4.5² − 2.5²) × 0.85 = 29.75 J. This permits about 0.496 W or 99 mA at 5 V for 60 s before margins. At 1 W the same estimate gives under 30 s. Measure radio bursts, leakage, low temperature, aging and ESR. Reduce consumption during the exchange or resize storage if necessary.
+- **Runtime.** Nominal capacity is 86.4 Wh. A shift claim needs usable energy above the validated loaded stop, watts at idle, measured watt-hours per clamp/release pair, shift duration and a safe recovery reserve. Count the idle time during long cuts. Verify with a depleted, aged pack.
+- **Service sequence.** A deliberate service request suspends automatic moves. Confirm mechanical retention and a safe machine state. Isolate motor power and verify zero load before freeing the captive cartridge. Keep logic online, change packs, validate latch, battery, sensors and actual jaw position, then request operator re-arm. A timeout, reset or stale state must block motion until recovery. A removable pack does not replace hazardous-energy isolation for maintenance.
+
+## 5. Open actions and next review
+
+| ID | Evidence needed | Status |
+|---|---|---|
+| M1 | Both DX6 clearances, service paths and swept envelope with the top gauge, including operating margin | Open · shop |
+| M2 | Confirm motor mechanical revision, dimensioned print, pin clocking and voltage variant | Open · supplier |
+| M3 | Fit, fastener access, stiffness, reaction shoulders, fatigue and material choice for integral ears | Nominal Rev B geometry checked · casting fit and physical proof open |
+| B1 | Pack drawing including PCM, insulated terminals, temperature protection, test limits and approved charger | Open · supplier |
+| B2 | Latch retention, pilot sequence, cover sealing, wet-chip exclusion, connector force and wear | Pending component test |
+| E1 | Force and breakaway at hot and low charge, power-off retention after long dwell | Pending bench test |
+| E2 | 60 s ride-through, fault response, pack reserve, no automatic resume and 500 controlled swaps | Pending bench test |
+| P1 | Updated full count including the new cartridge, alternate prices, total shop minutes and material use | Rev B comparison includes cover fasteners · final count, time and costs open |
+
+**Supplier questions ready to send.** No messages or orders have been sent.
+
+- Motor vendor — Quote one sample and two production units with the driver and correct setup adapter. Identify the exact electrical and mechanical revision. Supply a matching STEP and controlled print, approved bus window under load, reverse-energy limits, output bearing limits, rated torque at 24 V, allowable short-duration torque versus time, duty limits and current US lead time.
+- Pack vendor — Quote two sample and three operating 8S packs. Compare a flat 148 × 67 × 30 mm class assembly and a folded 76 × 67 × 48 mm class assembly. Target 3 Ah and at least 20 A protected discharge subject to load validation. Include final dimensions, tolerances, strain relief and lead exits, temperature sensing, protection trip and reset behavior, permitted return current when full, compatible charger and connector, transport documentation, minimum order, price and replacement lead time.
+- Latch and contact vendors — Confirm short stainless catch geometry, whether a machined keeper is permitted, engagement travel and release force. Request connector retention, permitted mating offset and harness drawings. Verify suitability for the shop coolant and the proposed dry compartment.
+
+### Revision history
+
+| Date | Rev | Record |
+|---|---|---|
+| 20 Dec 2026 | A | Started with one vise. Prioritized fewer parts, adopted a provisional 4.50 in projection after the under-6-in guidance, identified top and recessed options and recorded electrical incompatibilities. |
+| 20 Dec 2026 | B | Modeled the integrated housing, fixed dock cover and one-piece hub. Removed the travel-limiting lip, relocated the height adjusters, corrected the part count for cover screws and added the fit print and inspection record. |
+| 21 Dec 2026 | C | Modeled lift-out cartridge, lock receivers, staggered guides and seal envelopes. Checked the lift and updated the support after a retention comparison. Archived Rev B on v2-hot-swap. |
+
+Baseline is the [original project at 7d21376](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/README.md), including the [existing purchasing list](https://github.com/robotica4us-collab/battery-vise-cell/blob/7d21376c7bde6813bd79a73da0929d712b976de9/docs/build-list.md#L17-L46). All fit checks are calculations or proposed measurements. No hardware has been tested.

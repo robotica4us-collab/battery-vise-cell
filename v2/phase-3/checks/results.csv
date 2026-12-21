@@ -1,0 +1,36 @@
+Test,Value,Unit,Result,Limits
+Drive pairs,0,mm3,PASS,3570 candidate pairs. 211 tested with solid Booleans after bounding boxes.
+Drive vs vise,0,mm3,PASS,680 candidate pairs. 9 tested with solid Booleans after bounding boxes.
+Lift 0.5 mm,0,mm3,PASS,1610 candidate pairs. 12 tested with solid Booleans after bounding boxes.
+Lift 4 mm,0,mm3,PASS,1610 candidate pairs. 12 tested with solid Booleans after bounding boxes.
+Lift 8 mm,0,mm3,PASS,1610 candidate pairs. 12 tested with solid Booleans after bounding boxes.
+Lift 10 mm,0,mm3,PASS,1610 candidate pairs. 2 tested with solid Booleans after bounding boxes.
+Lift 14 mm,0,mm3,PASS,1610 candidate pairs. 2 tested with solid Booleans after bounding boxes.
+Lift 16 mm,0,mm3,PASS,1610 candidate pairs. 0 tested with solid Booleans after bounding boxes.
+Lift 25 mm,0,mm3,PASS,1610 candidate pairs. 0 tested with solid Booleans after bounding boxes.
+Lift 80 mm,0,mm3,PASS,1610 candidate pairs. 0 tested with solid Booleans after bounding boxes.
+Full guide cylinders vs P01,0.0,mm3,PASS,Only the two free guide pins project above deck. Assumes vertical extraction.
+Reversed centered dry fit,144.203215,mm3,PASS,Positive intersection at 12 mm above deck means centered reverse insertion is obstructed.
+Pack minimum to case,1.5,mm,REVIEW,"Bare nominal module excludes lead exit, insulation, pads, PCM variation and allowed swell."
+Vertical stack spare,5.0,mm,REVIEW,Includes 1.5 below and 3.5 mm above the pack. Not free play for a real module.
+Lead turn space above red envelope,14.15,mm,REVIEW,"Check 14 AWG strain relief and actual minimum bend radius, including potting and insulation."
+Housing projection,114.25,mm,PASS,Unmeasured machine. 4.50 in packaging screen only.
+Cartridge outer width,203.4,mm,REVIEW,"Across lock flanges, 0.3 per side inside 204 body width."
+Cartridge shoulder to front,112.5,mm,REVIEW,Replaces previous 160 x 80 x 42 dummy.
+High point above vise base,122.7792,mm,REVIEW,Measure both installations. No latch indicator or hand clearance included.
+High point at 80 mm lift,202.7792,mm,REVIEW,"Trial stroke, outside machine geometry."
+Guide projection,15.0,mm,REVIEW,"15 mm to tip, 13.5 to full diameter."
+Guide to cam spindle margin,5.5,mm,REVIEW,Nominal tip lead over clamp spindle. Connector leading edge depends on actual mounting.
+Round radial clearance,0.325,mm,REVIEW,Check residual float versus fine cam alignment. Slot relieves X at the opposite end.
+Drive to carrier,2.129382,mm,PASS,"Nominal 9 in standard opening, before jaw plate changes."
+Ring nominal loaded area,249.612826,mm2,REVIEW,No material chosen. Evaluate required compression force and leak paths.
+P01 plus P02,0.622486,kg,REVIEW,6061 assumption. Excludes pack and all other hardware.
+H01C_receiver_body.step,1,solids,PASS,"STEP count, volume and BRep validity."
+H02C_guide_cover.step,1,solids,PASS,"STEP count, volume and BRep validity."
+P01_cartridge.step,1,solids,PASS,"STEP count, volume and BRep validity."
+P02_top_plate.step,1,solids,PASS,"STEP count, volume and BRep validity."
+H03_drive_hub.step,1,solids,PASS,"STEP count, volume and BRep validity."
+DX6-V2-Phase3-C.step,85,solids,PASS,"STEP count, volume and BRep validity."
+Removable-cartridge.step,23,solids,PASS,"STEP count, volume and BRep validity."
+Fixed-drive.step,62,solids,PASS,"STEP count, volume and BRep validity."
+DX6-vise-reference.step,8,solids,PASS,"STEP count, volume and BRep validity."

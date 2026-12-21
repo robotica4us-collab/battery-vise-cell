@@ -1,0 +1,50 @@
+{
+  "Desk-dock": {
+    "triangles": 5396,
+    "bounds_mm": [
+      -102.0,
+      102.0,
+      1.5,
+      114.25,
+      0.0,
+      21.0
+    ],
+    "opposed_edges_verified": true
+  },
+  "Trial-shell": {
+    "triangles": 22558,
+    "bounds_mm": [
+      -101.7,
+      101.7,
+      3.5,
+      112.5,
+      0.0,
+      38.5
+    ],
+    "opposed_edges_verified": true
+  },
+  "Module-block": {
+    "triangles": 12,
+    "bounds_mm": [
+      -74.0,
+      74.0,
+      40.5,
+      107.5,
+      0.0,
+      30.0
+    ],
+    "opposed_edges_verified": true
+  },
+  "Trial-lid": {
+    "triangles": 9788,
+    "bounds_mm": [
+      -82.5,
+      82.5,
+      7.5,
+      112.5,
+      0.0,
+      3.0
+    ],
+    "opposed_edges_verified": true
+  }
+}

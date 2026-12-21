@@ -1,0 +1,31 @@
+{
+  "subset_kg_mm": [
+    [
+      "P01",
+      0.48828608624471886,
+      59.95775872827356
+    ],
+    [
+      "P02",
+      0.13420017247736438,
+      61.299645634691004
+    ],
+    [
+      "Block",
+      0.4989516070000001,
+      74.0
+    ],
+    [
+      "Two knobs",
+      0.08,
+      31.0
+    ]
+  ],
+  "subtotal_kg": 1.2014378657220832,
+  "centroid_y_mm": 64.01111824304732,
+  "moment_1g_Nmm": 712.9468751121738,
+  "nominal_cam_moment_Nmm": 3300.0,
+  "illustrative_3g_Nmm": 2138.840625336521,
+  "ideal_ratio": 4.628675873613703,
+  "note": "Rear edge pivot, 1g and 3g net uplift examples only. No safety factor, vibration, tolerance, gasket reaction or proof load included."
+}
