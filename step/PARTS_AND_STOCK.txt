@@ -6,11 +6,9 @@ Finished sizes in inches.
 
 VISE DRIVE
 No.  Part                    Make  Material                     Min stock                         Finished
-B1   Housing                    2  6061-T6 aluminum             2-3/4 x 3-5/8 x 9-1/8 in          9.000 x 3.465 x 2.667
+B1   Housing                    2  6061-T6 aluminum             4 x 3-5/8 x 9-1/8 in              9.000 x 3.465 x 3.927
 B2   Cover                      2  6061-T6 aluminum             2 x 3-5/8 x 6 in                  5.846 x 3.465 x 1.811
 B3   Hub                        2  17-4 PH stainless            1-5/8 in round x 1-3/4 in         1.575 round x 1.614
-B4   Clamp arm, left            2  4140 prehard steel           1-1/2 x 1-3/4 x 2-3/8 in          2.251 x 1.358 x 1.496
-B5   Clamp arm, right           2  4140 prehard steel           1-1/2 x 1-3/4 x 2-3/8 in          2.251 x 1.358 x 1.496
 B6   Clip holder                1  6061-T6 aluminum             2-1/2 in round x 1-1/2 in         2.185 x 2.480 x 1.319
 B7   Battery cover              2  6061-T6 aluminum             1-1/8 x 3-5/8 x 3-1/4 in          3.134 x 3.465 x 1.053
 
@@ -27,8 +25,8 @@ G1   Body                       1  6061-T6 aluminum             2-3/4 x 4-3/8 x 
 G2   Gear cover                 1  6061 sheet                   0.080 in sheet, 2-1/2 x 3-3/8 in  3.165 x 2.402 x 0.079
 G3   Clear cover                1  Polycarbonate                1/8 in sheet, 3-3/4 x 3-7/8 in    3.705 x 3.606 x 0.118
 G4   Shank                      1  4140 prehard steel           2-1/2 in round x 2-1/2 in         2.441 round x 2.362
-G5   Slide                      2  6061-T6 aluminum             5/8 x 1-3/4 x 4 in                3.858 x 1.488 x 0.551
-G6   Finger                     2  7075-T6 aluminum             1-1/4 x 1-3/4 x 4-1/4 in          4.130 x 1.654 x 1.102
+G5   Slide                      2  6061-T6 aluminum             5/8 x 1-1/2 x 4-1/8 in            3.976 x 1.370 x 0.551
+G6   Finger                     2  7075-T6 aluminum             1-1/4 x 2-1/2 x 4-1/4 in          4.134 x 2.299 x 1.217
 G7   Pad                        2  4140 prehard steel           1 in round x 3/4 in               0.976 round x 0.535
 G8   Nut block                  2  C932 bronze                  5/8 x 3/4 x 1-1/4 in              1.102 x 0.669 x 0.591
 G9   Pad washer                 2  1018 steel                   3/4 in round x 1/4 in             0.630 round x 0.071
@@ -55,4 +53,4 @@ C11  Flip base                  1  6061-T6 aluminum             3 x 4 x 4-7/8 in
 C12  Flip shoe                  1  Acetal (Delrin)              1-1/2 x 2 x 2-3/8 in              1.969 x 2.193 x 1.457
 C13  Flip shaft                 1  10 mm ground steel rod       10 mm round x 3-5/8 in            0.392 round x 3.524
 
-36 parts, 123 pieces.
+34 parts, 119 pieces.

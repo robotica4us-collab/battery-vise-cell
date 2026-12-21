@@ -1,4 +1,4 @@
-"""A 3D print of the vise drive's mounting side : the back of the housing and the two arms in one piece, drawn at the height the drive will sit.
+"""A 3D print of the vise drive's mounting side : the back of the housing with its two arms, drawn at the height the drive will sit.
 Print it before you cut any metal and slide it on each vise.   python3 fit_gauge.py      writes ../step/fit_gauge/DX6_fit_gauge.stl and .step
 
 Arms 0.2 mm further apart than the real ones, so a print that comes out a little tight still goes on.  The front face goes flat on the print bed.
@@ -18,8 +18,7 @@ def gauge():
     g = cut(g, bx(-74, 74, BY0-1, REL, -60, 60))                # the housing's back is relieved between the arms
     g = cut(g, cyl((0,-5,0), Y, HOLE, 30), bxy(26, 66, -5, 30, -32, 32, 6), bxy(-66, -26, -5, 30, -32, 32, 6))   # look through at the casting
     g = cut(g, slab((0,30,0), mY, X, poly([(87,46),(97,46),(92,37)]), 40))   # the notch goes to your left, on the battery side
-    for s in (1, -1):
-        a = K['arm_b'](s).moved((s*SIDE, .02, 0)); a = fuse(a, cyl((s*70,-5.75,BED), Z, 4.0, 45.67-BED)); g = fuse(g, a)       # pads at the bed, where the height screws will stand
+    for s in (1, -1): g = K['arm_b'](g, s, SIDE); g = fuse(g, cyl((s*K['HX'],-5.75,BED), Z, 4.0, K['AZ1']-1-BED))       # pads at the bed, where the height screws will stand
     return g
 def write_stl(path, s):
     V = np.c_[s.V[:,0], s.V[:,2], BY0+T-s.V[:,1]]; V -= V.min(0)      # front face down, arms up

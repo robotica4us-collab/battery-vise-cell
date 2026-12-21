@@ -3,13 +3,16 @@ import { R } from './common.js';
 const to = (x, y, z, a = 0, b = 1) => [[[x, y, z], a, b]], jaw = id => id[1] === 'A' ? 1 : -1, out = (id, x, y, z) => to(jaw(id) * x, y, z), two = (...a) => a.flatMap(k => ['gA' + k, 'gB' + k]);
 
 // ---------------------------------------------------------------- how it moves. mm. X = the way the jaws move, Z = up to the spindle, the clear cover faces -Y
-// g.turns = turns of the joint from fully closed, g.flip = angle of the pads, g.inner = 1 with the fingers in the inner holes
-export const GRIP = { base: 90.5, per: 5.818, mid: 111, inner: 24, full: 6.87, closed: .3, pad: -111 };
-export const opening = g => GRIP.base + GRIP.per * g.turns - (g.inner ? GRIP.inner : 0);
-const JAWS = new Set(two('blk0', 'blk1', 'slide', 'nut', 'nsc0', ...R('bsc', 8), 'fing', 'pad', 'thr', 'ret', 'rsc', 'plg', 'fsc0', 'fsc1')), FING = new Set(two('fing', 'pad', 'thr', 'ret', 'rsc', 'plg', 'fsc0', 'fsc1')), PADS = new Set(two('pad', 'rsc'));
+// g.turns = turns of the joint from fully closed, g.flip = angle of the pads, g.tooth = how many 1/16 in teeth in the fingers sit
+export const GRIP = { base: 90.5, per: 5.818, mid: 111, step: 3.175, last: 28, full: 6.87, closed: .3, pad: -111 };
+export const opening = g => GRIP.base + GRIP.per * g.turns - GRIP.step * g.tooth;
+export const range = n => [1, GRIP.per * GRIP.full - 1].map(d => (GRIP.base + d - GRIP.step * n) / 25.4); // inches, a hair inside both ends
+export const held = n => [['gpart', 101.6], ['gpart3', 76.2], ['gpart2', 50.8]].find(p => range(n)[1] * 25.4 > p[1] + 7) || ['gpart1', 25.4]; // the widest block shown that fits
+const HOLES = [-17, 0, 17, 34, 51], bolt = (i, n) => HOLES.filter(x => x > 19.49 - n * 1.5875 && x < 53.51 - n * 1.5875).slice(-2)[i]; // the two tapped holes a finger's slot sits over
+const JAWS = new Set(two('blk0', 'blk1', 'slide', 'nut', 'nsc0', ...R('bsc', 8), 'fing', 'pad', 'thr', 'ret', 'rsc', 'plg', 'fsc0', 'fsc1')), FING = new Set(two('fing', 'pad', 'thr', 'ret', 'rsc', 'plg')), PADS = new Set(two('pad', 'rsc'));
 export function pose(id, g) {
-  if (id === 'gpart') return { d: [0, 0, 0], a: 0, o: [0, 0, GRIP.pad], ang: g.flip };
-  if (JAWS.has(id)) { const d = [jaw(id) * ((GRIP.base + GRIP.per * g.turns - GRIP.mid) / 2 - (g.inner && FING.has(id) ? GRIP.inner / 2 : 0)), 0, 0]; return PADS.has(id) ? { d, a: 0, o: [0, 0, GRIP.pad], ang: g.flip } : { d, a: 0, o: [0, 0, 0], ang: 0 }; }
+  if (id.startsWith('gpart')) return { d: [0, 0, 0], a: 0, o: [0, 0, GRIP.pad], ang: g.flip };
+  if (JAWS.has(id)) { const d = [jaw(id) * ((GRIP.base + GRIP.per * g.turns - GRIP.mid) / 2 - (FING.has(id) ? g.tooth * GRIP.step / 2 : 0) + (id.includes('fsc') ? bolt(+id.at(-1), g.tooth) - [34, 51][+id.at(-1)] : 0)), 0, 0]; return PADS.has(id) ? { d, a: 0, o: [0, 0, GRIP.pad], ang: g.flip } : { d, a: 0, o: [0, 0, 0], ang: 0 }; }
   if (id === 'gg1' || id === 'ghub' || id === 'gout') return { d: [0, 0, 0], a: 0, o: [0, 0, 47], ang: 2 * Math.PI * g.turns };
   if (id === 'gg2' || id === 'gscr') return { d: [0, 0, 0], a: 0, o: [0, 0, 6.5], ang: -2 * Math.PI * g.turns * 48 / 33 };
   return null;
@@ -34,9 +37,9 @@ export const ITEMS = [
   { g: 'Drive', n: 'Nut blocks', ids: two('nut', 'nsc0'), fin: id => id.endsWith('nut') ? 'bronze' : 'black', q: 2, spec: 'Bronze, TR8 x 2, one left and one right', shop: 'Or bore them 10.2 mm and glue in the brass nuts that come with the screw.', w: 82, ex: () => to(0, 0, -50) },
 
   { g: 'Jaws', n: 'Rails and blocks', ids: ['grailA', 'grailB', ...R('grsA', 4), ...R('grsB', 4), ...two('blk0', 'blk1')], fin: id => id.startsWith('grs') ? 'black' : 'ground', q: 2, spec: 'MGN12, 99 mm long, two MGN12C blocks on each', w: 290, buy: 'about $60', ex: id => id.startsWith('gr') ? to(0, 0, -22) : to(0, 0, -44) },
-  { g: 'Jaws', n: 'Slides', ids: two('slide'), fin: 'alu', q: 2, spec: '6061, both the same part', shop: 'Three tapped holes 12 mm apart set where the finger sits.', w: 155, ex: id => out(id, 6, 0, -76) },
+  { g: 'Jaws', n: 'Slides', ids: two('slide'), fin: 'alu', q: 2, spec: '6061, both the same part', shop: '1/16 x 90° teeth across the bottom, like a lathe’s top jaws, and five tapped holes for the fingers.', w: 143, ex: id => out(id, 6, 0, -76) },
   { g: 'Jaws', n: 'Slide screws', ids: two(...R('bsc', 8)), fin: 'black', q: 16, whole: true, spec: 'M3 x 10', w: 14, ex: id => out(id, 6, 0, -96) },
-  { g: 'Jaws', n: 'Fingers', ids: two('fing', 'fsc0', 'fsc1', 'plg'), fin: id => id.endsWith('fing') ? 'alu2' : 'black', q: 2, spec: '7075, both the same part', shop: 'Outer holes for parts 3.6 to 5.1 in, inner holes for 2.65 to 4.1 in.', w: 210, ex: id => id.includes('fsc') ? out(id, 18, 0, -132) : out(id, 18, 0, -108) },
+  { g: 'Jaws', n: 'Fingers', ids: two('fing', 'fsc0', 'fsc1', 'plg'), fin: id => id.endsWith('fing') ? 'alu2' : 'black', q: 2, spec: '7075, both the same part', shop: 'Teeth on top lock into the slide in 29 places, 1/16 in apart. Two low-head M5 x 10 screws each, in a slot. Put both fingers on the same number.', w: 194, ex: id => id.includes('fsc') ? out(id, 18, 0, -132) : out(id, 18, 0, -108) },
   { g: 'Jaws', n: 'Pads', ids: two('pad', 'thr', 'ret', 'rsc'), fin: id => id.endsWith('pad') ? 'tool' : id.endsWith('rsc') ? 'black' : 'ground', q: 2, spec: '4140, 1 in round, on a thrust bearing', shop: 'They turn with the part. A spring ball clicks into them every half turn.', w: 48, buy: 'about $37', ex: id => id.endsWith('pad') ? out(id, -4, 0, -108) : id.endsWith('thr') ? out(id, 6, 0, -108) : out(id, id.endsWith('rsc') ? 46 : 34, 0, -108) },
 
   { g: 'Power and control', n: 'Battery pack', ids: ['gpack', 'gbms', ...R('gbf', 8)], fin: id => id === 'gpack' ? 'pack' : id === 'gbms' ? 'pcb' : 'chip', q: 1, spec: 'The same 6S pack and protection board as the vises', w: 322, buy: '$84', ex: id => id === 'gpack' ? to(14, -130, 0) : to(52, -130, 0) },
@@ -45,11 +48,11 @@ export const ITEMS = [
   { g: 'Power and control', n: 'Charging socket', ids: ['gchg', 'gchgc'], fin: id => id === 'gchg' ? 'steel' : 'black', q: 1, spec: 'M8, 3 pins, sealed, with a cap', shop: 'Phoenix Contact 1500350 or the same thing from another maker. Screws into an M8 x 0.5 hole in the top of the body. Rated 4 A.', w: 20, buy: '$22', ex: id => to(0, 0, id === 'gchg' ? 34 : 54) },
   { g: 'Power and control', n: 'Wires', ids: ['gwa', 'gwb', 'gwc', 'gwd', 'gwe', 'gwf', 'gwg', 'gwh', 'gwi', 'gwj', 'gwk', 'gfuse'], fin: id => WC[id], q: 11, spec: '16 AWG for power, 24 and 26 for signals', w: 20, buy: 'about $8', ex: () => to(0, -165, 40) },
 
-  { g: 'Part', n: 'Part in the jaws', ids: ['gpart'], bg: true, fin: 'stock', q: 1, spec: 'A 4 x 6 x 1.5 in blank, 3.5 lb in aluminum', ex: () => [] },
+  { g: 'Part', n: 'Part in the jaws', ids: ['gpart', 'gpart3', 'gpart2', 'gpart1'], bg: true, fin: 'stock', q: 1, spec: 'A blank 6 in long and 1.5 in high, as wide as the fingers are set for', ex: () => [] },
 ];
 
 export const D = {
-  file: 'gripper.json', bytes: 430635, size: '12.5 in from the gauge line, 8.8 lb', front: 'gwin', tabs: ['grip', 'explode', 'section', 'parts', 'measure', 'checks'],
+  file: 'gripper.json', bytes: 479407, size: '12.5 in from the gauge line, 8.8 lb', front: 'gwin', tabs: ['grip', 'explode', 'section', 'parts', 'measure', 'checks'],
   shell: ['gwin', 'gcover', ...R('gws', 6), ...R('gcs', 4)], shellAll: ['gbody'],
   home: { az: -1.02, el: 0.20 }, open: { az: -1.02, el: 0.22 }, homeTall: { az: -1.0, el: 0.20 }, openTall: { az: -1.0, el: 0.24 },
   views: { top: [-Math.PI / 2, Math.PI / 2], front: [-Math.PI / 2, 0], side: [0, 0], under: [-Math.PI / 2, -Math.PI / 2] }, bgName: 'Part',
@@ -71,8 +74,8 @@ export const NOTES = [
     look: { az: -1.35, el: -.30, at: [0, 0, 0], r: 62 }, hide: ['gpart', 'gwin', 'gws*'], sel: ['gscr'], ghost: ['gbody', 'gAslide', 'gBslide'], marks: [{ k: 'tag', c: [30, 0, 6.5], t: '8 mm screw', o: [40, 80] }] },
   { t: 'How it turns a part over', vise: true, flip: Math.PI / 2, p: ['The pads sit on thrust bearings, so the part can swing between them like a wheel. A spring ball in each finger clicks into the pad every half turn and keeps it from swinging by itself.', 'The gripper slides one edge of the part into a shoe on the table and drives a half circle over it. The shoe does the turning.', 'Try it with the Turn over button on the Grip tab.'],
     look: { az: -1.0, el: .2, at: [0, 0, -100], r: 96 }, marks: [{ k: 'tag', c: [62, 0, -111], t: 'Turns here', o: [20, 80] }] },
-  { t: 'What sizes can it pick up?', vise: true, p: ['3.6 to 5.1 in wide with the fingers in the outer holes. Move them one row in, 12 mm each, for 2.65 to 4.1 in.', 'It grips the middle of the part’s edges, so it needs about an inch of height there.', 'Type the new widths in on your phone after moving the fingers.'],
-    look: { az: -1.15, el: -.35, at: [24, 0, -30], r: 56 }, hide: ['gpart'], sel: ['gAfing', 'gBfing'], marks: [{ k: 'tag', c: [37.5, 2, -27], t: 'Finger holes', o: [30, 80] }] },
+  { t: 'What sizes can it pick up?', vise: true, p: ['From about 0.1 to 5.1 in wide. The fingers sit on 1/16 in teeth like the top jaws on a lathe. At tooth 0 they hold 3.6 to 5.1 in, and every tooth in takes 1/8 in off both numbers, down to tooth 28.', 'To pick the tooth, take the part’s width from 3.9 in and multiply by 8. A 3 in part goes on tooth 7. Anything over 3.9 in goes on tooth 0.', 'Two screws in each finger. Put both fingers on the same tooth, then type the number in on your phone.', '5.1 in is the most, because parked it has to stay inside the tool changer’s 5 in. The pads are 1 in round, so a part needs about an inch of height.'],
+    look: { az: -1.15, el: -.35, at: [24, 0, -30], r: 56 }, hide: ['gpart'], sel: ['gAfing', 'gBfing'], marks: [{ k: 'tag', c: [37.5, 2, -27], t: 'Teeth', o: [30, 80] }] },
   { t: 'Does it fit the VF-4SS carousel?', vise: false, p: ['Yes, as a large and heavy tool. With the jaws parked it is 4.92 in across. The limit is 5 in, and the pockets on both sides have to stay empty. Mark it L and H in the tool table.', 'It is 12.53 in below the gauge line and weighs 8.8 lb with the holder. The limits are 13 in and 12 lb.', 'The program closes the jaws before every tool change, so it goes into the pocket at its smallest.'],
     look: { az: -1.0, el: .12, at: [0, 0, 72], r: 110, h: 204 }, marks: [{ k: 'dim', a: [0, -70, 193.2], b: [0, -70, -125], t: '12.53 in', o: [96, 0] }] },
   { t: 'It must never spin', vise: false, p: ['The battery and the jaws are not balanced and not made for it. Nothing in my G-code turns the spindle with the gripper in it.', 'Name it GRIPPER in the tool table, and never run a cutting program with its tool number.'],

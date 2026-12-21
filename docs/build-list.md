@@ -131,14 +131,14 @@ McMaster sells screws by the pack, 25 to 100 at a time and roughly $10 a pack. T
 | M4 x 10 cap head | 12 | Hub to joint | Threadlocker. The joint's holes are 7 mm deep. | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m4-1/length~10-mm/) |
 | Dowel 4 x 10 mm | 6 | Hub to joint | 24 mm circle. These carry the torque. | [McMaster](https://www.mcmaster.com/products/dowel-pins/diameter~4-mm/length~10-mm/) |
 | M4 x 16 flat head | 10 | Cover to housing | Five for each drive. | [McMaster](https://www.mcmaster.com/products/flat-head-screws/thread-size~m4-1/length~16-mm/) |
-| M6 x 20 cap head | 12 | Arms to housing |  | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m6-2/length~20-mm/) |
 | M6 x 8 set screw | 4 | Height screws | Rest on the vise bed. | [McMaster](https://www.mcmaster.com/products/set-screws/thread-size~m6-2/length~8-mm/) |
 | M3 x 6 flat head | 4 | Sensor cover to jaw |  | [McMaster](https://www.mcmaster.com/products/flat-head-screws/thread-size~m3/length~6-mm/) |
 | M4 x 12 set screw | 2 | Clip in its holder | Only for charging from a robot. | [McMaster](https://www.mcmaster.com/products/set-screws/thread-size~m4-1/length~12-mm/) |
 | M4 x 10 cap head, stainless | 12 | Battery covers | Slip a 3 x 1 mm O-ring over each one behind the cover, so it stays in the cover. | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m4-1/length~10-mm/) |
 | O-ring 3 x 1 mm | 12 | On the battery cover screws |  | [McMaster](https://www.mcmaster.com/products/o-rings/system-of-measurement~metric/id~3-mm/width~1-mm/) |
 | M2.5 x 6 cap head | 4 | Battery plug |  | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m2-5/length~6-mm/) |
-| M12 x 1.5 plug with O-ring | 2 | Wire hole in the battery end | Lapp 52103105 or alike. Its thread can be 0.27 in long at most, or it touches the pack. | [Lapp](https://www.lapp.com/en_US/us/skindicht-bl-m-nbr/p/52103105) |
+| M8 x 1.25 thread insert, 12 mm long | 4 | Side clamps, in the housing | Steel threads in the aluminum arms. Drill 8.4 mm and use the tap for the insert. | [McMaster](https://www.mcmaster.com/products/helicoils/thread-size~m8-2/) |
+| 3/8 NPT plug, nylon | 2 | Side hole in the battery end | McMaster 3736K233, 13/16 in long, 21/32 in hex. PTFE tape on the thread. Its end has to stay flush inside, or it touches the pack. | [McMaster](https://www.mcmaster.com/3736K233/) |
 | M6 cap head | 4 | Clip holder to robot | Length to suit your robot flange. | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m6-2/) |
 
 ### Gripper
@@ -152,7 +152,7 @@ McMaster sells screws by the pack, 25 to 100 at a time and roughly $10 a pack. T
 | Dowel 2 x 6 mm | 1 | Small gear on the end of the screw | Drill it half in the gear, half in the shaft, along the shaft. Add retaining compound. | [McMaster](https://www.mcmaster.com/products/dowel-pins/diameter~2-mm/length~6-mm/) |
 | M2.5 x 8 button head | 4 | Gear cover |  | [McMaster](https://www.mcmaster.com/products/button-head-screws/thread-size~m2-5/length~8-mm/) |
 | M2.5 x 8 flat head | 6 | Clear cover | Thin bead of silicone under the cover. | [McMaster](https://www.mcmaster.com/products/flat-head-screws/thread-size~m2-5/length~8-mm/) |
-| M5 x 12 flat head | 4 | Fingers to slides |  | [McMaster](https://www.mcmaster.com/products/flat-head-screws/thread-size~m5/length~12-mm/) |
+| M5 x 10 low head cap | 4 | Fingers to slides | DIN 7984, head 3.5 mm high, 3 mm key. A normal cap head sticks out of the slot. | [McMaster](https://www.mcmaster.com/products/din-7984-socket-head-cap-screws/) |
 | M4 x 8 flat head | 2 | Pad washers | Threadlocker. | [McMaster](https://www.mcmaster.com/products/flat-head-screws/thread-size~m4-1/length~8-mm/) |
 
 ### Trays and fan

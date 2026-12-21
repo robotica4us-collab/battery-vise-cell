@@ -54,7 +54,7 @@ inline SetRange settingRange(bool grip, uint8_t key) {
     case KEY_DIRECTION: return SetRange{-1.0f, 1.0f, 1.0f};
     case KEY_FAST:      return grip ? SetRange{20, 180, 150} : SetRange{5, 50, 46};
     case KEY_SENSOR:    return SetRange{0.0f, 1.0f, grip ? 0.0f : 1.0f};
-    case KEY_BASE:      return SetRange{0.0f, 150.0f, grip ? 90.5f : 0.0f};                        // 90.5 with the fingers in the outer holes, 66.5 in the inner ones
+    case KEY_BASE:      return SetRange{0.0f, 150.0f, grip ? 90.5f : 0.0f};                        // 90.5 with the fingers on tooth 0, 3.175 less for each tooth in, 1.6 on tooth 28
   }
   return SetRange{0, 0, 0};
 }

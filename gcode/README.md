@@ -44,7 +44,7 @@ Other numbers: change `#10020`, `#10021` and `#10027` in O08101.
 
 ## Settings
 
-All in O08101, in inches, with a note beside each one. Part size first, then trays, then speeds. The fingers hold parts 3.6 to 5.1 in wide, or 2.65 to 4.1 in with the fingers in the inner holes. The trays, caps and flip shoe are drawn for a 4 x 6 x 1.5 in blank. Another size needs those redrawn too.
+All in O08101, in inches, with a note beside each one. Part size first, then trays, then speeds. The fingers hold parts 3.6 to 5.1 in wide on tooth 0. Each tooth in takes 1/8 in off both numbers, down to 0.1 to 1.6 in on tooth 28. The trays, caps and flip shoe are drawn for a 4 x 6 x 1.5 in blank. Another size needs those redrawn too.
 
 On the phone page, before the first part:
 

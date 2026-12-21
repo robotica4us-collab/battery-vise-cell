@@ -1,6 +1,6 @@
 # Parts to make
 
-36 parts, 123 pieces. Smallest stock that cleans up, the next standard size up from the finished part. Add what your jaws need.
+34 parts, 119 pieces. Smallest stock that cleans up, the next standard size up from the finished part. Add what your jaws need.
 
 Sizes are in inches. The drawings are in millimeters, in [`step`](../step).
 
@@ -10,11 +10,9 @@ Two sets, one for each vise.
 
 | No. | Part | Make | Material | Min stock | Finished | How |
 |---|---|---:|---|---|---|---|
-| B1 | Housing | 2 | 6061-T6 aluminum | 2-3/4 x 3-5/8 x 9-1/8 in | 9.000 x 3.465 x 2.667 in | Mill, from the top, bottom, left, back |
+| B1 | Housing | 2 | 6061-T6 aluminum | 4 x 3-5/8 x 9-1/8 in | 9.000 x 3.465 x 3.927 in | Mill, from the top, bottom, left, back, right |
 | B2 | Cover | 2 | 6061-T6 aluminum | 2 x 3-5/8 x 6 in | 5.846 x 3.465 x 1.811 in | Mill, from the top, bottom |
 | B3 | Hub | 2 | 17-4 PH stainless | 1-5/8 in round x 1-3/4 in | 1.575 in round x 1.614 in | Lathe, then mill, from the top, bottom |
-| B4 | Clamp arm, left | 2 | 4140 prehard steel | 1-1/2 x 1-3/4 x 2-3/8 in | 2.251 x 1.358 x 1.496 in | Mill, from the top, front, right |
-| B5 | Clamp arm, right | 2 | 4140 prehard steel | 1-1/2 x 1-3/4 x 2-3/8 in | 2.251 x 1.358 x 1.496 in | Mill, from the top, back, right |
 | B6 | Clip holder | 1 | 6061-T6 aluminum | 2-1/2 in round x 1-1/2 in | 2.185 x 2.480 x 1.319 in | Lathe, then mill, from the top, right, left, back |
 | B7 | Battery cover | 2 | 6061-T6 aluminum | 1-1/8 x 3-5/8 x 3-1/4 in | 3.134 x 3.465 x 1.053 in | Mill, from the top, bottom |
 
@@ -39,8 +37,8 @@ One set. Make two of the parts that sit on both jaws.
 | G2 | Gear cover | 1 | 6061 sheet | 0.080 in sheet, 2-1/2 x 3-3/8 in | 3.165 x 2.402 x 0.079 in | Mill or laser, from the top |
 | G3 | Clear cover | 1 | Polycarbonate | 1/8 in sheet, 3-3/4 x 3-7/8 in | 3.705 x 3.606 x 0.118 in | Mill, from the top |
 | G4 | Shank | 1 | 4140 prehard steel | 2-1/2 in round x 2-1/2 in | 2.441 in round x 2.362 in | Lathe, then mill, from the top, bottom, front |
-| G5 | Slide | 2 | 6061-T6 aluminum | 5/8 x 1-3/4 x 4 in | 3.858 x 1.488 x 0.551 in | Mill, from the top, bottom |
-| G6 | Finger | 2 | 7075-T6 aluminum | 1-1/4 x 1-3/4 x 4-1/4 in | 4.130 x 1.654 x 1.102 in | Mill, from the top, front, back, left |
+| G5 | Slide | 2 | 6061-T6 aluminum | 5/8 x 1-1/2 x 4-1/8 in | 3.976 x 1.370 x 0.551 in | Mill, from the top, bottom |
+| G6 | Finger | 2 | 7075-T6 aluminum | 1-1/4 x 2-1/2 x 4-1/4 in | 4.134 x 2.299 x 1.217 in | Mill, from the top, front, back, left, right |
 | G7 | Pad | 2 | 4140 prehard steel | 1 in round x 3/4 in | 0.976 in round x 0.535 in | Lathe, then mill, from the top, front, back |
 | G8 | Nut block | 2 | C932 bronze | 5/8 x 3/4 x 1-1/4 in | 1.102 x 0.669 x 0.591 in | Mill, then tap, from the top, left |
 | G9 | Pad washer | 2 | 1018 steel | 3/4 in round x 1/4 in | 0.630 in round x 0.071 in | Lathe, from the top |
@@ -81,13 +79,18 @@ The same notes light up the faces they talk about on the [web page](../web).
 
 **B1 Housing**
 
+- Takes care: The arms stand 1.26 in off the back, so the block has to be 4 in thick and 66% of it turns into chips. Clear out between them from the back with a big cutter first.
+- Takes care: Each arm has a slot for its brass pad, 0.65 in wide and open at the back, and a groove that makes room for the corner of the vise bed. One 1/4 in end mill does both, with 1.3 in of reach.
 - Takes care: Both bays, controller and battery, have the same R 0.260 corners. One 1/2 in end mill cuts them, with 2.5 in of reach. The battery bay is 2.12 in deep, the other 2.45 in.
 - Takes care: Only 0.046 in of metal is left between the joint bore and the eight M4 screw holes. The robot joint sets that spacing.
 - Takes care: Both O-ring grooves are 0.110 in wide and 0.059 in deep. A 3/32 in end mill fits.
 - Takes care: The small wire pocket beside the joint is 1.12 in deep, and the notches into the controller bay are shallower. All have R 0.126 corners, for a 1/4 in end mill.
-- Takes care: A 10.2 mm hole goes in 3.57 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay. Tap only the outer wall, M12 x 1.5, for a plug.
+- Takes care: A 10.2 mm hole goes in 3.57 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay.
+- Has to fit: The two clamp arms are part of it now, 6.016 in apart inside. That leaves 0.008 in a side on a 6 in vise. Measure yours first.
+- Has to fit: Put 12 mm steel thread inserts in the two M8 holes. You loosen these screws every time the drive comes off, and bare aluminum threads wear out. Drill for the insert, 8.4 mm, not for the thread.
 - Has to fit: Seal bore 52 mm H8, which is 2.0472 in, +0.0018, -0. Joint bore 61.3 mm. Two 4 mm dowel holes, 34.00 mm each side of center.
 - Has to fit: Seat for an Amass XT60E-M plug, 0.65 x 0.34 in, with two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill.
+- Has to fit: Tap the outer wall 3/8 NPT for the plug. The wall is only 0.256 in thick, so stop the tap about two turns short. The plug has to get tight with its end flush inside. Any deeper and it touches the battery.
 - Could be easier: It finishes 3.465 in wide. A 3-1/2 in bar would leave only 0.017 in a side. Trim the part to 3.44 in and 3-1/2 bar works.
 
 **B2 Cover**
@@ -104,17 +107,6 @@ The same notes light up the faces they talk about on the [web page](../web).
 - Has to fit: Hex 19.25 mm across the flats, for the 3/4 in vise screw.
 - Has to fit: The outside runs in a shaft seal: 40 mm h11, which is 1.5748 in, +0, -0.0063. Polish it with no tool spiral.
 - Has to fit: Three 4 mm dowel holes carry the torque. Ream them.
-
-**B4 Clamp arm, left**
-
-- Takes care: The pocket for the swivel pad leaves a 0.074 in wall.
-- Has to fit: Drawn for a vise screw 1.448 in above the bottom of the vise. The inside face clears the vise by 0.008 in.
-- Could be easier: It finishes 1.496 in on one side. Take 0.03 in off and it comes out of 1-1/2 in square bar.
-
-**B5 Clamp arm, right**
-
-- Has to fit: Mirror of the left arm.
-- Could be easier: Same trim as the left arm: 0.03 in off, and 1-1/2 in square bar works.
 
 **B6 Clip holder**
 
@@ -167,14 +159,20 @@ The same notes light up the faces they talk about on the [web page](../web).
 
 **G5 Slide**
 
-- Takes care: Three of the countersinks come within about 0.02 in of the edge.
+- Takes care: Teeth 1/16 in apart, 90 degrees, 0.024 in deep, like a lathe’s top jaws. A 90 degree V cutter with a 0.007 in flat makes one groove a pass and runs out over the open side. What it can’t reach in the last 1/16 in beside the wall can stay. The finger has no teeth there.
+- Takes care: Three of the countersinks come within about 0.02 in of an edge or the teeth.
+- Has to fit: Cut the teeth of both slides from the same zero, with a groove 2.185 in from the middle of the eight block screws. Then both fingers sit the same distance from center.
+- Has to fit: Engrave 29 lines 1/16 in apart on the strip beside the slot, 0 to 28, the first one 1.437 in from the same middle. The line on the finger points at them.
 - Has to fit: The nut block pushes on both ends of the shallow pocket. It’s drawn 15.1 mm long for a 15.0 mm block.
-- Could be easier: It finishes 1.488 in wide. Trim it to 1.47 in and 1-1/2 in bar works.
 
 **G6 Finger**
 
+- Takes care: Teeth on top of the foot, 1/16 in apart and 90 degrees, to match the slide. They stop 0.075 in short of the edge that goes against the slide’s wall.
+- Takes care: The slot is 5.5 mm wide, with a 9.2 mm step 3.6 mm deep for low M5 heads. Its outer end comes within 0.016 in of the leg, so use a cutter with a long neck.
 - Takes care: Three bores share one line: 24.8 mm from one side, 10.04 and 16.4 mm from the other.
 - Takes care: The wall round the big bore is 0.063 in.
+- Has to fit: Cut both fingers from the same zero, so the pads come out the same distance from the teeth. Engrave one line across the edge of the foot, in the middle of the slot.
+- Has to fit: Leave a 1/16 in radius where the leg meets the foot. That is where the finger works hardest, about 17,000 psi by hand calculation.
 - Has to fit: Run the 45 degree corner all the way up through the foot. With the jaws parked it is what keeps the gripper under the tool changer’s 5 in.
 
 **G7 Pad**

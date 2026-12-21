@@ -16,7 +16,7 @@ def need(d, stock, keep):
     if stock[0] == 'sheet': s = sorted(stock[2:]); return [(a, b, b-a) for a, b in zip(sorted(d), s)]
     return None
 if __name__ == '__main__':
-    assert [p['k'] for p in P] and len({p['k'] for p in P}) == 36 and {p['k'] for p in P} == set(ORDER); tot = 0
+    assert [p['k'] for p in P] and len({p['k'] for p in P}) == 34 and {p['k'] for p in P} == set(ORDER); tot = 0
     for p in P:
         S, V, N, T = load(p['k']); d = (V.max(0)-V.min(0))/25.4; R = recs(S); tot += p['q']; st = p['stock']; line = ''
         vol = _br.volume(V, T)/25.4**3

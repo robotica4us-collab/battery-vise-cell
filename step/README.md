@@ -1,12 +1,12 @@
 # STEP files
 
-The 36 parts to make, one file each in the `machined` folders, and an assembly for each group. Material, smallest stock and finished size of every part are in [PARTS_AND_STOCK.txt](PARTS_AND_STOCK.txt), and with notes for machining in [docs/parts-and-stock.md](../docs/parts-and-stock.md).
+The 34 parts to make, one file each in the `machined` folders, and an assembly for each group. Material, smallest stock and finished size of every part are in [PARTS_AND_STOCK.txt](PARTS_AND_STOCK.txt), and with notes for machining in [docs/parts-and-stock.md](../docs/parts-and-stock.md).
 
 Drawn in millimeters. Threads are drawn at the tap drill. Sizes below are in inches unless they say mm. Wires, springs, the cable and the gears are left out of the assemblies. Nothing has been cut yet.
 
 ## fit_gauge
 
-Print `DX6_fit_gauge.stl` before you cut any metal: 204 x 90 x 43 mm, front face down. It is the mounting side of the vise drive, standing at the height the drive will sit. How to use it is step 1 of [Mount the vises](../docs/manual.md#4-mount-the-vises-and-their-drives).
+Print `DX6_fit_gauge.stl` before you cut any metal: 203 x 88 x 40 mm, front face down. It is the mounting side of the vise drive, standing at the height the drive will sit. How to use it is step 1 of [Mount the vises](../docs/manual.md#4-mount-the-vises-and-their-drives).
 
 ## vise_drive
 
@@ -14,7 +14,7 @@ Make two sets, one for each vise.
 
 | Part | Notes |
 |---|---|
-| B1 to B6 | The drive. B6 is only for charging from a robot. |
+| B1, B2, B3, B6 | The drive. The two clamp arms, B4 and B5 before, are part of the housing, B1, now. B6 is only for charging from a robot. |
 | B7 | Battery cover. The battery bay is part of the housing, B1, right beside the joint. It takes the swap pack, its plug and a 9 V cell, and has its own cover beside the main one. |
 | S1 | Moving jaw with the sensor pocket. 6061 or steel. Ream 8.06 mm for the pin. The pin sits 0.31 in above the step, so the part has to cover that spot. |
 | S2 | Sensor pin, 17-4. 7.96 mm, with a groove for a 6 x 1 mm O-ring. It stands 1.2 mm out of the jaw and moves in flush. |
@@ -34,8 +34,8 @@ One set.
 | G1 | Body, 6061. Check the robot joint's six M3 holes (50 mm circle) before you drill. The M8 x 0.5 hole in the top is for the charging socket. |
 | G2, G3 | Gear cover, and the clear cover over the battery. The radio goes through the clear one. |
 | G4 | Shank, 4140, 3/4 in with a flat. Goes in a CAT40 end mill holder. |
-| G5 | Slide, 6061, make 2. |
-| G6 | Finger, 7075, make 2. |
+| G5 | Slide, 6061, make 2. 1/16 x 90° teeth across the bottom, like the top jaws on a lathe. Cut both from the same zero. |
+| G6 | Finger, 7075, make 2. Matching teeth on top. It fits in 29 places, 1/16 in apart. Cut both from the same zero. |
 | G7 | Pad, 4140, make 2. It turns on the thrust bearing. A ball clicks it every half turn. |
 | G8 | Nut block, bronze, make 2. One Tr8 x 2 right hand, one left hand. Or bore it 10.2 mm and glue in the brass nuts that come with the screw. |
 | G9, G10 | Pad washers, and the stop ring. The ring stays loose on the screw. |

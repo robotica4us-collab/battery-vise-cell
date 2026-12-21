@@ -12,7 +12,9 @@ R_CAN, R_BORE = 43.6, 38.6
 PXB, PZB = -69.5, 0.0                                           # magnetic port
 HLD = 33.5                                                      # length of the robot's clip holder
 BTNB, VENTB = (PXB, 27.5), (PXB, -27.5)
-ARM_B = [(94.5,-5.5),(94.5,5.5),(94.5,34.5)]
+AY, AX0, AX1, AZ0, AZ1 = -31.5, 76.4, 100.5, 11.5, 42.5         # the two clamp arms, part of the housing : how far back they reach, inside and outside faces (x), bottom and top (z)
+LIP = (60.0, -12.0, 37.3); HX = 67.0                            # ledge over the vise bed for the height screw (x, y, underside), and that screw
+ZPAD = 14+DZ                                                    # height of the side clamps
 pol = lambda r, a: (r*math.cos(math.radians(a)), r*math.sin(math.radians(a)))
 J34 = [pol(34,22.5+45*k) for k in range(8)]                     # 8 x M4 on 68
 D34 = [(34,0),(-34,0)]                                          # two of the joint's four dowel holes
@@ -50,7 +52,8 @@ def housing_b():
     # back
     b = cut(b, bx(-74, 74, BY0-5, REL, -60, 60)); b = cut(b, cyl((0,-5,0), Y, 38.0, 41.5)); b = cut(b, bx(-7, 7, -5, 14, -60, -30))
     b = cut(b, turn((0,36,0), Y, [(0,0),(26,0),(26,9.0),(22,9.0),(22,12),(0,12)]))
-    b = cut(b, [cyl((x,36,z), Y, 3.9, 8.25) for x, z in J34]); b = cut(b, [cyl((s*x,BY0-3,z), Y, 2.5, 15) for s in (1,-1) for x, z in ARM_B])
+    b = cut(b, [cyl((x,36,z), Y, 3.9, 8.25) for x, z in J34])
+    for s in (1, -1): b = arm_b(b, s)
     # front
     b = cut(b, cyl((0,47.5,0), Y, 30.65, 30)); b = cut(b, [cyl((x,40,z), Y, 2.2, 40) for x, z in J34]); b = cut(b, [cyl((x,BY1-6.2,z), Y, 2.0, 10) for x, z in D34])
     b = cut(b, bxy(-88, -44, 6, BY1+5, -37, 37, 6.6)); b = cut(b, bxy(-50, -39.0, 58, BY1+5, -9, 9, 3.2), bxy(-50, -WELL[0], 54, BY1+5, WELL[2], WELL[3], 3.2))      # controller bay, and two notches into it for the wires
@@ -62,7 +65,7 @@ def housing_b():
     b = cut(b, slab((0,YL+1,0), mY, X, L, YL+1-YQ0)); e = .01; b = cut(b, bxy(XQ0-e, XQ1+e, YL, BY1+5, -ZQ-e, ZQ+e, RQ))
     x0, z0 = SOCK; b = cut(b, bxy(x0-4.1, x0+4.1, 39.5, YL-7, z0-8.0, z0+8.0, 4.0)); b = cut(b, bxy(x0-4.3, x0+4.3, YL-7.5, YL+1, z0-8.2, z0+8.2, 1.5))
     b = cut(b, [cyl((x0,YL-6.5,z0+s*10.2), Y, 1.025, 7.5) for s in (1,-1)]); b = cut(b, cyl((LEAD[0],PASS[0],LEAD[1]), Y, 1.75, YL+1-PASS[0]))   # M2.5 for the plug, hole for the 9 V leads
-    b = cut(b, bxy(WELL[0], WELL[1], 39.8, BY1+5, WELL[2], WELL[3], 3.2)); b = cut(b, cyl((36.0,*PASS), X, 5.1, 60.0)); b = cut(b, cyl((112.0,*PASS), X, 5.25, XH1+1-112.0))      # well beside the joint, wire hole, M12 x 1.5 where it leaves the housing
+    b = cut(b, bxy(WELL[0], WELL[1], 39.8, BY1+5, WELL[2], WELL[3], 3.2)); b = cut(b, cyl((36.0,*PASS), X, 5.1, 60.0)); b = cut(b, cyl((112.0,*PASS), X, 7.34, XH1+1-112.0))      # well beside the joint, wire hole, 3/8 NPT where it leaves the housing
     b = cut(b, cut(slab((0,BY1+3,0), mY, X, bay_path(1.4), 4.5), slab((0,BY1+4,0), mY, X, bay_path(-1.4), 6.5)))
     return cut(b, [cyl((x,BY1-10,z), Y, 1.65, 11) for x, z in DS])
 def cover_b():
@@ -83,10 +86,13 @@ def hub_b():
     """17-4. drill the six 7.2 mm screw holes first : they take out the hex corners, so the flats between them can be milled"""
     h = turn((0,HY0,0), Y, [(0,0),(18.6,0),(20,2.4),(20,JY-HY0-.8),(19.2,JY-HY0),(0,JY-HY0)]); h = cut(h, hexbar((0,0,0), Y, X, HEX+.20, 38.1)); h = cut(h, cone((0,HY0-.1,0), Y, 12.6, 10.6, 2.0))
     h = cut(h, [cyl((x,0,z), Y, 3.6, 42.3) for x, z in H25]); h = cut(h, [cyl((x,30,z), Y, 2.25, 30) for x, z in H25]); return cut(h, [cyl((x,42.3,z), Y, 2.0, 10) for x, z in H24])
-def arm_b(s):
-    q = lambda a, b: (a, b) if s > 0 else (-b, -a); a = bx(*q(64,BX), -34, BY0, -11.5, 38+DZ)
-    a = cut(a, slab((s*50,0,0), (s,0,0), Y, poly([(y,-s*-z) for y, z in [(-50,-30),(10,-30),(10,30+DZ),(-12,30+DZ),(-12,60),(-50,60)]]), 26.4)); a = cut(a, bx(*q(50,115), -50, -11.5, -30, 11.5))
-    a = cut(a, [cyl((s*x,-60,z), Y, 3.3, 70) for x, z in ARM_B]); a = cut(a, cyl((s*94.5,-60,34.5), Y, 5.5, 48.5)); a = cut(a, cyl((s*60,-22,14+DZ), (s,0,0), 3.4, 60)); a = cut(a, cyl((s*60,-22,14+DZ), (s,0,0), 8.3, 23.0)); return cut(a, cyl((s*70,-5.75,20), Z, 2.5, 40))
+def arm_b(b, s, room=0.0):
+    """one clamp arm on the back of the housing b. s : +1 battery side, -1 controller side. everything in it is cut from the back, the end or the top. room : inside face further out, for the fit gauge"""
+    AX0 = globals()['AX0']+room; q = lambda x0, x1: tuple(sorted((s*x0, s*x1))); lx, ly, lz = LIP
+    a = slab((0,6.0,0), mY, X, poly([(s*x,z) for x, z in [(lx,lz),(AX0,lz),(AX0,AZ0),(AX1,AZ0),(AX1,AZ1),(lx,AZ1)]]), 6.0-AY); a = cut(a, bx(*q(lx-5, AX0+.6), AY-5, ly, lz-.8, AZ1+5)); b = fuse(b, a)
+    b = cut(b, cyl((s*(AX0-1.8),AY-1,lz-1.3), Y, 3.2, BY0+2-AY))                    # room for the corner of the vise bed, one pass with a 1/4 in end mill
+    b = cut(b, bxy(*q(70, 83), AY-1, -13.7, ZPAD-8.3, ZPAD+8.3, 3.2))                # slot for the brass pad, open at the back
+    return cut(b, cyl((s*80,-22,ZPAD), (s,0,0), 3.4, 30), cyl((s*HX,-5.75,lz-5), Z, 2.5, 20))      # M8 for the side clamp, M6 for the height screw
 def joint():
     """DM-J6248P-2EC from the maker's drawing. the inside is not known, so it is drawn solid"""
     b = turn((0,JY,0), Y, [(19.6,1.75),(30,1.75),(30.5,2.25),(30.5,21.75),(37.5,21.75),(38,22.25),(38,52),(37.5,52.5),(28.5,52.5),(28.5,62),(28,62.5),(0,62.5),(0,9),(19.6,9)])
@@ -110,12 +116,11 @@ def build_b():
     for i, (x, z) in enumerate(H24): put('hd%d' % i, cyl((x,42.5,z), Y, 1.99, 10))
     # arms
     for s, q in ((1,'L'),(-1,'R')):
-        put('arm'+q, arm_b(s)); d = (-s,0,0); put('pad'+q, turn((s*76.2,-22,14+DZ), (s,0,0), [(0,0),(7.2,0),(8,.8),(8,5.2),(0,5.2)])); put('clamp'+q, setscrew((s*95.4,-22,14+DZ), d, 8, 14, 4, 5)); put('height'+q, setscrew((s*70,-5.75,37.4+DZ), mZ, 6, 8.8, 3, 4))
-        for i, (x, z) in enumerate(ARM_B): put('as%s%d' % (q, i), screw('cap', (s*x,-11.5,z), Y, 6, 20, 10, 6, 5, 3))
+        d = (-s,0,0); put('pad'+q, turn((s*76.2,-22,14+DZ), (s,0,0), [(0,0),(7.2,0),(8,.8),(8,5.2),(0,5.2)])); put('clamp'+q, setscrew((s*95.4,-22,ZPAD), d, 8, 14, 4, 5)); put('height'+q, setscrew((s*HX,-5.75,BED+8.02), mZ, 6, 8.0, 3, 4))
     # battery side : its cover, the plug, the swap pack and the 9 V backup
     put('bdoor', bcover_b()); pack_b(); put('bdring', cut(slab((0,BY1-.02,0), mY, X, bay_path(1.2), 1.46), slab((0,BY1+1,0), mY, X, bay_path(-1.2), 4)))
     for i, (x, z) in enumerate(DS): put('ds%d' % i, screw('cap', (x,YF-4.4,z), mY, 4, 10, 7, 4, 3, 2))
-    put('bfoam', bxy(77, 117, 87.5, YC0-.02, -25, 25, 5)); put('b9foam', bxy(56, 71.5, 72.0, YC0-.02, -26.5, -4, 3)); put('bplug', turn((XH1-6.0,*PASS), X, [(0,0),(5.95,0),(5.95,6.0),(8.0,6.0),(8.0,8.0),(7.5,8.5),(0,8.5)]))
+    put('bfoam', bxy(77, 117, 87.5, YC0-.02, -25, 25, 5)); put('b9foam', bxy(56, 71.5, 72.0, YC0-.02, -26.5, -4, 3)); put('bplug', fuse(turn((XQ1+.4,*PASS), X, [(0,0),(7.3,0),(7.3,12.0),(0,12.0)]), hexbar((XQ1+12.0,*PASS), X, Z, 21/32*IN, 13/16*IN-11.6)))      # McMaster 3736K233, nylon, 3/8 NPT, 13/16 in long. drawn at the drill size, the split between thread and hex is a guess
     x0, z0 = SOCK; k = fuse(bxy(x0-4.55, x0+4.55, YL+.02, YL+2, z0-13.55, z0+13.55, 1.5), bxy(x0-4.05, x0+4.05, YL+2, YL+10.7, z0-7.75, z0+7.75, 1.0), bxy(x0-4.05, x0+4.05, YL-5.8, YL, z0-7.75, z0+7.75, 1.6))
     put('sock', fuse(k, cyl((x0,YL-10,z0+3.6), Y, 2.25, 4.21), cyl((x0,YL-10,z0-3.6), Y, 2.25, 4.21))); put('sockp', bxy(x0-4.3, x0+4.3, YL+10.7, YL+25.7, z0-8.0, z0+8.0, 1.0))
     for s, q in ((1,'0'),(-1,'1')): put('ks'+q, screw('cap', (x0,YL+2,z0+s*10.2), mY, 2.5, 6, 4.5, 2.5, 2, 1.2))

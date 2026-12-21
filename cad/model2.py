@@ -10,9 +10,9 @@ def _ns(*files):
     return ns
 def make_b():
     K = _ns('vise.py', 'drive_b.py', 'wires_b.py', 'sensor_b.py'); K['build_b'](); K['wires_b'](); K['sensor_b'](); return {k: v for k, v in K['P'].items() if v is not None}, K
-def make_g(hole=0):
-    """hole : 0 = fingers in the outer holes, 1 = in the inner ones"""
-    K = _ns('vise.py', 'wires_b.py', 'gripper.py'); K['build_g'](hole); return {k: v for k, v in K['P'].items() if v is not None}, K
+def make_g(n=0):
+    """n : how many teeth in from the outer end the fingers sit, 0 to 28"""
+    K = _ns('vise.py', 'wires_b.py', 'gripper.py'); K['build_g'](n); return {k: v for k, v in K['P'].items() if v is not None}, K
 if __name__ == '__main__':
     for nm, f in (('vise drive', make_b), ('gripper', make_g)):
         t = time.time(); P, K = f(); bad = [(k, o) for k, s in P.items() for o in [s.open() if isinstance(s, Sol) else s.weld().open()] if o]

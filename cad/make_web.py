@@ -17,7 +17,7 @@ if 'gripper' in WHAT:
     for go in range(12):
         try: P, K = make_g(); [stepwrite.brep(P[k], k) for k in P if isinstance(P[k], Sol)]; break
         except Exception as e: print('build', go+1, str(e)[:60])
-    G = K['GAUGE']; P['gpart'] = K['bx'](-50.8, 50.8, -76.2, 76.2, K['PADZ']-19.05, K['PADZ']+19.05); put_all(P, WEB+'gripper.json'); print('gauge', G, 'PADZ', K['PADZ'])
+    G = K['GAUGE']; P.update({n: K['bx'](-w, w, -76.2, 76.2, K['PADZ']-19.05, K['PADZ']+19.05) for n, w in (('gpart',50.8),('gpart3',38.1),('gpart2',25.4),('gpart1',12.7))}); put_all(P, WEB+'gripper.json'); print('gauge', G, 'PADZ', K['PADZ'])
 if 'cell' in WHAT:
     import cell as C; from cell import _G, _GK; o = X_.Out(); o.TWIN = {}; g = _GK['GAUGE']
     def add(nm, *L):
@@ -27,7 +27,7 @@ if 'cell' in WHAT:
         V = np.concatenate(V); N = np.concatenate(N); T = np.concatenate(T); assert len(V) < 65536, (nm, len(V)); o.add(nm, V, N, T, [[0, len(T), 6]], st); print('%-10s %6d tris %6d verts  %s' % (nm, len(T), len(V), (V.max(0)-V.min(0)).round(0).tolist()))
     P, K = make_b(); k_ = lambda *a: [P[k] for k in P if k.startswith(a)]
     add('v_iron', P['vbase'], P['vsup'], P['vfix']); add('v_ways', P['vways']); add('v_mov', P['vmov']); add('v_jawF', P['vjawF']); add('v_jawM', P['vjawM'], P['scov']); add('v_pin', P['spin']); add('v_screw', P['vscrew'])
-    add('d_alu', P['body'], P['cover'], P['bdoor']); add('d_tool', P['armL'], P['armR']); add('d_black', *k_('ls','clamp','ds','bplug')); add('d_port', P['port'], P['portnut']); add('d_ss', P['button'], P['vent'], P['sgl']); add('d_cable', P['scab'])
+    add('d_alu', P['body'], P['cover'], P['bdoor']); add('d_black', *k_('ls','clamp','ds','bplug')); add('d_port', P['port'], P['portnut']); add('d_ss', P['button'], P['vent'], P['sgl']); add('d_cable', P['scab'])
     q = lambda *a: [_G[k].moved((0,0,-g)) if isinstance(_G[k], Sol) else _G[k] for k in _G if k.startswith(a) and not k.startswith('gbf')]
     add('g_alu', _G['gbody'].moved((0,0,-g)), _G['gcover'].moved((0,0,-g))); add('g_win', *[_G[k].moved((0,0,-g)) for k in ('gwin','gchg','gchgc')]); add('g_steel', *q('gshank','gsh0','gsh1','gsh2','gsh3','grail')); add('g_hold', *q('gcat','gknob','gweld'))
     add('j_alu', _G['gAslide'].moved((0,0,-g)), _G['gAfing'].moved((0,0,-g))); add('j_steel', *q('gAblk','gAthr','gAret','gArsc','gAfsc')); add('j_pad', _G['gApad'].moved((0,0,-g)))

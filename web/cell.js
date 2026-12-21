@@ -6,7 +6,7 @@ const IN = 25.4, VX = { 1: 179, 2: -179 }, VZ = 36.779, TX = 370.8, TY = 146.05,
 // ---------------------------------------------------------------- what stands where: id, mesh, finish, half turn about Z, place
 const inst = []; const I = (id, mesh, fin, c = 1, t = [0, 0, 0]) => { inst.push({ id, mesh, fin, c, t }); return id; };
 const vise = i => [['v_iron', 'iron'], ['v_ways', 'ways'], ['v_mov', 'iron'], ['v_jawF', 'alu'], ['v_jawM', 'alu'], ['v_pin', 'ss'], ['v_screw', 'ground']].map(([m, f]) => I(m + i, m, f, -1, [VX[i], 0, VZ]));
-const drive = i => [['d_alu', 'alu'], ['d_tool', 'tool'], ['d_black', 'black'], ['d_port', 'acetal'], ['d_ss', 'ss'], ['d_cable', 'rubber']].map(([m, f]) => I(m + i, m, f, -1, [VX[i], 0, VZ]));
+const drive = i => [['d_alu', 'alu'], ['d_black', 'black'], ['d_port', 'acetal'], ['d_ss', 'ss'], ['d_cable', 'rubber']].map(([m, f]) => I(m + i, m, f, -1, [VX[i], 0, VZ]));
 const V1 = vise(1), V2 = vise(2), DR = [...drive(1), ...drive(2)], TR1 = [I('t_alu1', 't_alu', 'alu', 1, [TX, TY, 0]), I('t_rods1', 't_rods', 'steel', 1, [TX, TY, 0])], TR2 = [I('t_alu2', 't_alu', 'alu', -1, [-TX, YM - TY, 0]), I('t_rods2', 't_rods', 'steel', -1, [-TX, YM - TY, 0])];
 const ST = [I('r_alu1', 'r_alu', 'alu2'), I('r_black1', 'r_black', 'black'), I('r_pin1', 'r_pin', 'ss'), I('r_alu2', 'r_alu', 'alu2', -1, [0, YM, 0]), I('r_black2', 'r_black', 'black', -1, [0, YM, 0]), I('r_pin2', 'r_pin', 'ss', 1, [-1155, 0, 0])], WA = [I('wall1', 'wall', 'ss'), I('wall2', 'wall', 'ss', -1, [0, YM, 0])];
 const SH = [I('s_base', 's_base', 'alu'), I('s_black', 's_black', 'black'), I('s_steel', 's_steel', 'ground'), I('s_stop', 's_stop', 'rubber'), I('s_spring', 's_spring', 'steel'), I('s_shoe', 's_shoe', 'acetal')];
@@ -91,7 +91,7 @@ export function pose(run, byId, meshes, t, now, on) {
 Run.prototype.stateA = function (t) { const i = this.i, a = this.state(t).a; this.i = i; return a; };
 
 export const D = {
-  file: 'cell.json', bytes: 843420, run: 'run.json', size: 'Two vises, two trays, one gripper', front: 'table', tabs: ['run', 'parts', 'checks'],
+  file: 'cell.json', bytes: 851967, run: 'run.json', size: 'Two vises, two trays, one gripper', front: 'table', tabs: ['run', 'parts', 'checks'],
   shell: [], home: { az: -1.22, el: .62 }, open: { az: -1.22, el: .62 }, homeTall: { az: -1.16, el: .74 }, openTall: { az: -1.16, el: .74 },
   views: { top: [-Math.PI / 2, Math.PI / 2], front: [-Math.PI / 2, 0.02], side: [0, 0.02], under: [-Math.PI / 2, -Math.PI / 2] },
   fitPts: [[-660, -115, -40], [660, -115, -40], [-660, 457, 0], [660, 457, 0], [-560, 60, 190], [560, 60, 190], [-560, 400, 190], [560, 400, 190], [0, 228, 330]], viseFit: [],

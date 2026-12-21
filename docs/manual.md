@@ -15,7 +15,7 @@ Eight things decide whether this works on your machine as drawn. Look inside the
 | Control software 100.19.000.1400 or newer | From that version on, RESET, E-STOP and alarms drop these relays. | Ask your Haas dealer for the update before you run the cell. |
 | Macros | In MDI, run `#500=1.` An alarm means the option is missing. | Use the [no_macros](../gcode/no_macros) folder of the G-code. |
 | Room at the front | The vise drives stick out 4.5 in past the front of the vises, which is 3 in past the tip of the hex. Bring the table all the way forward and measure from that tip to the inside of the door. With 6.5 in there, 3.4 in is left. | Don't cut the housings until it clears. |
-| Room beside each drive | Each drive is 9.1 in wide. It reaches 5.1 in to your left of the vise screw and 4.0 in to your right. Between the two drives that leaves 5.0 in. Batteries come out at the front, so nothing has to fit in there. | Move the vises apart a little, and the offsets with them. |
+| Room beside each drive | Each drive is 9.6 in wide with the plug in its end. It reaches 5.6 in to your left of the vise screw and 4.0 in to your right. Between the two drives that leaves 4.5 in. Batteries come out at the front, so nothing has to fit in there. | Move the vises apart a little, and the offsets with them. |
 | Side windows | A loaded tray needs an opening 14.5 in wide, measured front to back, and 8 in high above the table. | Leave the trays in and load them through the front door. |
 | Three tool pockets in a row | The gripper is a large tool. It needs an empty pocket on each side. | Move your other tools. |
 
@@ -71,7 +71,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 
 ## 4. Mount the vises and their drives
 
-1. **Fit gauge, before you cut any metal.** Print DX6_fit_gauge.stl, front face down. Slide it on each vise with the notch to your left, until its two pads stand on the bed. It should go on with a little play and touch nothing else, and the hex should sit in the middle of the round hole. The bottom edge is as low as the drive goes. The real drive goes on another 1.1 in to your left for the battery, so look for hoses there. The print is only for looking. Never clamp with it.
+1. **Fit gauge, before you cut any metal.** Print DX6_fit_gauge.stl, front face down. Slide it on each vise with the notch to your left, until its two pads stand on the bed. It should go on with a little play and touch nothing else, and the hex should sit in the middle of the round hole. The bottom edge is as low as the drive goes. The real drive goes on another 1.5 in to your left for the battery and its plug, so look for hoses there. The print is only for looking. Never clamp with it.
 2. **Vises.** Fronts flush with the table edge or just past it, 7.05 in left and right of the middle of the table, fixed jaws at the back. Indicate the fixed jaws.
 3. **Step jaws.** The jaw with the pin goes on the moving side. The pin has to slide freely and spring back out about 0.05 in.
 4. **Drive.** Slide the hub over the hex of the vise screw and the arms over the bed. Set the two M6 height screws so that the hub turns freely with Nudge, then tighten the side clamps to about 4 ft-lb. With the drive on, don't open the vise past 8 in: at 8.2 in the moving jaw runs into the arms.
@@ -86,10 +86,11 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 1. **Square the jaws.** Before you cut the flat on the shank, put it in its end mill holder with the set screw just snug. Run M19. Turn the gripper until the jaws open left and right, indicate a finger along X, and mark the shank at the set screw. Cut the flat there.
 2. **Tool table.** Tool 20, GRIPPER. Mark it Large and Heavy, and leave the pockets on both sides empty.
 3. **Find zero.** With nothing in the jaws, press Find zero on your phone. The jaws close until they meet the stop ring, then park 3.60 in apart.
-4. **Widths.** For a 4 in blank: Opens to 4.4 in, Smallest part 3.85 in.
-5. **Length offset.** Touch off on the fingertips with the jaws closed.
-6. **Charge it.** Unscrew the cap on top and plug the charger cord in, 25.2 V and 3 A or less. Put the cap back on before the gripper goes into the machine.
-7. **Grip.** Squeeze a small load cell or a spring scale between the pads. It should read about 106 lb. Correct it with Torque correction.
+4. **Widths.** For a 4 in blank: Finger tooth 0, Opens to 4.4 in, Smallest part 3.85 in.
+5. **Another part width.** With the gripper out of the machine, pick the tooth: 3.9 in minus the part's width, times 8. A 3 in part goes on tooth 7, and anything over 3.9 in on tooth 0. Take both M5 screws out of each finger, brush the teeth, line the finger up with its number and put the screws back in the two holes you see through the slot, 3 ft-lb. Both fingers go on the same tooth. Then type the tooth number and the new widths in on your phone. Tooth 28 is the last one, for parts under 1.6 in.
+6. **Length offset.** Touch off on the fingertips with the jaws closed.
+7. **Charge it.** Unscrew the cap on top and plug the charger cord in, 25.2 V and 3 A or less. Put the cap back on before the gripper goes into the machine.
+8. **Grip.** Squeeze a small load cell or a spring scale between the pads. It should read about 106 lb. Correct it with Torque correction.
 
 > **Never spin it.** The gripper isn't balanced and carries a battery. Check that no program of yours calls tool 20 and then M03.
 

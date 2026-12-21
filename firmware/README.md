@@ -63,7 +63,7 @@ Before a clamp the sensor must be off, and after a clamp it must be on. Anything
 Same board, same program, with `THIS_UNIT` set to `GRIPPER`.
 
 1. With nothing in the jaws, press Find zero. The jaws close until both nuts meet the stop ring, then park. Do this once, and again whenever the page says it doesn't know where the jaws are.
-2. Fully closed is 3.563 in with the fingers in the outer holes and 2.618 in with the inner ones. Type the one you use into "Fully closed". The other widths on the page depend on it.
+2. Put both fingers on the same tooth and type its number, 0 to 28, into "Finger tooth". That sets "Fully closed": 3.563 in on tooth 0, 1/8 in less for each tooth in. The other widths on the page depend on it, so set them after it.
 3. Opens to: the part's width plus about 0.4 in. Smallest part: the width minus about 0.15 in.
 4. A grip of 106 lb a side is worked out, not measured. Check it once between the jaws with a small load cell or a spring scale, and correct it with Torque correction.
 

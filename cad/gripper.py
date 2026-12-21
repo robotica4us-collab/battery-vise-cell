@@ -9,7 +9,8 @@ ZS, ZM = 6.5, 47.0                                              # screw axis, jo
 Z1G, Z2G = 48, 33                                               # gear on the joint, gear on the screw, module 1
 XW0, XW1 = -45.2, -39.7                                         # wall the joint bolts to
 XG0, XG1 = -51.9, -45.7                                         # gear faces
-FC = (55.5, 43.5)                                               # pad face from the slide's center, for the two finger positions : parts 3.6 to 5.1 in, and 2.65 to 4.1 in
+TP, TN = 1.5875, 28                                             # serrations under the slide and on top of the finger : 1/16 in pitch, 90 degrees, like a lathe's top jaws. how many teeth a finger can go in
+FC = lambda n=0: 55.5-TP*n                                      # pad face from the slide's center with the finger n teeth in. 0 holds 3.6 to 5.1 in, every tooth on both sides takes off 1/8 in, 28 holds 0.1 to 1.6 in
 STOPL = 5.5                                                     # length of the stop ring : jaws stop 10.25 mm in from the middle
 STK = 10.0                                                      # each slide moves this far either way
 PADZ, LEGB = -111.0, 14.0                                       # pad axis, radius of the finger's end
@@ -49,7 +50,16 @@ def g_shank():
     s = cut(s, [cyl((sx*16.3,sy*16.3,z0-1), Z, 3.02, 20) for sx in (1,-1) for sy in (1,-1)]); s = cut(s, [cyl((sx*16.3,sy*16.3,z0+5.3), Z, 5.3, 20) for sx in (1,-1) for sy in (1,-1)]); return cut(s, [cyl((*q,z0-1), Z, 4.4, 5) for q in ((23,0),(-23,0),(0,23),(0,-23))])
 BLK_S = [(x+dx, RTY+dy) for x in (-17.5,17.5) for dx in (-7.5,7.5) for dy in (-10,10)]                # screws into the rail blocks
 in_slot = lambda x, y: y < 14
-FSY = 2.3                                                       # line of the finger screws
+FSY, FSX = 8.5, (-17.0, 0.0, 17.0, 34.0, 51.0)                   # line of the finger screws, and their holes in the slide. the finger's slot is two spaces long, so two of them are always in it
+FYA, FYB, SWALL = .4, 16.9, 17.2                                # the finger's foot stays on its own side of the middle, so the two feet can pass each other. wall of the slide's slot
+NSY = 1.9                                                       # screw into the nut block
+ZR, ZT = -19.95, .6                                             # roots of the slide's teeth, height of a tooth
+def teeth(x0, x1, z, zb, c, ks=None):
+    """saw outline (x, z) between x0 and x1 : crests at z over c + k pitches, valleys ZT lower, down to zb. crests and valleys are 0.19 flat. ks : first and last crest, flat at the valley past them"""
+    f = (TP-2*ZT)/4; Q = [(x0,zb),(x1,zb)]; k1 = math.floor((x1-c)/TP); k0 = math.ceil((x0-c)/TP); up = []
+    for k in (range(ks[0], ks[1]+1) if ks else range(k0-1, k1+2)):
+        q = c+k*TP; up += [(q-f-ZT,z-ZT),(q-f,z),(q+f,z),(q+f+ZT,z-ZT)]
+    up = np.array(up); g = lambda x: float(np.interp(x, up[:,0], up[:,1])); mid = [tuple(p) for p in up if x0+.05 < p[0] < x1-.05]; return poly(Q+[(x1,g(x1))]+mid[::-1]+[(x0,g(x0))])
 def polyr(Q, R):
     """straight outline with some corners rounded. R : corner number -> radius"""
     Q = [np.array(q, float) for q in Q]; n = len(Q); E = []
@@ -62,14 +72,21 @@ def polyr(Q, R):
         S.append(('l', tuple(q), tuple(E[(i+1) % n][0])))
     return S
 def slide_a():
-    """slide plate of jaw A at its middle position. finger holes every 12 mm, the finger's foot sits against the Y = 14 wall"""
-    z0, z1 = ZPL; p = slab((0,0,z0), Z, X, polyr([(-31,5.2),(10.6,5.2),(10.6,-4.6),(65,-4.6),(67,-2.6),(67,18),(65,20),(36,20),(36,31.2),(34,33.2),(-29,33.2),(-31,31.2)], {1: 1.65, 7: 4.1}), z1-z0); p = cut(p, bx(-40, 80, -6, 14, z0-1, z0+7)); p = cut(p, bx(12.95, 28.05, -9, 6.0, z1-1, z1+2, 1.65))
-    p = cut(p, [cyl((x,y,z0-1), Z, 1.65, 20) for x, y in BLK_S]); p = cut(p, [cyl((x,y,z0-1), Z, 3.0, 8.5) for x, y in BLK_S if not in_slot(x, y)]); p = cut(p, [turn((x,y,z0+6.99), Z, [(0,0),(2.9,0),(1.64,1.26),(0,1.26)]) for x, y in BLK_S if in_slot(x, y)])
-    p = cut(p, [cyl((1.5+12*k,FSY,z0), Z, 2.1, 20) for k in range(2,5)]); return cut(p, cyl((19.5,-.6,z0), Z, 1.65, 20), turn((19.5,-.6,z0+6.99), Z, [(0,0),(2.95,0),(1.64,1.31),(0,1.31)]))
+    """slide plate of jaw A at its middle position. teeth across the slot's ceiling, a clear channel over them for the screws, five threads for the finger"""
+    z0, z1 = ZPL; p = slab((0,0,z0), Z, X, polyr([(-31,2.2),(10.6,2.2),(10.6,-1.6),(68,-1.6),(70,.4),(70,14),(66,20),(36,20),(36,31.2),(34,33.2),(-29,33.2),(-31,31.2)], {1: 1.65, 7: 4.1}), z1-z0)
+    p = cut(p, slab((0,SWALL,0), mY, X, teeth(-40, 80, ZR, z0-1, FC()), SWALL+6)); p = cut(p, bx(-41, 81, 5.4, 11.6, z0-2, ZR+.05), bx(-42, 82, -7, .15, z0-3, ZR+.25)); p = cut(p, bx(12.95, 28.05, -9, 5.6, z1-1, z1+2, 1.65), bx(-41, 9.2, -5, 4.9, z1-1.15, z1+2, 1.65))      # seat for this jaw's nut, and a step so the other jaw's nut can pass
+    p = cut(p, [cyl((x,y,z0-1), Z, 1.65, 20) for x, y in BLK_S]); p = cut(p, [cyl((x,y,z0-1), Z, 3.0, 8.5) for x, y in BLK_S if not in_slot(x, y)]); p = cut(p, [turn((x,y,ZR+.04), Z, [(0,0),(2.9,0),(1.64,1.26),(0,1.26)]) for x, y in BLK_S if in_slot(x, y)])
+    p = cut(p, [cyl((x,FSY,z0), Z, 2.1, 20) for x in FSX]); p = cut(p, cyl((19.5,NSY,z0-1), Z, 3.05, ZR+.05-z0+1)); return cut(p, cyl((19.5,NSY,z0), Z, 1.65, 20), turn((19.5,NSY,ZR+.04), Z, [(0,0),(2.95,0),(1.64,1.31),(0,1.31)]))
 def finger_a(c):
-    z0 = ZPL[0]; f = bx(c-26, c+16, -4.2, 13.8, z0, z0+6.9, 1.5); leg = slab((c+3,0,0), X, Y, [('l',(-14,z0),(-14,PADZ)),('a',(-14,PADZ),(14,PADZ),(0,PADZ),True),('l',(14,PADZ),(14,z0)),('l',(14,z0),(-14,z0))], 13); leg = common(leg, slab((0,0,PADZ-20), Z, X, poly([(c+2,-14.5),(c+11.5,-14.5),(c+16,-10),(c+16,10),(c+11.5,14.5),(c+2,14.5)]), 130)); f = cut(f, slab((0,0,z0-1), Z, X, poly([(c+17,8.9),(c+17,15.5),(c+10.4,15.5)]), 9)); f = fuse(f, leg)      # the leg's 45 degree corner carried on through the foot, 0.1 back : that corner sets how far across the parked gripper is
-    f = cut(f, cyl((c+2,0,PADZ), X, 5.02, 30)); f = cut(f, cyl((c+2,0,PADZ), X, 12.4, 5.2), cyl((c+13.6,0,PADZ), X, 8.2, 10)); f = cut(f, [cyl((c+d,FSY,z0-1), Z, 2.75, 20) for d in (-18,-6)], [turn((c+d,FSY,z0-.01), Z, [(0,0),(5.2,0),(2.74,2.46),(0,2.46)]) for d in (-18,-6)])
+    """7075. foot with teeth on top and one long slot, leg down to the pad. above the slides' underside the leg is cut back to its own half"""
+    z0 = ZPL[0]; a, b = c-42.4, c+17; f = slab((0,FYB,0), mY, X, teeth(a, b, ZR-.05, z0, c, (-26, 9)), FYB-FYA); f = cut(f, bx(a-1, b+1, 15.0, FYB+1, ZR-ZT-.25, ZR+3))      # no teeth beside the slot's wall, the cutter for the slide's teeth can't get into that corner
+    f = cut(f, obz(c-36, c-2, FSY, z0-1, z0+9, 2.75)); f = cut(f, obz(c-36, c-2, FSY, z0-1, z0+3.6, 4.6))
+    leg = slab((c+3,0,0), X, Y, [('l',(-14,z0+2.2),(-14,PADZ)),('a',(-14,PADZ),(14,PADZ),(0,PADZ),True),('l',(14,PADZ),(14,z0+2.2)),('l',(14,z0+2.2),(-14,z0+2.2))], 15); leg = common(leg, slab((0,0,PADZ-20), Z, X, poly([(c+2,-14.5),(c+11.5,-14.5),(c+20,-6),(c+20,15),(c+2,15)]), 130)); leg = cut(leg, bx(c, c+20, -20, FYA+.1, z0-.6, z0+9)); f = cut(fuse(f, leg), slab((0,0,PADZ-20), Z, X, poly([(c+16,-20),(c+20,-20),(c+20,19),(c+7,19),(c+16,10)]), 130))      # the end and its 45 degree corner, foot and leg in one cut : the corner sets how far across the parked gripper is
+    f = cut(f, cyl((c+2,0,PADZ), X, 5.02, 30)); f = cut(f, cyl((c+2,0,PADZ), X, 12.4, 5.2), cyl((c+13.6,0,PADZ), X, 8.2, 10))
     return cut(f, cyl((c+10.4,0,PADZ-16), Z, 1.65, 12))                                  # M4, tap drill
+def obz(xa, xb, y, z0, z1, r):
+    """round-ended slot along X"""
+    return slab((0,0,z0), Z, X, [('l',(xa,y-r),(xb,y-r)),('a',(xb,y-r),(xb,y+r),(xb,y),True),('l',(xb,y+r),(xa,y+r)),('a',(xa,y+r),(xa,y-r),(xa,y),True)], z1-z0)
 def pad_a(c):
     h = turn((c,0,PADZ), X, [(0,0),(11.9,0),(12.4,.5),(12.4,3),(4.98,3),(4.98,13.2),(4.5,13.6),(0,13.6)]); h = cut(h, [bx(c-1, c+.8, -20, 20, PADZ+z-.6, PADZ+z+.6) for z in range(-9, 10, 3)]); h = cut(h, [turn((c+10.4,0,PADZ+q*5.0), (0,0,-q), [(0,0),(1.5,0),(.3,1.04),(0,1.04)]) for q in (1,-1)]); return cut(h, cyl((c+6,0,PADZ), X, 1.65, 10))      # M4, tap drill
 def half(s):
@@ -77,8 +94,9 @@ def half(s):
     q = np.array([-1.0,-1.0,1.0]); return Sol(s.V*q, s.T, s.F, [(Surf(u.k, Frame(u.f.o*q, u.f.z*q, u.f.x*q), u.R, u.r, u.a), k) for u, k in s.S])
 def spring(x, y, z0, z1, R=3.0, d=1.1, turns=4.5):
     m = int(turns*14); return tube_(np.array([(x+R*math.cos(TAU*turns*k/m), y+R*math.sin(TAU*turns*k/m), z0+d/2+(z1-z0-d)*k/m) for k in range(m+1)]), d, 6)
-def build_g(hole=0):
-    P.clear(); c = FC[hole]; put('gbody', g_body()); put('gcover', g_gcover()); put('gwin', g_window()); put('gshank', g_shank())
+def build_g(n=0):
+    """n : how many teeth in the fingers sit"""
+    P.clear(); c = FC(n); put('gbody', g_body()); put('gcover', g_gcover()); put('gwin', g_window()); put('gshank', g_shank())
     for i, (y, z) in enumerate(GCOV_S): put('gcs%d' % i, screw('button', (-54.6,y,z), X, 2.5, 8, 4.5, 1.3, 1.5, .8))
     for i, (x, z) in enumerate(COV_S): put('gws%d' % i, screw('flat', (x,-32.05,z), Y, 2.5, 9, 5.0, 0, 1.5, .9))
     z0 = GX['top']+GAP_F
@@ -103,12 +121,12 @@ def build_g(hole=0):
         o = {}; zb = -13.0
         for i, x in enumerate((-17.5, 17.5)): b = bx(x-17.35, x+17.35, RTY-13.5, RTY+13.5, zb, -3.0, 1.0); b = cut(b, bx(x-20, x+20, RTY-6.6, RTY+6.6, -8.6, 0)); o['blk%d' % i] = cut(b, [cyl((x+dx,RTY+dy,zb-1), Z, 1.25, 4.6) for dx in (-7.5,7.5) for dy in (-10,10)])
         o['slide'] = slide_a(); n = slab((13.0,0,0), X, Y, poly([(-4.3,zb-1),(4.3,zb-1),(4.3,-1),(8.5,-1),(8.5,13.2),(7.7,14),(-7.7,14),(-8.5,13.2),(-8.5,-1),(-4.3,-1)]), 15.0); n = cut(n, cyl((0,0,ZS), X, 3.1, 60));      # Tr8 x 2, tap drill
-        o['nut'] = cut(n, cyl((19.5,-.6,zb-2), Z, 1.25, 12))
-        o['nsc0'] = screw('flat', (19.5,-.6,ZPL[0]+7.02), Z, 3, 14, 5.8, 0, 2, 1.2)
-        for i, (x, y) in enumerate(BLK_S): o['bsc%d' % i] = screw('flat', (x,y,ZPL[0]+7.03), Z, 3, 10, 5.6, 0, 2, 1.3) if in_slot(x, y) else screw('cap', (x,y,ZPL[0]+7.5), Z, 3, 10, 5.5, 3, 2.5, 1.5)
+        o['nut'] = cut(n, cyl((19.5,NSY,zb-2), Z, 1.25, 12))
+        o['nsc0'] = screw('flat', (19.5,NSY,ZR+.07), Z, 3, 14, 5.8, 0, 2, 1.2)
+        for i, (x, y) in enumerate(BLK_S): o['bsc%d' % i] = screw('flat', (x,y,ZR+.08), Z, 3, 10, 5.6, 0, 2, 1.3) if in_slot(x, y) else screw('cap', (x,y,ZPL[0]+7.5), Z, 3, 10, 5.5, 3, 2.5, 1.5)
         o['fing'] = finger_a(c); o['pad'] = pad_a(c); o['thr'] = turn((c+3.1,0,PADZ), X, [(5.05,0),(12.0,0),(12.0,4.0),(5.05,4.0)]); o['ret'] = turn((c+13.7,0,PADZ), X, [(2.6,0),(8.0,0),(8.0,1.6),(5.0,1.6),(2.6,0.2)]) if False else turn((c+13.7,0,PADZ), X, [(2.2,0),(8.0,0),(8.0,1.8),(4.2,1.8),(2.2,0.4)])
         o['rsc'] = screw('flat', (c+15.5,0,PADZ), mX, 4, 8, 8, 0, 2.5, 1.4); o['plg'] = setscrew((c+10.4,0,PADZ-13.4), Z, 4, 8.2, 2, 2.4)
-        for i, d in enumerate((-18,-6)): o['fsc%d' % i] = screw('flat', (c+d,FSY,ZPL[0]-.02), Z, 5, 12, 10.4, 0, 3, 2)
+        for i, x in enumerate([x for x in FSX if c-36.001 <= x <= c-1.999][-2:]): o['fsc%d' % i] = screw('cap', (x,FSY,ZPL[0]+3.6), Z, 5, 10, 8.5, 3.5, 3, 1.9)      # M5 x 10, low head
         return o
     for k, s in jaw().items(): put('gA'+k, s); put('gB'+k, half(s))
     # battery, protection, electronics

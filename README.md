@@ -6,7 +6,7 @@ Two Kurt DX6 vises that clamp themselves on battery power, a radio gripper that 
 
 **Status: designed and simulated, not built.** No part has been cut, nothing has been wired, and none of the code has run on a real board or a real machine. If you build some of it, please open an issue and say what was wrong.
 
-[Look around in 3D](https://claude.ai/artifact/PVu9YRQqBryYun8jJcrXEu): play back a run, open up the drive and the gripper, turn and section all 36 machined parts.
+[Look around in 3D](https://claude.ai/artifact/PVu9YRQqBryYun8jJcrXEu): play back a run, open up the drive and the gripper, turn and section all 34 machined parts.
 
 ## How it works
 
@@ -27,11 +27,11 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | | | Where it comes from |
 |---|---|---|
 | Part, as drawn | 4 x 6 x 1.5 in blank, 10 lb at most | trays, caps and flip shoe are drawn for this blank |
-| Gripper range | 3.6 to 5.1 in wide, or 2.65 to 4.1 in with the fingers in the inner holes | drawing |
+| Gripper range | 0.1 to 5.1 in wide, in 29 finger positions 1/8 in apart, each good for 1.5 in | drawing |
 | Handling time | about 2.7 minutes a part, without cutting | simulated |
 | Order to clamped | about 6 seconds | simulated |
 | Clamps on one pack | about 1,090 at 15 ft-lb | estimated |
-| Vise drive | 9.1 x 4.5 x 3.5 in, 9.7 lb, with its battery | drawing |
+| Vise drive | 9.6 x 4.5 x 3.5 in, 8.7 lb, with its battery | drawing |
 | Grip | 106 lb a side | calculated |
 | Gripper with its holder | 12.5 in below the gage line, 8.8 lb | drawing |
 | Things to buy | about $2,550, plus metal and the Haas kits | shop prices and estimates, December 2026 |
@@ -41,7 +41,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | Folder | What's in it |
 |---|---|
 | [`docs`](docs) | [Install manual](docs/manual.md), [build list](docs/build-list.md), [parts to make with material and stock](docs/parts-and-stock.md) |
-| [`step`](step) | STEP files of the 36 parts to make, and three assemblies |
+| [`step`](step) | STEP files of the 34 parts to make, and three assemblies |
 | [`gcode`](gcode) | The pick-and-place programs, with macros and without |
 | [`firmware`](firmware) | Arduino programs for the vise drives, the gripper and the relay box, with tests that run on a PC |
 | [`web`](web) | The 3D page |
@@ -56,7 +56,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 ## Not settled yet
 
 - The vise drives stick out 4.5 in past the front of the vises. That is 3 in past the tip of the vise’s hex. Measure from there to the door, and try the [fit gauge](step/fit_gauge/DX6_fit_gauge.stl) on your vises, before you cut the housings.
-- Each drive is 9.1 in wide with its battery. Between the two drives that leaves 5.0 in. Batteries come out at the front.
+- Each drive is 9.6 in wide with its battery and the plug in its end. Between the two drives that leaves 4.5 in. Batteries come out at the front.
 - The joint maker's drawings don't label the hole angles. Check them on the part, along with the 24.3 mm circle on the gripper's joint.
 - The battery shop doesn't list the size of its pack. With its protection board taped on it has to fit 72 x 58 x 46 mm. Measure it before you cut the housing.
 - Nobody knows yet how long the gripper runs on a charge.

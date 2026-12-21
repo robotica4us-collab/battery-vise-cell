@@ -10,17 +10,23 @@ def cyl(R, hole=True, full=None, where=None): return lambda q: q.k == 'cyl' and 
 def hole(*D, where=None): return lambda q: q.k in ('cyl', 'cone') and q.hole and q.full and any(near(2*q.R, d) for d in D) and (where is None or where(q))
 def flat(ax, at, where=None): return lambda q: q.k == 'plane' and abs(q.n[ax]) > .999 and near(q.lo[ax], at) and near(q.hi[ax], at) and (where is None or where(q))
 def any_(*F): return lambda q: any(f(q) for f in F)
+def tooth(z0, z1): return lambda q: q.k == 'plane' and .6 < abs(q.n[0]) < .8 and abs(q.n[1]) < .01 and z0 < q.lo[2] and q.hi[2] < z1      # flanks of the 1/16 in serrations
 DRIVE, JAWS, GRIP, TRAY, FLIP = 'Vise drive', 'Jaws and clamp sensor', 'Gripper', 'Trays', 'Flip station'
 P = [
-dict(k='B1', n='Housing', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', 2.75, 3.625, 9.125), cuts='TBLK', how='Mill', notes=[
+dict(k='B1', n='Housing', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', 4, 3.625, 9.125), cuts='TBLKR', how='Mill', notes=[
+  ('fit', 'The two clamp arms are part of it now, 6.016 in apart inside. That leaves 0.008 in a side on a 6 in vise. Measure yours first.', any_(flat(0, 76.4), flat(0, -76.4)), 'B'),
+  ('cut', 'The arms stand 1.26 in off the back, so the block has to be 4 in thick and {chips}% of it turns into chips. Clear out between them from the back with a big cutter first.', any_(flat(1, -31.5), flat(1, 2.5)), 'B'),
+  ('cut', 'Each arm has a slot for its brass pad, 0.65 in wide and open at the back, and a groove that makes room for the corner of the vise bed. One 1/4 in end mill does both, with 1.3 in of reach.', any_(lambda q: q.k == 'cyl' and abs(q.R-3.2) < .01 and q.lo[1] < -13, flat(1, -13.7)), 'B'),
+  ('fit', 'Put 12 mm steel thread inserts in the two M8 holes. You loosen these screws every time the drive comes off, and bare aluminum threads wear out. Drill for the insert, 8.4 mm, not for the thread.', hole(6.8), 'R'),
   ('cut', 'Both bays, controller and battery, have the same R 0.260 corners. One 1/2 in end mill cuts them, with 2.5 in of reach. The battery bay is 2.12 in deep, the other 2.45 in.', cyl(6.6), 'T'),
   ('cut', 'Only 0.046 in of metal is left between the joint bore and the eight M4 screw holes. The robot joint sets that spacing.', any_(hole(4.4), cyl(30.65)), 'T'),
   ('cut', 'Both O-ring grooves are 0.110 in wide and 0.059 in deep. A 3/32 in end mill fits.', flat(1, 66.75), 'T'),
   ('fit', 'Seal bore 52 mm H8, which is 2.0472 in, +0.0018, -0. Joint bore 61.3 mm. Two 4 mm dowel holes, 34.00 mm each side of center.', any_(cyl(26), cyl(30.65), hole(4.0)), 'B'),
-  ('save', 'It finishes 3.465 in wide. A 3-1/2 in bar would leave only 0.017 in a side. Trim the part to 3.44 in and 3-1/2 bar works.', any_(flat(2, 44), flat(2, -44)), 'F'),
-  ('cut', 'The small wire pocket beside the joint is 1.12 in deep, and the notches into the controller bay are shallower. All have R 0.126 corners, for a 1/4 in end mill.', lambda q: q.k == 'cyl' and abs(q.R-3.2) < .01, 'T'),
+  ('cut', 'The small wire pocket beside the joint is 1.12 in deep, and the notches into the controller bay are shallower. All have R 0.126 corners, for a 1/4 in end mill.', lambda q: q.k == 'cyl' and abs(q.R-3.2) < .01 and q.lo[1] > 30, 'T'),
   ('fit', 'Seat for an Amass XT60E-M plug, 0.65 x 0.34 in, with two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill.', any_(cyl(1.5), hole(2.05)), 'T'),
-  ('cut', 'A 10.2 mm hole goes in 3.57 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay. Tap only the outer wall, M12 x 1.5, for a plug.', any_(hole(10.5, where=lambda q: q.c[0] > 80), hole(10.2)), 'L')]),
+  ('cut', 'A 10.2 mm hole goes in 3.57 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay.', hole(10.2), 'L'),
+  ('fit', 'Tap the outer wall 3/8 NPT for the plug. The wall is only 0.256 in thick, so stop the tap about two turns short. The plug has to get tight with its end flush inside. Any deeper and it touches the battery.', hole(14.68), 'L'),
+  ('save', 'It finishes 3.465 in wide. A 3-1/2 in bar would leave only 0.017 in a side. Trim the part to 3.44 in and 3-1/2 bar works.', any_(flat(2, 44), flat(2, -44)), 'F')]),
 dict(k='B2', n='Cover', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', 2, 3.625, 6), cuts='TB', how='Mill', notes=[
   ('cut', 'The plug pocket beside the can is 1.59 in deep with R 0.157 corners, and the two wire pockets are 1.57 in with R 0.126. A 1/4 in end mill does all three, at 6.4 diameters of reach.', any_(cyl(4.0), cyl(3.2)), 'B'),
   ('cut', '{chips}% of the block turns into chips and the flange ends up 0.315 in thick. Rough both sides before you finish the sealing face.', flat(1, 68.25), 'B'),
@@ -32,13 +38,6 @@ dict(k='B3', n='Hub', g=DRIVE, q=2, mat=SS.replace(' stainless', ' stainless'), 
   ('fit', 'Hex 19.25 mm across the flats, for the 3/4 in vise screw.', lambda q: q.k == 'plane' and abs(q.n[1]) < .01 and hypot(q.c[0], q.c[2]) < 11, 'T'),
   ('fit', 'The outside runs in a shaft seal: 40 mm h11, which is 1.5748 in, +0, -0.0063. Polish it with no tool spiral.', cyl(20.0, hole=False), 'F'),
   ('fit', 'Three 4 mm dowel holes carry the torque. Ream them.', hole(4.0), 'B')]),
-dict(k='B4', n='Clamp arm, left', g=DRIVE, q=2, mat=PH, up='-X', right='+Z', stock=('bar', 1.5, 1.75, 2.375), cuts='TFR', how='Mill', notes=[
-  ('fit', 'Drawn for a vise screw 1.448 in above the bottom of the vise. The inside face clears the vise by 0.008 in.', flat(0, 76.4), 'T'),
-  ('cut', 'The pocket for the swivel pad leaves a 0.074 in wall.', hole(16.6), 'T'),
-  ('save', 'It finishes 1.496 in on one side. Take 0.03 in off and it comes out of 1-1/2 in square bar.', flat(0, 102), 'B')]),
-dict(k='B5', n='Clamp arm, right', g=DRIVE, q=2, mat=PH, up='+X', right='+Z', stock=('bar', 1.5, 1.75, 2.375), cuts='TKR', how='Mill', notes=[
-  ('fit', 'Mirror of the left arm.', flat(0, -76.4), 'T'),
-  ('save', 'Same trim as the left arm: 0.03 in off, and 1-1/2 in square bar works.', flat(0, -102), 'B')]),
 dict(k='B6', n='Clip holder', g=DRIVE, q=1, mat=AL, up='-Y', right='+X', stock=('round', 2.5, 1.5), keep='outside', cuts='TRLK', how='Lathe, then mill', notes=[
   ('fit', 'Only for charging from a robot. Measure your power clip first: 37 mm for its outside is a guess.', cyl(18.8), 'T'),
   ('cut', 'The two M4 set screws sit a quarter turn apart, so each one is its own setup.', hole(3.3), 'K')]),
@@ -71,14 +70,20 @@ dict(k='G4', n='Shank', g=GRIP, q=1, mat=PH, up='+Z', right='-X', stock=('round'
   ('fit', '3/4 in shank, +0, -0.0005, like an end mill.', cyl(9.525, hole=False), 'F'),
   ('cut', 'Cut the flat last. Mark it in the machine with M19 first, so the jaws open left and right.', flat(1, 7.3), 'F'),
   ('cut', 'The four spring pockets have flat bottoms, 0.346 in across and 0.157 in deep.', hole(8.8), 'B')]),
-dict(k='G5', n='Slide', g=GRIP, q=2, mat=AL, up='-Z', right='-X', stock=('bar', .625, 1.75, 4), cuts='TB', how='Mill', notes=[
-  ('cut', 'Three of the countersinks come within about 0.02 in of the edge.', lambda q: q.k == 'cone' and near(q.c[1], 8.5, .3) and q.c[0] < 12, 'T'),
-  ('fit', 'The nut block pushes on both ends of the shallow pocket. It’s drawn 15.1 mm long for a 15.0 mm block.', any_(flat(0, 12.95), flat(0, 28.05)), 'B'),
-  ('save', 'It finishes 1.488 in wide. Trim it to 1.47 in and 1-1/2 in bar works.', any_(flat(1, -4.6), flat(1, 33.2)), 'F')]),
-dict(k='G6', n='Finger', g=GRIP, q=2, mat=AS, up='-Y', right='+Z', stock=('bar', 1.25, 1.75, 4.25), cuts='TFKL', how='Mill', notes=[
+dict(k='G5', n='Slide', g=GRIP, q=2, mat=AL, up='-Z', right='-X', stock=('bar', .625, 1.5, 4.125), cuts='TB', how='Mill', notes=[
+  ('cut', 'Teeth 1/16 in apart, 90 degrees, 0.024 in deep, like a lathe’s top jaws. A 90 degree V cutter with a 0.007 in flat makes one groove a pass and runs out over the open side. What it can’t reach in the last 1/16 in beside the wall can stay. The finger has no teeth there.', tooth(-20.6, -19.9), 'T'),
+  ('fit', 'Cut the teeth of both slides from the same zero, with a groove 2.185 in from the middle of the eight block screws. Then both fingers sit the same distance from center.', tooth(-20.6, -19.9), 'T'),
+  ('fit', 'Engrave 29 lines 1/16 in apart on the strip beside the slot, 0 to 28, the first one 1.437 in from the same middle. The line on the finger points at them.', lambda q: q.k == 'plane' and abs(q.c[2]+27) < .01, 'T'),
+  ('cut', 'Three of the countersinks come within about 0.02 in of an edge or the teeth.', lambda q: q.k == 'cone', 'T'),
+  ('fit', 'The nut block pushes on both ends of the shallow pocket. It’s drawn 15.1 mm long for a 15.0 mm block.', any_(flat(0, 12.95), flat(0, 28.05)), 'B')]),
+dict(k='G6', n='Finger', g=GRIP, q=2, mat=AS, up='-Y', right='+Z', stock=('bar', 1.25, 2.5, 4.25), cuts='TFKLR', how='Mill', notes=[
+  ('cut', 'Teeth on top of the foot, 1/16 in apart and 90 degrees, to match the slide. They stop 0.075 in short of the edge that goes against the slide’s wall.', tooth(-20.7, -19.9), 'R'),
+  ('fit', 'Cut both fingers from the same zero, so the pads come out the same distance from the teeth. Engrave one line across the edge of the foot, in the middle of the slot.', tooth(-20.7, -19.9), 'R'),
+  ('cut', 'The slot is 5.5 mm wide, with a 9.2 mm step 3.6 mm deep for low M5 heads. Its outer end comes within 0.016 in of the leg, so use a cutter with a long neck.', any_(cyl(2.75), cyl(4.6)), 'L'),
+  ('fit', 'Leave a 1/16 in radius where the leg meets the foot. That is where the finger works hardest, about 17,000 psi by hand calculation.', lambda q: q.k == 'plane' and abs(q.n[0]) > .99 and abs(q.c[0]-58.5) < .01, 'K'),
   ('cut', 'Three bores share one line: 24.8 mm from one side, 10.04 and 16.4 mm from the other.', any_(hole(24.8), hole(10.04), hole(16.4)), 'K'),
   ('cut', 'The wall round the big bore is 0.063 in.', hole(24.8), 'K'),
-  ('fit', 'Run the 45 degree corner all the way up through the foot. With the jaws parked it is what keeps the gripper under the tool changer’s 5 in.', lambda q: q.k == 'plane' and abs(q.lo[0]+q.hi[1]-81.4) < .12 and q.hi[2] > -26, 'T')]),
+  ('fit', 'Run the 45 degree corner all the way up through the foot. With the jaws parked it is what keeps the gripper under the tool changer’s 5 in.', lambda q: q.k == 'plane' and q.n[0] > .6 and q.n[1] > .6, 'T')]),
 dict(k='G7', n='Pad', g=GRIP, q=2, mat=PH, up='-X', right='+Y', stock=('round', 1, .75), cuts='TFK', how='Lathe, then mill', notes=[
   ('cut', 'Seven grooves, 0.047 in wide and 0.031 in deep. Use a 3/64 in end mill or a slitting saw.', lambda q: q.k == 'plane' and q.lo[0] > 55.6 and q.hi[0] < 56.5 and q.hi[0] > 56.2, 'T'),
   ('save', '1/16 in wide grooves would do the same job.', lambda q: q.k == 'plane' and q.lo[0] > 55.6 and q.hi[0] < 56.5 and q.hi[0] > 56.2, 'T'),
