@@ -1,6 +1,6 @@
 # Parts to make
 
-37 parts, 125 pieces. Smallest stock that cleans up, the next standard size up from the finished part. Add what your jaws need.
+36 parts, 123 pieces. Smallest stock that cleans up, the next standard size up from the finished part. Add what your jaws need.
 
 Sizes are in inches. The drawings are in millimeters, in [`step`](../step).
 
@@ -10,14 +10,13 @@ Two sets, one for each vise.
 
 | No. | Part | Make | Material | Min stock | Finished | How |
 |---|---|---:|---|---|---|---|
-| B1 | Housing | 2 | 6061-T6 aluminum | 2-3/4 x 3-5/8 x 8-1/4 in | 8.031 x 3.465 x 2.667 in | Mill, from the top, bottom, back |
+| B1 | Housing | 2 | 6061-T6 aluminum | 2-3/4 x 3-5/8 x 11-3/8 in | 11.161 x 3.465 x 2.667 in | Mill, from the top, bottom, left, back |
 | B2 | Cover | 2 | 6061-T6 aluminum | 2 x 3-5/8 x 8-1/4 in | 8.031 x 3.465 x 1.811 in | Mill, from the top, bottom |
 | B3 | Hub | 2 | 17-4 PH stainless | 1-5/8 in round x 1-3/4 in | 1.575 in round x 1.614 in | Lathe, then mill, from the top, bottom |
 | B4 | Clamp arm, left | 2 | 4140 prehard steel | 1-1/2 x 1-3/4 x 2-3/8 in | 2.251 x 1.358 x 1.496 in | Mill, from the top, front, right |
 | B5 | Clamp arm, right | 2 | 4140 prehard steel | 1-1/2 x 1-3/4 x 2-3/8 in | 2.251 x 1.358 x 1.496 in | Mill, from the top, back, right |
 | B6 | Clip holder | 1 | 6061-T6 aluminum | 2-1/2 in round x 1-1/2 in | 2.185 x 2.480 x 1.319 in | Lathe, then mill, from the top, right, left, back |
-| B7 | Battery box | 2 | 6061-T6 aluminum | 2-1/4 x 3-5/8 x 4-5/8 in | 4.469 x 3.465 x 2.205 in | Mill, from the top, bottom, back |
-| B8 | Battery door | 2 | 6061-T6 aluminum | 1/4 in sheet, 3-5/8 x 4-5/8 in | 4.469 x 3.465 x 0.250 in | Mill, from the top |
+| B7 | Battery cover | 2 | 6061-T6 aluminum | 3/4 x 3-5/8 x 3-1/4 in | 3.110 x 3.465 x 0.699 in | Mill, from the top, bottom |
 
 ## Jaws and clamp sensor
 
@@ -82,11 +81,14 @@ The same notes light up the faces they talk about on the [web page](../web).
 
 **B1 Housing**
 
-- Takes care: Both bays are 2.45 in deep. The corners are R 0.260, so a 1/2 in end mill fits, with 2.5 in of reach.
+- Takes care: The two bays beside the joint are 2.45 in deep. The corners are R 0.260, so a 1/2 in end mill fits, with 2.5 in of reach.
 - Takes care: Only 0.046 in of metal is left between the joint bore and the eight M4 screw holes. The robot joint sets that spacing.
-- Takes care: The O-ring groove is 0.110 in wide and 0.059 in deep. A 3/32 in end mill fits.
+- Takes care: Both O-ring grooves are 0.110 in wide and 0.059 in deep. A 3/32 in end mill fits.
+- Takes care: The battery’s room is 2.43 in deep with R 0.197 corners. A 3/8 in end mill with 2.5 in of reach does it.
+- Takes care: The 9 V pocket and the top edge of the battery bay have R 0.126 corners, for a 1/4 in end mill. The pocket is 1.7 in deep.
+- Takes care: A 10.2 mm hole drilled from the battery end, 3.7 in deep, takes the wires through to the controller. Tap only the outer wall, M12 x 1.5, for a plug.
 - Has to fit: Seal bore 52 mm H8, which is 2.0472 in, +0.0018, -0. Joint bore 61.3 mm. Two 4 mm dowel holes, 34.00 mm each side of center.
-- Has to fit: The battery end is square, so the battery box sits flush. A slot with round ends, 0.55 x 1.46 in, goes through to the box, and four M4 holes hold it.
+- Has to fit: Seat for an Amass XT60E-M plug, 0.65 x 0.34 in, with two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill.
 - Could be easier: It finishes 3.465 in wide. A 3-1/2 in bar would leave only 0.017 in a side. Trim the part to 3.44 in and 3-1/2 bar works.
 
 **B2 Cover**
@@ -94,7 +96,7 @@ The same notes light up the faces they talk about on the [web page](../web).
 - Takes care: The two side pods are 1.6 in deep with R 0.157 corners. A 5/16 in end mill only just fits. A 1/4 in one turns them better, at 6.4 diameters of reach.
 - Takes care: 84% of the block turns into chips and the flange ends up 0.315 in thick. Rough both sides before you finish the sealing face.
 - Has to fit: Can bore 77.2 mm, 1.65 in deep. The sealing face has to be flat.
-- Has to fit: Square on the battery end, like the housing, so the battery box sits flush against both.
+- Has to fit: The battery end is square with a small 0.08 in corner. It stops 0.02 in short of the battery cover, so each cover comes off alone.
 - Could be easier: Where the pods meet the round can outside, the corners are drawn sharp. Leave your cutter’s radius.
 
 **B3 Hub**
@@ -120,19 +122,11 @@ The same notes light up the faces they talk about on the [web page](../web).
 - Takes care: The two M4 set screws sit a quarter turn apart, so each one is its own setup.
 - Has to fit: Only for charging from a robot. Measure your power clip first: 37 mm for its outside is a guess.
 
-**B7 Battery box**
+**B7 Battery cover**
 
-- Takes care: The bay is 1.97 in deep with R 0.236 corners. A 3/8 in end mill with 2 in of reach does it.
-- Takes care: The four M4 holes are countersunk into the bay floor, so the pack slides over the screw heads.
-- Has to fit: The door face seals. The O-ring groove is 0.110 in wide and 0.059 in deep, 0.118 in outside the bay. Keep the face flat.
-- Has to fit: Cut-out for an Amass XT60E-M plug, 0.65 x 0.34 in, with two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill.
-- Has to fit: The inside face seals on the housing with a 32 x 2 mm O-ring round the slot. Groove 0.110 in wide, 0.059 in deep.
-- Could be easier: The M3 hole for the 9 V clip goes through the 0.236 in back wall from outside. Put thread sealant on the screw.
-
-**B8 Battery door**
-
-- Has to fit: Six M4 clearance holes, counterbored 0.295 in across and 0.173 in deep. Drill them from the same layout as the tapped holes in the box.
-- Could be easier: A 1/4 in plate as it comes: only the outline, the holes and a small chamfer round the outside.
+- Takes care: The pocket is 0.54 in deep with R 0.126 corners. A 1/4 in end mill fits.
+- Has to fit: The back face seals on the O-ring in the housing. Keep it flat.
+- Has to fit: Six M4 clearance holes, counterbored 0.295 in across and 0.173 in deep. Drill them from the same layout as the tapped holes in the housing.
 
 **S1 Moving jaw with sensor**
 

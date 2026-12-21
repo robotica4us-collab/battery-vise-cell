@@ -3,7 +3,7 @@ import itertools, sys
 from model2 import *
 import solidkit, clash_fns as cf
 P, K = {'drive': make_b, 'gripper': make_g}[sys.argv[1]](); S = {k: (v if isinstance(v, Sol) else v.weld()) for k, v in P.items()}; t = time.time(); n = 0; hits = []; box = {k: s.box() for k, s in S.items()}
-SCREWS = ('gcs','gws','gsh','gms','grs','gweld','gAnsc','gBnsc','gAbsc','gBbsc','gAfsc','gBfsc','gArsc','gBrsc','gAplg','gBplg','as','ls','js','hs','jn','jr','ws','es','ps','ss','cs','pn','clamp','height','hset','vsups','vjb','scs','ds','xs','ks')
+SCREWS = ('gcs','gws','gsh','gms','grs','gweld','gAnsc','gBnsc','gAbsc','gBbsc','gAfsc','gBfsc','gArsc','gBrsc','gAplg','gBplg','as','ls','js','hs','jn','jr','ws','es','ps','ss','cs','pn','clamp','height','hset','vsups','vjb','scs','ds','ks','bplug')
 for a, b in itertools.combinations(S, 2):
     la, ha = box[a]; lb, hb = box[b]
     if (la >= hb-1e-4).any() or (lb >= ha-1e-4).any() or {a[:4], b[:4]} == {'core','coil'}: continue

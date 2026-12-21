@@ -19,14 +19,14 @@ J34 = [pol(34,22.5+45*k) for k in range(8)]                     # 8 x M4 on 68
 D34 = [(34,0),(-34,0)]                                          # two of the joint's four dowel holes
 H25 = [pol(12.5,60*k) for k in range(6)]; H24 = [pol(12,30+120*k) for k in range(3)]   # output : 6 x M4 on 25, 3 dowels on 24. screws sit at the hex corners, so their holes are also the corner relief
 def oring_path(d): return rrect(-91-d, -40.5-d, 91+d, 40.5+d, 10+d)
-# ---- battery box on the +X end (rev B4). The pack, its plug and the 9 V backup sit in a sealed bay behind a side door
-XB0, XQ0, XB1, DT = BX, BX+6.0, BX+56.0, 6.35                    # box inner face (on the housing), bay floor, door face, door thickness (1/4 in plate)
-YB0, YB1, YQ0, YQ1, YP = BY0, 114.0, 6.5, 108.0, 36.0           # box back and front, bay back and front, where the pack's room starts
-ZQ, RQ, GO = 30.0, 6.0, 3.0                                     # bay half height, bay corners seen from the door, door groove centre outside the bay
-SOCK = (31.3, 0.0)                                              # XT60E-M on the bay floor (y, z), long side up and down, screws 20.4 apart
-SLOT = (SOCK[0]-7.0, SOCK[0]+7.0, -16.0, 21.0)                  # pass-through in the housing end wall : y0, y1, z0, z1
-DS = [(y, s*38.5) for y in (12.0, 57.0, 102.0) for s in (1,-1)] # 6 x M4 door screws (y, z)
-XS = [(y, s*22.0) for y in (50.0, 64.0) for s in (1,-1)]        # 4 x M4 flat head, box to housing, from inside the bay
+# ---- battery bay in the +X end of the housing (rev B5). Pack, plug and 9 V cell all face the front, behind their own cover
+XQ0, XP0, XQ1, XH1 = 109.0, 128.0, 175.0, 181.5                 # bay left edge, where the pack's room starts, bay right edge, end of the housing
+YQ0, ZQ, RQ, RP, GO = 6.5, 30.0, 3.2, 5.0, 3.0                  # bay floor, half height, corners at the front and down in the pack's room, groove center outside the bay
+YL, YC0, YCF = 44.0, 82.0, 86.0                                 # ledge the plug stands on, inside and outside of the battery cover's front wall
+SOCK = (118.5, 14.5)                                            # XT60E-M on the ledge (x, z), long side up and down, screws 20.4 apart
+PASS = (28.5, 14.5)                                             # wire hole through to the controller's side (y, z), drilled from the end
+N9 = (109.3, 136.0, 24.9, -28.9, -1.0)                          # pocket for the 9 V cell : x, x, floor y, z, z
+DS = [(x, s*38.5) for x in (108.5, 142.0, 175.5) for s in (1,-1)]   # 6 x M4, battery cover (x, z)
 def rr4(x0, y0, x1, y1, ra, rb, rc, rd):
     """rounded rectangle with its own radius at each corner, counter-clockwise from (x0, y0). 0 = sharp"""
     S = [('l', (x0+ra, y0), (x1-rb, y0))]
@@ -38,10 +38,13 @@ def rr4(x0, y0, x1, y1, ra, rb, rc, rd):
     S.append(('l', (x0, y1-rd), (x0, y0+ra)))
     if ra: S.append(('a', (x0, y0+ra), (x0+ra, y0), (x0+ra, y0+ra), True))
     return S
-OUTLINE = rr4(-BX, -BZ, BX, BZ, 6, 0, 0, 6)                     # housing and cover seen from the front : square on the battery side, where the box sits
+OUTLINE = rr4(-BX, -BZ, BX, BZ, 6, 2, 2, 6)                      # main cover seen from the front
+HOUSE = rr4(-BX, -BZ, XH1, BZ, 6, 6, 6, 6)                      # housing
+BCOV = rr4(BX+.5, -BZ, XH1, BZ, 2, 6, 6, 2)                     # battery cover, 0.5 mm beside the main one
+def bay_path(d): return rrect(XQ0-GO-d, -ZQ-GO-d, XQ1+GO+d, ZQ+GO+d, RQ+GO+d)
 def housing_b():
-    """one 6061 block, two setups : front (bays, joint seat, O-ring) and back (hub cavity, seal bore, screws)"""
-    b = slab((0,BY1,0), mY, X, OUTLINE, BY1-BY0, (), 0, 1.0)
+    """one 6061 block : front (three bays, joint seat, both O-ring grooves), back (hub cavity, seal bore, screws), one hole from the battery end, one from the top"""
+    b = slab((0,BY1,0), mY, X, HOUSE, BY1-BY0, (), 0, 1.0)
     # back
     b = cut(b, bx(-74, 74, BY0-5, REL, -60, 60)); b = cut(b, cyl((0,-5,0), Y, 38.0, 41.5)); b = cut(b, bx(-7, 7, -5, 14, -60, -30))
     b = cut(b, turn((0,36,0), Y, [(0,0),(26,0),(26,9.0),(22,9.0),(22,12),(0,12)]))
@@ -51,32 +54,27 @@ def housing_b():
     b = cut(b, bxy(44, 88, 6, BY1+5, -37, 37, 6.6), bxy(-88, -44, 6, BY1+5, -37, 37, 6.6)); b = cut(b, bxy(39.0, 48, 58, BY1+5, -8, 8, 3.2), bxy(-48, -39.0, 58, BY1+5, -7, 5, 3.2))
     b = cut(b, cut(slab((0,BY1+3,0), mY, X, oring_path(1.4), 4.5), slab((0,BY1+4,0), mY, X, oring_path(-1.4), 6.5)))
     b = cut(b, [cyl((x,BY1-11,z), Y, 1.65, 15) for x, z in CS_B])
-    # battery side : one slot through the end wall for the plug and the 9 V leads, four M4 for the box
-    b = cut(b, bxx(BX-16, BX+1, SLOT[0], SLOT[1], SLOT[2], SLOT[3], 6.9)); return cut(b, [cyl((BX-10,y,z), X, 1.65, 11) for y, z in XS])
+    # battery bay : opening, the pack's room, the 9 V pocket, the plug's seat
+    b = cut(b, bxy(XQ0, XQ1, YL, BY1+5, -ZQ, ZQ, RQ)); b = cut(b, bxy(XP0, XQ1-.3, YQ0, YL+1, -ZQ+.3, ZQ-.3, RP)); b = cut(b, bxy(N9[0], N9[1], N9[2], YL+1, N9[3], N9[4], RQ))
+    x0, z0 = SOCK; b = cut(b, bxy(x0-4.1, x0+4.1, 23.0, YL-7, z0-8.0, z0+8.0, 4.0)); b = cut(b, bxy(x0-4.3, x0+4.3, YL-7.5, YL+1, z0-8.2, z0+8.2, 1.5))
+    b = cut(b, [cyl((x0,YL-8,z0+s*10.2), Y, 1.025, 9) for s in (1,-1)]); b = cut(b, cyl((111.3,PASS[0],z0), Y, 1.75, YL+1-PASS[0]))        # M2.5 for the plug, hole for the 9 V leads
+    b = cut(b, cyl((80.0,*PASS), X, 5.1, 70.0)); b = cut(b, cyl((160.0,*PASS), X, 5.25, XH1+1-160.0))                                                      # wire hole, M12 x 1.5 where it leaves the housing
+    b = cut(b, cut(slab((0,BY1+3,0), mY, X, bay_path(1.4), 4.5), slab((0,BY1+4,0), mY, X, bay_path(-1.4), 6.5)))
+    return cut(b, [cyl((x,BY1-10,z), Y, 1.65, 11) for x, z in DS])
 def cover_b():
     c = slab((0,YF,0), mY, X, OUTLINE, FL, (), 1.0, 0); c = fuse(c, turn((0,BY1+2,0), Y, [(0,0),(R_CAN,0),(R_CAN,42),(R_CAN-2,44),(0,44)])); c = fuse(c, bxy(20, 58.5, BY1+3, YE-2.2, -16.5, 16.5, 5), bxy(-48.5, -20, BY1+3, YE-2.2, -9, 9, 4))
     c = cut(c, cyl((0,BY1-2,0), Y, R_BORE, 44.0)); c = cut(c, bxy(18, 55, BY1-3, YE-5.5, -13, 13, 4), bxy(-45, -18, BY1-3, YE-5.5, -7.2, 5.5, 4)); c = cut(c, bxy(46, 87, BY1-4, BY1+4, -33, 33, 6))
     c = cut(c, cyl((PXB,BY1-5,PZB), Y, 14.1, 30), [cyl((x,BY1-5,z), Y, 6.0, 30) for x, z in (BTNB, VENTB)])
     c = cut(c, [cyl((x,BY1-5,z), Y, 2.2, 30) for x, z in CS_B]); return cut(c, [turn((x,YF+.01,z), mY, [(0,0),(4.4,0),(2.19,2.21),(0,2.21)]) for x, z in CS_B])
-def box_b():
-    """6061 block. Bay, door groove and door screws from the door side ; plug cut-out, its screws, the lead hole, the seal groove and the box screws from the inside face"""
-    b = slab((XB0,0,0), X, Y, rr4(YB0, -BZ, YB1, BZ, 1, 6, 6, 1), XB1-XB0, (), 0, .8)
-    b = cut(b, bxx(XQ0, XB1+1, YQ0, YQ1, -ZQ, ZQ, RQ))                                                     # the bay
-    o, i = GO+1.4, GO-1.4; b = cut(b, cut(bxx(XB1-1.5, XB1+1, YQ0-o, YQ1+o, -ZQ-o, ZQ+o, RQ+o), bxx(XB1-2, XB1+2, YQ0-i, YQ1+i, -ZQ-i, ZQ+i, RQ+i)))   # door O-ring, 2 mm
-    b = cut(b, [cyl((XB1-10,y,z), X, 1.65, 11) for y, z in DS])                                             # M4, 10 deep
-    y0, z0 = SOCK; b = cut(b, bxx(XB0-1, XQ0+1, y0-4.3, y0+4.3, z0-8.2, z0+8.2, 1.5))                    # plug body
-    b = cut(b, [cyl((XB0-1,y0,z0+s*10.2), X, 1.025, 8) for s in (1,-1)], cyl((XB0-1,y0,17.5), X, 1.75, 8))  # M2.5 for the plug, hole for the 9 V leads
-    o, i = 5.9, 3.1; y1, y2, z1, z2 = SLOT; b = cut(b, cut(bxx(XB0-1, XB0+1.5, y1-o, y2+o, z1-o, z2+o, 6.9+o), bxx(XB0-2, XB0+2, y1-i, y2+i, z1-i, z2+i, 6.9+i)))   # seal round the slot
-    b = cut(b, [cyl((XB0-1,y,z), X, 2.25, 8) for y, z in XS], [cone((XQ0+.01,y,z), mX, 4.1, 2.0, 2.1) for y, z in XS])   # M4 flat heads, flush with the floor
-    return cut(b, cyl((122.75,YB0-1,-2.5), Y, 1.25, YQ0-YB0+2))                                              # M3 for the 9 V clip, through the back wall from outside
-def door_b():
-    d = slab((XB1,0,0), X, Y, rr4(YB0, -BZ, YB1, BZ, 1, 6, 6, 1), DT, (), 0, 1.0)
-    return cut(d, [cyl((XB1-1,y,z), X, 2.25, DT+2) for y, z in DS], [cyl((XB1+DT-4.4,y,z), X, 3.75, 5) for y, z in DS])   # M4 clearance, heads sunk 4.4
+def bcover_b():
+    """battery cover, 6061. a flange like the main cover's and a low hood over the pack"""
+    c = slab((0,YF,0), mY, X, BCOV, FL, (), 1.0, 0); c = fuse(c, bxy(XQ0-4.5, XQ1+4.5, BY1+2, YCF, -ZQ-4.5, ZQ+4.5, RQ+4.5)); c = cut(c, bxy(XQ0, XQ1, BY1-1, YC0, -ZQ, ZQ, RQ))
+    return cut(c, [cyl((x,BY1-1,z), Y, 2.25, FL+2) for x, z in DS], [cyl((x,YF-4.4,z), Y, 3.75, 6) for x, z in DS])   # M4 clearance, heads sunk 4.4
 def pack_b():
     """the swap pack : 6S 18650 block with its protection board taped on, as one piece, and a pull tab"""
-    put('pack', bxx(114.5, 153.5, 37.5, 106.5, -28, 28, 4)); put('bms', bxx(112.8, 114.4, 42, 102, -18.25, 18.25, 1))
-    for i, (y, z) in enumerate([(56,-9), (56,9), (74,-9), (74,9)]): put('bf%d' % i, bxx(111.0, 112.8, y-5, y+5, z-4, z+4, .4))
-    put('ptab', bxx(153.5, 154.7, 88, 104, -12, 12, 2))
+    put('pack', bxy(135.0, 174.0, 7.5, 76.5, -28, 28, 4)); put('bms', bx(133.3, 134.9, 11, 71, -18.25, 18.25, 1))
+    for i, (y, z) in enumerate([(25,-9), (25,9), (43,-9), (43,9)]): put('bf%d' % i, bx(131.5, 133.3, y-5, y+5, z-4, z+4, .4))
+    put('ptab', bxy(148, 164, 76.5, 77.7, -12, 12, 2))
 def hub_b():
     """17-4. drill the six 7.2 mm screw holes first : they take out the hex corners, so the flats between them can be milled"""
     h = turn((0,HY0,0), Y, [(0,0),(18.6,0),(20,2.4),(20,JY-HY0-.8),(19.2,JY-HY0),(0,JY-HY0)]); h = cut(h, hexbar((0,0,0), Y, X, HEX+.20, 38.1)); h = cut(h, cone((0,HY0-.1,0), Y, 12.6, 10.6, 2.0))
@@ -110,20 +108,15 @@ def build_b():
     for s, q in ((1,'L'),(-1,'R')):
         put('arm'+q, arm_b(s)); d = (-s,0,0); put('pad'+q, turn((s*76.2,-22,14+DZ), (s,0,0), [(0,0),(7.2,0),(8,.8),(8,5.2),(0,5.2)])); put('clamp'+q, setscrew((s*95.4,-22,14+DZ), d, 8, 14, 4, 5)); put('height'+q, setscrew((s*70,-5.75,37.4+DZ), mZ, 6, 8.8, 3, 4))
         for i, (x, z) in enumerate(ARM_B): put('as%s%d' % (q, i), screw('cap', (s*x,-11.5,z), Y, 6, 20, 10, 6, 5, 3))
-    # battery side : the box, its door, the plug, the swap pack and the 9 V backup
-    put('bbox', box_b()); put('bdoor', door_b()); pack_b()
-    o, i = GO+1.2, GO-1.2; put('bdring', cut(bxx(XB1-1.45, XB1-.02, YQ0-o, YQ1+o, -ZQ-o, ZQ+o, RQ+o), bxx(XB1-2, XB1+1, YQ0-i, YQ1+i, -ZQ-i, ZQ+i, RQ+i)))   # door O-ring, squeezed
-    o, i = 5.7, 3.3; y1, y2, z1, z2 = SLOT; put('bxring', cut(bxx(XB0+.02, XB0+1.45, y1-o, y2+o, z1-o, z2+o, 6.9+o), bxx(XB0-1, XB0+2, y1-i, y2+i, z1-i, z2+i, 6.9+i)))
-    for i, (y, z) in enumerate(DS): put('ds%d' % i, screw('cap', (XB1+DT-4.4,y,z), mX, 4, 10, 7, 4, 3, 2))
-    for i, (y, z) in enumerate(XS): put('xs%d' % i, screw('flat', (XQ0,y,z), mX, 4, 12, 8.0, 0, 2.5, 1.5))
-    put('bfoam', bxx(155.2, XB1-.02, 40, 104, -25, 25, 3))
-    y0, z0 = SOCK; k = fuse(bxx(XQ0+.02, XQ0+2, y0-4.55, y0+4.55, z0-13.55, z0+13.55, 1.5), bxx(XQ0+2, XQ0+10.7, y0-4.05, y0+4.05, z0-7.75, z0+7.75, 1.0), bxx(XB0+.2, XQ0, y0-4.05, y0+4.05, z0-7.75, z0+7.75, 1.0))
-    put('sock', fuse(k, cyl((XB0-4,y0,z0+3.6), X, 2.25, 4.21), cyl((XB0-4,y0,z0-3.6), X, 2.25, 4.21))); put('sockp', bxx(XQ0+10.7, XQ0+25.7, y0-4.3, y0+4.3, z0-8.0, z0+8.0, 1.0))
-    for s, q in ((1,'0'),(-1,'1')): put('ks'+q, screw('cap', (XQ0+2,y0,z0+s*10.2), mX, 2.5, 6, 4.5, 2.5, 2, 1.2))
-    put('b9v', bxx(109.5, 136.0, 9.05, 26.55, -27.3, 21.2, 1.0)); put('b9t', fuse(cyl((116.1,17.8,21.2), Z, 2.9, 2.4), cyl((128.8,17.8,21.2), Z, 3.6, 2.4)))
-    put('b9snap', bxx(111.0, 133.5, 10.0, 25.5, 23.6, 28.9, 2.0))
-    u = poly([(108.6,YQ0), (136.9,YQ0), (136.9,25.9), (136.1,25.9), (136.1,YQ0+.8), (109.4,YQ0+.8), (109.4,25.9), (108.6,25.9)]); put('b9clip', cut(slab((0,0,-10.5), Z, X, u, 16), cyl((122.75,YQ0+1.8,-2.5), mY, 1.6, 2.6)))   # Keystone 79, spring steel
-    put('cs9', screw('button', (122.75,YQ0+.8,-2.5), mY, 3, 5, 5.7, 1.65, 2, 1.0))
+    # battery side : its cover, the plug, the swap pack and the 9 V backup
+    put('bdoor', bcover_b()); pack_b(); put('bdring', cut(slab((0,BY1-.02,0), mY, X, bay_path(1.2), 1.46), slab((0,BY1+1,0), mY, X, bay_path(-1.2), 4)))
+    for i, (x, z) in enumerate(DS): put('ds%d' % i, screw('cap', (x,YF-4.4,z), mY, 4, 10, 7, 4, 3, 2))
+    put('bfoam', bxy(131, 172, 79.0, YC0-.02, -25, 25, 3)); put('bplug', turn((XH1-6.0,*PASS), X, [(0,0),(5.95,0),(5.95,6.0),(8.0,6.0),(8.0,8.0),(7.5,8.5),(0,8.5)]))
+    x0, z0 = SOCK; k = fuse(bxy(x0-4.55, x0+4.55, YL+.02, YL+2, z0-13.55, z0+13.55, 1.5), bxy(x0-4.05, x0+4.05, YL+2, YL+10.7, z0-7.75, z0+7.75, 1.0), bxy(x0-4.05, x0+4.05, YL-5.8, YL, z0-7.75, z0+7.75, 1.6))
+    put('sock', fuse(k, cyl((x0,YL-10,z0+3.6), Y, 2.25, 4.21), cyl((x0,YL-10,z0-3.6), Y, 2.25, 4.21))); put('sockp', bxy(x0-4.3, x0+4.3, YL+10.7, YL+25.7, z0-8.0, z0+8.0, 1.0))
+    for s, q in ((1,'0'),(-1,'1')): put('ks'+q, screw('cap', (x0,YL+2,z0+s*10.2), mY, 2.5, 6, 4.5, 2.5, 2, 1.2))
+    put('b9v', bxy(109.9, 127.4, 25.0, 73.5, -28.4, -1.9, 1.5)); put('b9t', fuse(cyl((118.65,73.5,-21.5), Y, 2.9, 2.4), cyl((118.65,73.5,-8.8), Y, 3.6, 2.4)))
+    put('b9snap', bxy(110.5, 126.0, 75.9, 81.2, -26.7, -4.2, 2.0))
     # control side
     put('canb', bxy(-82, -58, 6.6, 15.6, -24, 24, 2)); put('atom', bxy(-82, -58, 15.6, 24.6, -24, 0, 2)); put('term', bxy(-80, -60, 15.6, 22.6, 6, 22, .6)); put('buck', bx(-87.6, -86.0, 28, 46, 7, 25, .7)); put('buckl', bx(-86.0, -82.6, 33, 41, 12, 20, 1.0))
     put('psw', bx(53.1, 54.7, 73.0, 98.4, -10.15, 10.15, .7)); put('pswf', bx(50.6, 53.1, 80.5, 90.5, -5, 5, .5))            # power switch board, 25.4 x 20.3 x 4.1, on the wall of the pod

@@ -15,7 +15,7 @@ Eight things decide whether this works on your machine as drawn. Look inside the
 | Control software 100.19.000.1400 or newer | From that version on, RESET, E-STOP and alarms drop these relays. | Ask your Haas dealer for the update before you run the cell. |
 | Macros | In MDI, run `#500=1.` An alarm means the option is missing. | Use the [no_macros](../gcode/no_macros) folder of the G-code. |
 | Room at the front | The vise drives stick out 4.5 in past the front of the vises, which is 3 in past the tip of the hex. Bring the table all the way forward and measure from that tip to the inside of the door. With 6.5 in there, 3.4 in is left. | Don't cut the housings until it clears. |
-| Room beside each drive | The battery box makes each drive 10.5 in wide, 2.5 in past its housing on your left. Between the two drives that leaves 3.6 in, enough to take the door off and slide a pack out. | Move the vises apart a little, and the offsets with them. |
+| Room beside each drive | The battery bay makes each drive 11.3 in wide. It reaches 7.2 in to your left of the vise screw and 4.0 in to your right. Between the two drives that leaves 2.8 in. Batteries come out at the front, so nothing has to fit in there. | Move the vises apart a little, and the offsets with them. |
 | Side windows | A loaded tray needs an opening 14.5 in wide, measured front to back, and 8 in high above the table. | Leave the trays in and load them through the front door. |
 | Three tool pockets in a row | The gripper is a large tool. It needs an empty pocket on each side. | Move your other tools. |
 
@@ -71,7 +71,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 
 ## 4. Mount the vises and their drives
 
-1. **Fit gauge, before you cut any metal.** Print DX6_fit_gauge.stl, front face down. Slide it on each vise with the notch to your left, until its two pads stand on the bed. It should go on with a little play and touch nothing else, and the hex should sit in the middle of the round hole. The bottom edge is as low as the drive goes. The print is only for looking. Never clamp with it.
+1. **Fit gauge, before you cut any metal.** Print DX6_fit_gauge.stl, front face down. Slide it on each vise with the notch to your left, until its two pads stand on the bed. It should go on with a little play and touch nothing else, and the hex should sit in the middle of the round hole. The bottom edge is as low as the drive goes. The real drive goes on another 3.2 in to your left for the battery, so look for hoses there. The print is only for looking. Never clamp with it.
 2. **Vises.** Fronts flush with the table edge or just past it, 7.05 in left and right of the middle of the table, fixed jaws at the back. Indicate the fixed jaws.
 3. **Step jaws.** The jaw with the pin goes on the moving side. The pin has to slide freely and spring back out about 0.05 in.
 4. **Drive.** Slide the hub over the hex of the vise screw and the arms over the bed. Set the two M6 height screws so that the hub turns freely with Nudge, then tighten the side clamps to about 4 ft-lb. With the drive on, don't open the vise past 8 in: at 8.2 in the moving jaw runs into the arms.
@@ -135,13 +135,13 @@ These steps are for the macro version. Without macros, send the orders with `M98
 
 ## Swapping a battery
 
-Each drive runs on a pack in a sealed box on its left end. A 9 V cell keeps the controller on while the pack is out, so nothing restarts and the vise screw holds the part.
+Each drive runs on a pack in a sealed bay in the left end of its housing, behind its own cover. A 9 V cell keeps the controller on while the pack is out, so nothing restarts and the vise screw holds the part.
 
 1. **When.** When your phone shows a drive at about 20%, or the lamp in the relay box turns yellow. Swap with the program stopped and the vise at rest: at a side-window stop, at an M00, or after the last part.
-2. **Door off.** Loosen the six M4 screws with a 3 mm key. They stay in the door. Lift it off and lay it O-ring side up, away from the chips.
+2. **Battery cover off.** It's the small cover on the left. The big one stays on. Wipe the chips off, loosen the six M4 screws with a 3 mm key and pull the cover toward you. The screws stay in it.
 3. **Pack out.** Pull the plug by its body, not the wires, and slide the pack out by its tab. Your phone now says Battery out, running on the 9 V backup.
-4. **Pack in.** Slide a charged pack in, tab toward you, plug it in and tuck the lead in beside the plug. Your phone shows the new voltage within a few seconds.
-5. **Door on.** Wipe the face and the O-ring and check that it sits in its groove all the way round. Tighten the screws in a cross pattern, snug, about 2 ft-lb.
+4. **Pack in.** Slide a charged pack in, tab toward you, plug it in and tuck the lead in beside the pack. Your phone shows the new voltage within a few seconds.
+5. **Cover on.** Wipe the face and the O-ring in the housing, and check that it sits in its groove all the way round. Tighten the screws in a cross pattern, snug, about 2 ft-lb.
 6. **Charge the other one.** On the bench, with the charger lead, 25.2 V and 3 A or less. Every pack has its own protection board, so it can charge on its own.
 7. **The 9 V cell.** Change it once a year, or when your phone shows less than 6.8 V while a pack is out. Do it with a pack plugged in, so the controller stays on. A lithium cell lasts longest.
 

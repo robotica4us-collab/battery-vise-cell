@@ -1,6 +1,6 @@
 # STEP files
 
-The 37 parts to make, one file each in the `machined` folders, and an assembly for each group. Material, smallest stock and finished size of every part are in [PARTS_AND_STOCK.txt](PARTS_AND_STOCK.txt), and with notes for machining in [docs/parts-and-stock.md](../docs/parts-and-stock.md).
+The 36 parts to make, one file each in the `machined` folders, and an assembly for each group. Material, smallest stock and finished size of every part are in [PARTS_AND_STOCK.txt](PARTS_AND_STOCK.txt), and with notes for machining in [docs/parts-and-stock.md](../docs/parts-and-stock.md).
 
 Drawn in millimeters. Threads are drawn at the tap drill. Sizes below are in inches unless they say mm. Wires, springs, the cable and the gears are left out of the assemblies. Nothing has been cut yet.
 
@@ -15,7 +15,7 @@ Make two sets, one for each vise.
 | Part | Notes |
 |---|---|
 | B1 to B6 | The drive. B6 is only for charging from a robot. |
-| B7, B8 | Battery box and its door, on the left end of the housing. The bay takes the swap pack, its plug and a 9 V cell. The door is 1/4 in plate as it comes. |
+| B7 | Battery cover. The battery bay is part of the housing, B1. It takes the swap pack, its plug and a 9 V cell, and has its own cover beside the main one. |
 | S1 | Moving jaw with the sensor pocket. 6061 or steel. Ream 8.06 mm for the pin. The pin sits 0.31 in above the step, so the part has to cover that spot. |
 | S2 | Sensor pin, 17-4. 7.96 mm, with a groove for a 6 x 1 mm O-ring. It stands 1.2 mm out of the jaw and moves in flush. |
 | S3 | Cover for the pocket, two M3 flat screws. Seal it with a thin bead of silicone. |

@@ -6,7 +6,7 @@ Two Kurt DX6 vises that clamp themselves on battery power, a radio gripper that 
 
 **Status: designed and simulated, not built.** No part has been cut, nothing has been wired, and none of the code has run on a real board or a real machine. If you build some of it, please open an issue and say what was wrong.
 
-[Look around in 3D](https://claude.ai/artifact/PVu9YRQqBryYun8jJcrXEu): play back a run, open up the drive and the gripper, turn and section all 37 machined parts.
+[Look around in 3D](https://claude.ai/artifact/PVu9YRQqBryYun8jJcrXEu): play back a run, open up the drive and the gripper, turn and section all 36 machined parts.
 
 ## How it works
 
@@ -20,7 +20,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | | |
 |---|---|
 | ![Vise drive with its housing drawn clear](docs/img/drive.jpg) | ![Gripper in its CAT40 holder with its housing drawn clear](docs/img/gripper.jpg) |
-| **Vise drive.** A robot joint turns the vise screw. 20 in-lb to 25 ft-lb. Two clamp screws hold it on the front of the vise. The battery pack swaps through a sealed side door, and a 9 V cell keeps the controller on meanwhile. | **Gripper.** A smaller joint, a left and right screw and two fingers, in a CAT40 end mill holder. Sized for parts up to 10 lb. |
+| **Vise drive.** A robot joint turns the vise screw. 20 in-lb to 25 ft-lb. Two clamp screws hold it on the front of the vise. The battery pack sits in the same housing behind its own sealed cover, and comes out at the front. A 9 V cell keeps the controller on meanwhile. | **Gripper.** A smaller joint, a left and right screw and two fingers, in a CAT40 end mill holder. Sized for parts up to 10 lb. |
 
 ## Numbers
 
@@ -31,7 +31,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | Handling time | about 2.7 minutes a part, without cutting | simulated |
 | Order to clamped | about 6 seconds | simulated |
 | Clamps on one pack | about 1,090 at 15 ft-lb | estimated |
-| Vise drive | 10.5 x 4.5 x 3.5 in, 10.4 lb, with its battery box | drawing |
+| Vise drive | 11.3 x 4.5 x 3.5 in, 10.4 lb, with its battery | drawing |
 | Grip | 106 lb a side | calculated |
 | Gripper with its holder | 12.5 in below the gage line, 8.8 lb | drawing |
 | Things to buy | about $2,550, plus metal and the Haas kits | shop prices and estimates, December 2026 |
@@ -41,7 +41,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | Folder | What's in it |
 |---|---|
 | [`docs`](docs) | [Install manual](docs/manual.md), [build list](docs/build-list.md), [parts to make with material and stock](docs/parts-and-stock.md) |
-| [`step`](step) | STEP files of the 37 parts to make, and three assemblies |
+| [`step`](step) | STEP files of the 36 parts to make, and three assemblies |
 | [`gcode`](gcode) | The pick-and-place programs, with macros and without |
 | [`firmware`](firmware) | Arduino programs for the vise drives, the gripper and the relay box, with tests that run on a PC |
 | [`web`](web) | The 3D page |
@@ -56,9 +56,9 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 ## Not settled yet
 
 - The vise drives stick out 4.5 in past the front of the vises. That is 3 in past the tip of the vise’s hex. Measure from there to the door, and try the [fit gauge](step/fit_gauge/DX6_fit_gauge.stl) on your vises, before you cut the housings.
-- The battery box makes each drive 10.5 in wide. Between the two drives that leaves 3.6 in to take a pack out.
+- The battery bay makes each drive 11.3 in wide. Between the two drives that leaves 2.8 in. Batteries come out at the front.
 - The joint maker's drawings don't label the hole angles. Check them on the part, along with the 24.3 mm circle on the gripper's joint.
-- The battery shop doesn't list the size of its pack. With its protection board taped on it has to fit 72 x 58 x 46 mm. Measure it before you cut the battery box.
+- The battery shop doesn't list the size of its pack. With its protection board taped on it has to fit 72 x 58 x 46 mm. Measure it before you cut the housing.
 - Nobody knows yet how long the gripper runs on a charge.
 - The radio link is encrypted with your own key, but nobody has tried to break into it.
 - Coolant and chips are guessed at. Seals are drawn, not tested.

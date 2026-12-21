@@ -10,7 +10,7 @@ for c in (0,1):
         L['r cap%d%d' % (c, r)] = cap().moved((TX+c*PX, TY0+r*PY, ZB+3*BZ)); L['r stack%d%d' % (c, r)] = bx(-BX/2, BX/2, -BY/2, BY/2, 0, 3*BZ).moved((TX+c*PX, TY0+r*PY, ZB))
         L['r lowcap%d%d' % (c, r)] = cap().moved((TX+c*PX, TY0+r*PY, ZB))
 P, K = make_b(); q = np.array([-1.0,-1.0,1.0]); t = np.array([XV[1],0,ZT]); n0 = len(L)
-for k in ('vbase','vways','vsup','vfix','vjawF','vmov','vjawM','body','cover','armL','armR','bbox','bdoor'): s = P[k]; L['vise1 '+k] = Sol(s.V*q+t, s.T, s.F, [(Surf(u.k, Frame(u.f.o*q+t, u.f.z*q, u.f.x*q), u.R, u.r, u.a), f) for u, f in s.S])
+for k in ('vbase','vways','vsup','vfix','vjawF','vmov','vjawM','body','cover','armL','armR','bdoor'): s = P[k]; L['vise1 '+k] = Sol(s.V*q+t, s.T, s.F, [(Surf(u.k, Frame(u.f.o*q+t, u.f.z*q, u.f.x*q), u.R, u.r, u.a), f) for u, f in s.S])
 N = list(L); bad = 0
 for i, a in enumerate(N):
     for b in N[:i]:
