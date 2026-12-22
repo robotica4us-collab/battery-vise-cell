@@ -86,7 +86,7 @@ class Haas:
             elif r[0] == 'end': s.depth -= 1; return r[1]
         raise Err('O%05d ran off its end, no M99' % n)
     def probe(s, n, a):
-        """the parts of Renishaw Inspection Plus that O08124 uses. X, Y, Z are in the active offset ; results in #185 and #187, as in the Haas version of its manual"""
+        """the parts of Renishaw Inspection Plus that the probe check uses. X, Y, Z are in the active offset ; results in #185 and #187, as in the Haas version of its manual"""
         if n in (9832, 9833): s.probing = n == 9832; s.out('probe', do='on' if s.probing else 'off'); return
         assert s.modal['wcs'] and s.modal['h'] == s.tool and s.tool, 'probe without offsets'; assert getattr(s, 'probing', 0), 'probe is not switched on'
         o = s.off[s.modal['wcs']]; z0 = o[2]+s.len[s.tool]

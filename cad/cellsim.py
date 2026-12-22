@@ -4,6 +4,7 @@ import sys, os, re, json, math, numpy as np
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); GC = REPO+'/gcode/'
 from cell import *
 from haas import Haas, Err
+import onumbers as N
 GAUGE_TIP, PAD_UP = 318.2, 14.0                                 # gauge line to fingertip, fingertip to pad axis
 TIME = {1: 5.3, 2: 4.6, 3: 7.7, 4: 4.7, 5: 2.8, 6: 2.4, 7: 2.2, 0: 1.6}   # seconds per order, from firmware/test/times.cpp
 DIAL = .62                                                      # of which sending the number
@@ -194,8 +195,8 @@ class Cell:
         s.ev.append((s.t, 'done', c)); s.frame(); s.take('wait')
 def with_setting(folder, a, b):
     """a copy of the programs with one setting changed"""
-    import tempfile, shutil; F = tempfile.mkdtemp(); [shutil.copy(f, F) for f in __import__('glob').glob(folder+'/*.nc')]; p = F+'/O08101.nc'; t = open(p, newline='').read(); assert t.count(a) == 1, a; open(p, 'w', newline='').write(t.replace(a, b)); return F
-def play(folder, blanks=12, done=0, v1=0, v2=0, main=8100, caps=2, extra=None, slip=None, probe=True):
+    import tempfile, shutil; F = tempfile.mkdtemp(); [shutil.copy(f, F) for f in __import__('glob').glob(folder+'/*.nc')]; p = F+'/%s.nc' % N.name(N.SETTINGS); t = open(p, newline='').read(); assert t.count(a) == 1, a; open(p, 'w', newline='').write(t.replace(a, b)); return F
+def play(folder, blanks=12, done=0, v1=0, v2=0, main=N.MAIN, caps=2, extra=None, slip=None, probe=True):
     """v1, v2 : 0 empty, 1 loaded, 2 cut.   slip : parts that moved, see Cell.slip.   probe=False runs with the probe check switched off"""
     if not probe: folder = with_setting(folder, '#10027=25.', '#10027=0')
     c = Cell(blanks, done, v1, v2, caps); c.caps_on = caps; c.slip = slip

@@ -8,18 +8,18 @@ The right tray holds the blanks, the left tray gets the finished parts. Vise 1 i
 
 | Folder | For | Start with |
 |---|---|---|
-| [`with_macros`](with_macros) | Controls with the Macros option. It remembers what is loaded, so it can carry on after you swap a tray. | O08100 |
-| [`no_macros`](no_macros) | Everybody else. Plain code for one full tray of 12 blanks, 4 x 6 x 1.5 in. No memory and no options. | O08150 |
-| [`camera_box`](camera_box) | The same two, for the [camera box](../firmware/README.md#the-camera-box) in place of the relay box. An order is a QR code on the screen instead of three relays. | O08100 or O08150 |
+| [`with_macros`](with_macros) | Controls with the Macros option. It remembers what is loaded, so it can carry on after you swap a tray. | O04321 |
+| [`no_macros`](no_macros) | Everybody else. Plain code for one full tray of 12 blanks, 4 x 6 x 1.5 in. No memory and no options. | O04322 |
+| [`camera_box`](camera_box) | The same two, for the [camera box](../firmware/README.md#the-camera-box) in place of the relay box. An order is a QR code on the screen instead of three relays. | O04321 or O04322 |
 
 To find out which you have, type `#500=1.` in MDI and press CYCLE START. An alarm about macros means you don't have the option.
 
-`no_macros` is written by [`cad/make_no_macros.py`](../cad/make_no_macros.py) from the macro version. For another blank size, change the settings in O08101 and the same sizes at the top of `cad/cell.py`, run `cad/cellsim.py` to see that nothing complains, then run that script.
+`no_macros` is written by [`cad/make_no_macros.py`](../cad/make_no_macros.py) from the macro version. For another blank size, change the settings in O04323 and the same sizes at the top of `cad/cell.py`, run `cad/cellsim.py` to see that nothing complains, then run that script.
 
 ## Put your cutting in
 
-- O08001 is Op 1 in vise 1, work offset G154 P22. End it with M99.
-- O08002 is Op 2 in vise 2, work offset G154 P24. End it with M99.
+- O04324 is Op 1 in vise 1, work offset G154 P22. End it with M99.
+- O04325 is Op 2 in vise 2, work offset G154 P24. End it with M99.
 
 Use your own offsets if you like. Leave the spindle and coolant off at the end. As they are, they only stop with M00, so you can run the whole cell without cutting.
 
@@ -31,7 +31,7 @@ Use your own offsets if you like. Leave the spindle and coolant off at the end. 
 | T25 | probe | For the check below. The Haas probe with Renishaw Inspection Plus, calibrated, with 2 in of bare stylus. No probe: set `#10027=0`. |
 | T21 | chip fan | Length offset to its bottom. 5,000 to 8,000 rpm. |
 
-Other numbers: change `#10020`, `#10021` and `#10027` in O08101.
+Other numbers: change `#10020`, `#10021` and `#10027` in O04323.
 
 ## Work offsets
 
@@ -45,7 +45,7 @@ Other numbers: change `#10020`, `#10021` and `#10027` in O08101.
 
 ## Settings
 
-All in O08101, in inches, with a note beside each one. Part size first, then trays, then speeds. The fingers hold parts 3.6 to 4.7 in wide on tooth 0. Each tooth in takes 1/8 in off both numbers, down to 0.1 to 1.2 in on tooth 28. A 1.5 in thick part longer than 6.4 in can't be turned over. The trays, caps and flip shoe are drawn for a 4 x 6 x 1.5 in blank. Another size needs those redrawn too.
+All in O04323, in inches, with a note beside each one. Part size first, then trays, then speeds. The fingers hold parts 3.6 to 4.7 in wide on tooth 0. Each tooth in takes 1/8 in off both numbers, down to 0.1 to 1.2 in on tooth 28. A 1.5 in thick part longer than 6.4 in can't be turned over. The trays, caps and flip shoe are drawn for a 4 x 6 x 1.5 in blank. Another size needs those redrawn too.
 
 On the phone page, before the first part:
 
@@ -55,7 +55,7 @@ On the phone page, before the first part:
 
 ## Probe check
 
-After the cutting and the chip fan, and before the gripper reaches in, O08123 probes every part that was just cut. It touches the left and right side and two opposite corners of the top. If a part moved, the Haas stops with an alarm, the vise stays clamped and the gripper stays in the carousel. The next start stops too, until somebody has looked and set `#10054` back to 0.
+After the cutting and the chip fan, and before the gripper reaches in, O04339 probes every part that was just cut. It touches the left and right side and two opposite corners of the top. If a part moved, the Haas stops with an alarm, the vise stays clamped and the gripper stays in the carousel. The next start stops too, until somebody has looked and set `#10054` back to 0.
 
 | Setting | What |
 |---|---|
@@ -73,10 +73,10 @@ After the cutting and the chip fan, and before the gripper reaches in, O08123 pr
 
 ## First run
 
-1. Wiring test: `G65 P8110 C0.` Nothing moves and the Haas goes on after about a second.
-2. Orders, one at a time, hands clear. `G65 P8110 C6.` lets go, `C5.` grips, `C7.` closes. `C2.` and `C1.` open and clamp vise 1, `C4.` and `C3.` vise 2.
-3. Offsets: `G65 P8101`, then `G154 P21`, then `G65 P8111 X0 Y0`. The gripper stops high above the first stack. Jog down and look. Do the same for P22 to P25.
-4. Load the trays and run O08100 in single block, with the cutting programs still empty.
+1. Wiring test: `G65 P4326 C0.` Nothing moves and the Haas goes on after about a second.
+2. Orders, one at a time, hands clear. `G65 P4326 C6.` lets go, `C5.` grips, `C7.` closes. `C2.` and `C1.` open and clamp vise 1, `C4.` and `C3.` vise 2.
+3. Offsets: `G65 P4323`, then `G154 P21`, then `G65 P4327 X0 Y0`. The gripper stops high above the first stack. Jog down and look. Do the same for P22 to P25.
+4. Load the trays and run O04321 in single block, with the cutting programs still empty.
 5. Put in your cutting programs.
 
 ## If it stops
@@ -101,14 +101,17 @@ The blanks have to be where the count says. Each stack is used up before the nex
 
 | Program | Does | Program | Does |
 |---|---|---|---|
-| O08100 | main | O08116 | load a vise |
-| O08101 | settings | O08117 | unload a vise |
-| O08110 | send an order | O08118 | flip |
-| O08111 | travel | O08119 | chip fan |
-| O08112 | pick up | O08120 | tray swap |
-| O08113 | put down | O08121 | into the left tray |
-| O08114 | cap off | O08122 | take a blank |
-| O08115 | cap back on | O08001, O08002 | your cutting |
-| O08123, O08124 | probe check | | |
+| O04321 | main program | O04332 | load a vise |
+| O04323 | settings | O04333 | unload a vise |
+| O04324 | your Op 1 | O04334 | flip |
+| O04325 | your Op 2 | O04335 | chip fan |
+| O04326 | send an order | O04336 | tray swap |
+| O04327 | travel | O04337 | into the left tray |
+| O04328 | pick up | O04338 | take a blank |
+| O04329 | put down | O04339 | probe check |
+| O04330 | cap off | O04348 | probe one part |
+| O04331 | cap back on |  |  |
 
-`no_macros` has the main program O08150, your cutting in O08001 and O08002, and the orders O08130 to O08137.
+`no_macros` has the main program O04322, your cutting in O04324 and O04325, and the orders O04340 to O04347. The last digit is the order: O04341 clamps vise 1.
+
+All the numbers are in one row from O04321 to O04348. To move the set, run [`cad/onumbers.py`](../cad/onumbers.py) with the number it should start at, and then the scripts it names.

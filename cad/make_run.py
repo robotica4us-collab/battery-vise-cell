@@ -1,11 +1,11 @@
 """plays the G-code on the simulated machine and writes everything the demo page needs to play it back : ../web/run.json.   python3 make_run.py"""
 import json, math, sys
-import cellsim as cs
+import cellsim as cs, onumbers as N
 from cellsim import *
 LOG = []
 class Log(cs.Haas):
     def run(s, n, local=None):
-        if n not in (8101, 8110, 8111, 8112, 8113): a = s.loc[-1].get(20, s.loc[-1].get(1)) if s.loc else None; LOG.append((CELL[0].t, n, a))
+        if n not in (N.SETTINGS, N.ORDER, N.TRAVEL, N.PICK, N.PUT): a = s.loc[-1].get(20, s.loc[-1].get(1)) if s.loc else None; LOG.append((CELL[0].t, n, a))
         return super().run(n, local)
 CELL = [None]; _C = cs.Cell
 class Cell2(_C):
@@ -71,15 +71,13 @@ for e in EV:
     if e[1] == 'done': orders.append([round(open_[0]*100), round(e[0]*100), e[2]])
 vise = [[round(o[0]+(120 if o[2] in (1, 3) else 90)), round(o[1]-(90 if o[2] in (1, 3) else 150)), 1 if o[2] < 3 else 2, 0 if o[2] in (1, 3) else 1] for o in orders if o[2] in (1, 2, 3, 4)]
 spin = [[round(e[0]*100), int(e[2])] for e in EV if e[1] == 'spin']
-CAP_ = {(8114, 1): 0, (8114, 2): 1, (8122, 0): 2, (8116, 1): 3, (8116, 2): 4, (8115, 1): 5, (8115, 2): 6, (8117, 1): 7, (8117, 2): 8, (8118, 0): 9, (8119, 0): 10, (8121, 0): 11, (8001, 0): 13, (8002, 0): 14}
+CAP_ = {(N.CAP_OFF, 1): 0, (N.CAP_OFF, 2): 1, (N.TAKE, 0): 2, (N.LOAD, 1): 3, (N.LOAD, 2): 4, (N.CAP_ON, 1): 5, (N.CAP_ON, 2): 6, (N.UNLOAD, 1): 7, (N.UNLOAD, 2): 8, (N.FLIP, 0): 9, (N.FAN, 0): 10, (N.INTO_LEFT, 0): 11, (N.OP1, 0): 13, (N.OP2, 0): 14}
 steps = [[0, 16]]
 for t, n, a in LOG:
-    k = (n, int(a) if a is not None and n in (8114, 8115, 8116, 8117) else 0)
-    if n == 8120: continue
+    k = (n, int(a) if a is not None and n in (N.CAP_OFF, N.CAP_ON, N.LOAD, N.UNLOAD) else 0)
+    if n == N.SWAP: continue
     if k in CAP_: steps.append([round(t*100), CAP_[k]])
 for t, x in stops: steps.append([round(t*100)-1, 12 if 'RIGHT' in x else 15])
-for t, n, a in LOG:
-    if n == 8116: pass
 steps.sort(); steps = [s_ for i, s_ in enumerate(steps) if i == 0 or s_[1] != steps[i-1][1]]
 chips = []                                                      # [vise, appear from, to, blown off from, to]
 P_ = np.array([[k[0], k[1], k[2], k[4]] for k in K2])

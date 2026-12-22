@@ -313,7 +313,7 @@ def whole():
     post('/send', l='m 0')
     post('/stick', do='haas'); busy()
     F = sorted(os.listdir(os.path.join(st, 'DX6_HAAS', 'no_macros')))
-    check('READY.png' in F and 'O08150.nc' in F and 'O08131.nc' in F, 'pictures and programs for the Haas', len(F))
+    check('READY.png' in F and 'O04322.nc' in F and 'O04341.nc' in F, 'pictures and programs for the Haas', len(F))
     post('/stick', do='kept'); busy()
     post('/stick', do='last', s=20); busy()
     V = [os.path.join(a, x) for a, _, f in os.walk(os.path.join(st, 'DX6', 'VIDEO')) for x in f]

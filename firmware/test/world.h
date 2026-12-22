@@ -77,7 +77,7 @@ struct World {
   }
   void run(double milli) { uint64_t e = T_us+(uint64_t)(milli*1000); while (T_us < e) step(); }
   void until(Rig *r, double speed) { uint64_t t = T_us; while (!(r->j.on && (speed > 0 ? r->j.w > speed : r->j.w < speed)) && T_us-t < 8000000) step(); if (T_us-t >= 8000000) puts("   (never started turning)"); }
-  // what O08110 does on the Haas : a start, then the number in three pulses
+  // what O04326 does on the Haas : a start, then the number in three pulses
   int cutA = 0, cutB = 0; bool swap = false, shorted = false, stuckA = false, stuckB = false; int skip = -1, extra = -1;      // wiring faults to try
   void wires(bool a, bool b) { if (cutA) a = false; if (cutB) b = false; if (stuckA) a = true; if (stuckB) b = true; if (shorted) a = b = a || b; in.zero = swap ? b : a; in.one = swap ? a : b; run(beat); }
   void dial(int n) { wires(false, false); wires(true, false); wires(true, true); wires(false, false); for (int k = 2; k >= 0; k--) { bool one = n >> k & 1; if (skip != k) { wires(!one, one); wires(false, false); } if (extra == k) { wires(!one, one); wires(false, false); } } }

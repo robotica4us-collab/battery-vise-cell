@@ -1,6 +1,6 @@
 """Clearance of the gripper, spindle nose and carried part along the whole path of the G-code. 
 python3 check_clearance.py              the macro version
-python3 check_clearance.py no_macros 8150   the plain one"""
+python3 check_clearance.py no_macros plain   the one without macros"""
 import ctypes, sys, time
 from scipy.ndimage import distance_transform_edt
 import cellsim as cs
@@ -44,7 +44,7 @@ def load(o):
     s = cap() if o.kind == 'cap' else bx(-BX/2, BX/2, -BY/2, BY/2, 0, o.h); P = cloud(s.V, s.T, 3.0); return P
 if __name__ == '__main__':
     folder = GC+(sys.argv[1] if len(sys.argv) > 1 else 'with_macros'); t0 = time.time(); G = field(); print('scene ready %.0f s' % (time.time()-t0), 'grid', G.shape)
-    c, h = play(folder, main=int(sys.argv[2]) if len(sys.argv) > 2 else 8100); S = c.samples; print(len(S), 'places along the path'); GR = {k: gripper(k) for k in JAWX}; res = []
+    c, h = play(folder, main=N.PLAIN if len(sys.argv) > 2 else N.MAIN); S = c.samples; print(len(S), 'places along the path'); GR = {k: gripper(k) for k in JAWX}; res = []
     jaws = lambda o_: [(XV[i]-76.2, YJ-BY-18.4-(0 if not o_[i] else V_OPEN)-101.6, 73.0, XV[i]+76.2, YJ-BY-18.4-(0 if not o_[i] else V_OPEN), 110.8) for i in (1, 2)]+[(XV[i]-76.2, YJ-BY-18.4-(0 if not o_[i] else V_OPEN), 73.0, XV[i]+76.2, YJ-BY-(0 if not o_[i] else V_OPEN), 117.1) for i in (1, 2)]
     vi = sorted([e for e in c.ev if e[1] == 'vise']); 
     def vopen(t, i): q = [e for e in vi if e[2] == i and e[0] <= t]; return bool(q[-1][3]) if q else True

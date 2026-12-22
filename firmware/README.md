@@ -136,14 +136,14 @@ Before you build any of it, try a cheap camera with [`camera_test`](camera_test/
 
 | Macro option | No macros | Order |
 |---|---|---|
-| `G65 P8110 C0.` | `M98 P8130` | wiring test. Nothing moves, and the Haas goes on after about a second |
-| `G65 P8110 C1.` | `M98 P8131` | vise 1, clamp |
-| `G65 P8110 C2.` | `M98 P8132` | vise 1, open |
-| `G65 P8110 C3.` | `M98 P8133` | vise 2, clamp |
-| `G65 P8110 C4.` | `M98 P8134` | vise 2, open |
-| `G65 P8110 C5.` | `M98 P8135` | gripper, grip |
-| `G65 P8110 C6.` | `M98 P8136` | gripper, let go |
-| `G65 P8110 C7.` | `M98 P8137` | gripper, close for the carousel |
+| `G65 P4326 C0.` | `M98 P4340` | wiring test. Nothing moves, and the Haas goes on after about a second |
+| `G65 P4326 C1.` | `M98 P4341` | vise 1, clamp |
+| `G65 P4326 C2.` | `M98 P4342` | vise 1, open |
+| `G65 P4326 C3.` | `M98 P4343` | vise 2, clamp |
+| `G65 P4326 C4.` | `M98 P4344` | vise 2, open |
+| `G65 P4326 C5.` | `M98 P4345` | gripper, grip |
+| `G65 P4326 C6.` | `M98 P4346` | gripper, let go |
+| `G65 P4326 C7.` | `M98 P4347` | gripper, close for the carousel |
 
 Run the wiring test first. If the Haas waits instead, the phone page says which wire to look at.
 

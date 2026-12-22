@@ -52,7 +52,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 ## 3. Try the wiring
 
 1. **Power up.** The lamp in the relay box turns green. Blue means the Manual switch is on, yellow that a battery is low or a unit doesn't answer, red a fault. On your phone, join the Wi-Fi called Vise cell with the password you put in config.h, and open `192.168.4.1`.
-2. **Send order 0.** In MDI run `G65 P8110 C0.` or, without macros, `M98 P8130`. Nothing moves. The Haas waits about a second and goes on.
+2. **Send order 0.** In MDI run `G65 P4326 C0.` or, without macros, `M98 P4340`. Nothing moves. The Haas waits about a second and goes on.
 3. **Do it five more times.** It has to work every time.
 4. **Now make it fail.** Unplug the box and send order 0 again. The Haas has to wait. Press RESET, and the wait has to end.
 
@@ -116,14 +116,14 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 
 ## 7. Run the first parts
 
-These steps are for the macro version. Without macros, send the orders with `M98 P8131` to `P8137`, check the offsets by jogging, and run O08150. It always runs one full tray of 12 and has nothing to set.
+These steps are for the macro version. Without macros, send the orders with `M98 P4341` to `P4347`, check the offsets by jogging, and run O04322. It always runs one full tray of 12 and has nothing to set.
 
-1. **Settings.** Open O08101 and put in your part size. It is set for 4 x 6 x 1.5 in blanks. Trays, caps and the flip shoe are drawn for that size, and a 1.5 in thick part longer than 6.4 in can't be turned over. Put your probe's tool number in `#10027`, or 0 for no probe check.
-2. **Orders, one at a time.** Door closed, gripper high above the table. In MDI: `G65 P8110 C6.` opens the jaws, `C5.` grips, `C7.` closes them for the carousel. `C1.` and `C2.` clamp and open vise 1, `C3.` and `C4.` vise 2.
-3. **Look at every offset.** With the gripper in the spindle, run `G65 P8101`, then `G154 P21`, then `G65 P8111 X0 Y0`. It stops high above the first stack. Jog down and look. Repeat for P22 to P25.
-4. **A full tray without cutting.** Run O08100 in single block with rapids at 5% and your hand on FEED HOLD. Nothing is counted yet, so it starts with the tray swap. Put a cap on every stack. The cutting programs are still empty and only stop with M00. Set `#10027` to 0 for this one, because uncut parts are too tall for the probe check.
+1. **Settings.** Open O04323 and put in your part size. It is set for 4 x 6 x 1.5 in blanks. Trays, caps and the flip shoe are drawn for that size, and a 1.5 in thick part longer than 6.4 in can't be turned over. Put your probe's tool number in `#10027`, or 0 for no probe check.
+2. **Orders, one at a time.** Door closed, gripper high above the table. In MDI: `G65 P4326 C6.` opens the jaws, `C5.` grips, `C7.` closes them for the carousel. `C1.` and `C2.` clamp and open vise 1, `C3.` and `C4.` vise 2.
+3. **Look at every offset.** With the gripper in the spindle, run `G65 P4323`, then `G154 P21`, then `G65 P4327 X0 Y0`. It stops high above the first stack. Jog down and look. Repeat for P22 to P25.
+4. **A full tray without cutting.** Run O04321 in single block with rapids at 5% and your hand on FEED HOLD. Nothing is counted yet, so it starts with the tray swap. Put a cap on every stack. The cutting programs are still empty and only stop with M00. Set `#10027` to 0 for this one, because uncut parts are too tall for the probe check.
 5. **Watch these spots.** The cap settles on the stack. The part lands flat on the jaw steps. Its edge goes into the flip shoe without lifting it.
-6. **Add your cutting.** Op 1 goes in O08001, Op 2 in O08002. End each one with the spindle and coolant off and M99.
+6. **Add your cutting.** Op 1 goes in O04324, Op 2 in O04325. End each one with the spindle and coolant off and M99.
 7. **Turn the probe check on.** After the chip fan and before the gripper reaches in, the probe touches the left and right side of each part and two spots on top. A part more than 0.02 in off the middle, or 0.005 in off in height, stops the cell with the vise still clamped. Pick flat, finished spots with `#10030` and `#10031`. The probe has to be calibrated, with 2 in of bare stylus. To try it, let one part be cut, then set `#10004` 0.02 in too big. It has to stop.
 
 ## Every day
@@ -168,9 +168,9 @@ The box beeps, and your phone shows the reason in words.
 1. **Free the gripper.** Hold the part, turn the Manual switch on and press Release on your phone. Then turn the switch off again.
 2. **Tidy up.** Caps back on both stacks, jaws closed with `C7.`, gripper back in the carousel.
 3. **Count.** Put what you see into these variables: `#10050` blanks left on the right, `#10051` parts on the left, `#10052` vise 1 and `#10053` vise 2. For a vise, 0 is empty, 1 is loaded and 2 is finished.
-4. **Clear the flag.** Set `#10054` to 0 and start O08100 again.
+4. **Clear the flag.** Set `#10054` to 0 and start O04321 again.
 
-The version without macros can't remember where it was. Finish the parts in the vises by hand, empty both, reload the trays and start O08150 from the top.
+The version without macros can't remember where it was. Finish the parts in the vises by hand, empty both, reload the trays and start O04322 from the top.
 
 ## Stay safe
 
