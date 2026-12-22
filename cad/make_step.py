@@ -1,10 +1,10 @@
-"""Writes the STEP files into ../step : one file for every made part, and an assembly for each group.   python3 make_step.py [drive] [gripper] [fixtures]   (nothing = all three)
+"""Writes the STEP files into ../step : one file for every made part, and an assembly for each group.   python3 make_step.py [drive] [gripper] [fixtures] [camera]   (nothing = all four)
 Every file is read back with the separate reader in brep.py and its volume compared."""
 import os, sys, time, shutil, tempfile
 from model2 import *
 import stepwrite, brep as _br
 from stepwrite import Step, brep
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(os.path.dirname(HERE), 'step'); WHAT = sys.argv[1:] or ['drive', 'gripper', 'fixtures']; TMP = tempfile.mkdtemp()
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(os.path.dirname(HERE), 'step'); WHAT = sys.argv[1:] or ['drive', 'gripper', 'fixtures', 'camera']; TMP = tempfile.mkdtemp()
 AL, ST, SS, DK, PL, BZ_ = (.80,.82,.85), (.55,.57,.60), (.72,.73,.75), (.22,.23,.25), (.75,.82,.86), (.72,.55,.30)
 def back(path, want):
     m = _br.StepModel(path); worst = 0; n = 0
@@ -40,4 +40,11 @@ if 'fixtures' in WHAT:
     R = [('C4_rod_%d' % k, C.rod().moved((C.TX+x, C.TY0+y, 0)), ST) for k, (x, y) in enumerate(C.rods()) if k]+[('C3_bar_%d' % k, tr['bar1'].moved((C.TX+x-C.BARS[0][0], C.TY0+y-C.BARS[0][1], 0)), AL) for k, (x, y) in enumerate(C.BARS) if k]+[('buy_'+k, v, BUY) for k, v in {**fp, **fr}.items() if k[:5] in ('fbolt','fbush','fstop','rbolt','ebolt')]
     at = {'C1_stack_cap_make_8': (C.TX, C.TY0, C.ZB+3*C.BZ), 'C2_tray_pan_6061_make_2': (C.TX, C.TY0, 0), 'C3_blank_bar_6061_make_16': (C.TX, C.TY0, 0), 'C4_tray_rod_make_44': (C.TX, C.TY0, 0), 'C5_tray_handle_6061_make_2': (C.TX, C.TY0, 0)}; R += [('C1_cap_%d' % k, C.cap().moved((C.TX+c*C.PX, C.TY0+r*C.PY, C.ZB+3*C.BZ)), DK) for k, (c, r) in enumerate(((1,0),(0,1),(1,1)))]
     write(OUT+'/trays_and_flip', 'Vise cell fixtures', 'Right_tray_and_flip_station', [(nm, s.moved(at[nm]) if nm in at else s, c, None) for nm, s, c in M], R)
+if 'camera' in WHAT:
+    for go in range(12):
+        try: P, K = make_c(); Q = {k: P[k] for k in K['MADE_C']}; Q['eclid'] = K['flat_'](K['e_camlid']); [brep(Q[k], k) for k in Q]; print('build', go+1, 'is good'); break
+        except Exception as e: print('build', go+1, type(e).__name__, str(e)[:70])
+    C_ = {'6061': AL, 'print': DK, 'acetal': DK, 'print_or_6061': AL}; M = [(n, k, C_[m]) for k, (n, m) in K['MADE_C'].items()]; two = {'ebarB': 'E7_display_bar_second', 'eclid': 'E5_camera_cover'}
+    write(OUT+'/camera_box', 'Camera box rev A', 'Camera_box_revA', [(n, Q[k], c, None) for n, k, c in M if k != 'eclid'], [(two.get(k, ('REF_haas_' if k[0] == 'h' else 'buy_')+k), s, REF if k[0] == 'h' else BUY) for k, s in P.items() if (k not in K['MADE_C'] or k == 'eclid') and k[0] != 'q' and not k.startswith(('hk','hlgrn','hlred'))])
+    f = Step('Camera box rev A, E5_camera_cover'); f.head(); f.part('E5_camera_cover', [brep(Q['eclid'], 'E5_camera_cover')], AL); p = OUT+'/camera_box/machined/E5_camera_cover.step'; f.save(p); print('E5_camera_cover, drawn flat, read back %.4f%% off' % (100*back(p, {'E5_camera_cover': Q['eclid'].vol()})[1]))
 shutil.rmtree(TMP, ignore_errors=True)
