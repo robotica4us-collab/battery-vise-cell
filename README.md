@@ -27,8 +27,8 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | | | Where it comes from |
 |---|---|---|
 | Part, as drawn | 4 x 6 x 1.5 in blank, 10 lb at most | trays, caps and flip shoe are drawn for this blank |
-| Gripper range | 0.1 to 5.1 in wide, in 29 finger positions 1/8 in apart, each good for 1.5 in | drawing |
-| Handling time | about 2.7 minutes a part, without cutting | simulated |
+| Gripper range | parts 0.1 to 4.7 in wide, in 29 finger positions 1/8 in apart, each good for 1.1 in | drawing |
+| Handling time | about 3.6 minutes a part with the probe check, 2.8 without it, plus cutting | simulated |
 | Order to clamped | about 6 seconds | simulated |
 | Clamps on one pack | about 1,090 at 15 ft-lb | estimated |
 | Vise drive | 9.6 x 4.5 x 3.5 in, 8.7 lb, with its battery | drawing |
@@ -49,13 +49,14 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 
 ## Where to start
 
-1. Read [Check these first](docs/manual.md#check-these-first). Eight things about your machine decide whether this fits.
+1. Read [Check these first](docs/manual.md#check-these-first). Nine things about your machine decide whether this fits.
 2. Look through the [parts to make](docs/parts-and-stock.md).
-3. Buy the rows marked **first** in the [build list](docs/build-list.md), about $562, and do the [bench test](firmware/README.md#bench-test-with-no-vise-and-no-machine). It shows whether the idea holds up before you cut metal.
+3. Buy the rows marked **first** in the [build list](docs/build-list.md), about $562, and do the [bench test](firmware/README.md#bench-test-with-no-vise-and-no-machine). It shows whether the idea holds up before you cut the big parts. The hub is the only one you have to make for it.
 
 ## Not settled yet
 
 - The vise drives stick out 4.5 in past the front of the vises. That is 3 in past the tip of the vise’s hex. Measure from there to the door, and try the [fit gauge](step/fit_gauge/DX6_fit_gauge.stl) on your vises, before you cut the housings.
+- Everything assumes the vise screw moves the jaw 0.100 in a turn. Kurt's manual doesn't say. Turn the handle ten turns and measure: it should be 1.000 in. If it isn't, change `IN` in [`firmware/relay_box/page.h`](firmware/relay_box/page.h). It clamps either way, but the openings on the phone page would be wrong.
 - Each drive is 9.6 in wide with its battery and the plug in its end. Between the two drives that leaves 4.5 in. Batteries come out at the front.
 - The joint maker's drawings don't label the hole angles. Check them on the part, along with the 24.3 mm circle on the gripper's joint.
 - The battery shop doesn't list the size of its pack. With its protection board taped on it has to fit 72 x 58 x 46 mm. Measure it before you cut the housing.

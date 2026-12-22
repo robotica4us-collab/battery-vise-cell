@@ -91,7 +91,7 @@ export function pose(run, byId, meshes, t, now, on) {
 Run.prototype.stateA = function (t) { const i = this.i, a = this.state(t).a; this.i = i; return a; };
 
 export const D = {
-  file: 'cell.json', bytes: 851967, run: 'run.json', size: 'Two vises, two trays, one gripper', front: 'table', tabs: ['run', 'parts', 'checks'],
+  file: 'cell.json', bytes: 851935, run: 'run.json', size: 'Two vises, two trays, one gripper', front: 'table', tabs: ['run', 'parts', 'checks'],
   shell: [], home: { az: -1.22, el: .62 }, open: { az: -1.22, el: .62 }, homeTall: { az: -1.16, el: .74 }, openTall: { az: -1.16, el: .74 },
   views: { top: [-Math.PI / 2, Math.PI / 2], front: [-Math.PI / 2, 0.02], side: [0, 0.02], under: [-Math.PI / 2, -Math.PI / 2] },
   fitPts: [[-660, -115, -40], [660, -115, -40], [-660, 457, 0], [660, 457, 0], [-560, 60, 190], [560, 60, 190], [-560, 400, 190], [560, 400, 190], [0, 228, 330]], viseFit: [],
@@ -100,7 +100,7 @@ export const D = {
 
 // ---------------------------------------------------------------- notes. at = [step, which one, seconds into it] stops the run there
 export const NOTES = [
-  { t: 'What one round does', at: [8, 1, 5], p: ['Fan off the chips. Finished part from vise 2 into the left tray. Part from vise 1, turned over, into vise 2. New blank into vise 1. Then both cuts.', 'The handling takes about 2.7 minutes a round in my simulation, plus your cutting time. The machine does it alone until the right tray is empty.'],
+  { t: 'What one round does', at: [8, 1, 5], p: ['Fan off the chips. Finished part from vise 2 into the left tray. Part from vise 1, turned over, into vise 2. New blank into vise 1. Then both cuts.', 'The handling takes about 3.6 minutes a part in my simulation with the probe check, 2.8 without it, plus your cutting time. The machine does it alone until the right tray is empty.'],
     look: { az: -1.2, el: .5, at: [-120, 220, 120], r: 290 }, marks: [] },
   { t: 'How the blanks stay clean', at: [5, 1, 3.5], p: ['Every stack wears a cap that hangs down over the top blank. Before a blank comes out, the gripper lifts the cap and parks it on the stack beside it. Before any cutting starts, the cap goes back on.', 'The trays stand behind splash walls, and the blanks sit 3/4 in above the tray floor, so chips that fall in have room. The chip fan passes over the caps before they are lifted.'],
     look: { az: -1.05, el: .55, at: [430, 230, 130], r: 210 }, marks: [{ k: 'tag', c: [510, 311, 188], t: 'Caps', o: [0, -50] }, { k: 'tag', c: [284, 200, 140], t: 'Splash wall', o: [-10, 120] }] },

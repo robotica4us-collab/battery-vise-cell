@@ -43,8 +43,9 @@ struct Rig : Board { virtual ~Rig() {}
   void canSend(const Frame &f) override { j.can(f); }
   bool canRead(Frame &f) override { if (j.out.empty()) return false; f = j.out.front(); j.out.pop_front(); return true; }
   float battery() override { return j.volts; }
+  double spikes = 0;                                                              // how many of its readings are wrong while the joint is on, 0.002 = 1 in 500
   int sensor = 0; bool chip = false;                                              // sensor 0 = works, 1 = stuck on, -1 = cable cut. chip : the screw gets tight on a chip, not on the part
-  bool clampSensor() override { return sensor ? sensor > 0 : !chip && j.L.contact < 10 && j.th > j.L.contact-j.L.pin; }
+  bool clampSensor() override { bool x = sensor ? sensor > 0 : !chip && j.L.contact < 10 && j.th > j.L.contact-j.L.pin; return spikes > 0 && j.on && rnd() < spikes ? !x : x; }
   void store(const Saved &s) override { flash = s; hasFlash = true; stores++; }
   void boot(uint32_t ms) { d = Device(); j.setPower(false); d.begin(this, hasFlash ? &flash : nullptr, unit, 1, ms); asleep = false; }
   bool ears(uint32_t ms) const { return powered && !frozen && (!asleep || (int32_t)(earsUntil-ms) > 0); }

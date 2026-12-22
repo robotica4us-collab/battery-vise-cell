@@ -19,6 +19,7 @@ for t in checks light stop_early times fuzz fuzz_g; do g++ -std=c++17 -O2 -w -DC
 say "everyday cycles, wiring faults, power cuts, lost radio"; build/checks > build/checks.txt || true; grep FAIL build/checks.txt && bad "checks"; tail -1 build/checks.txt
 say "RESET at every moment of the start of a move"; build/stop_early || bad "stop_early"
 say "how close the torque lands"; build/light
+say "the same, if the vise screw moves the jaw 0.25 in a turn"; SCREW=2.5 build/light
 say "how long each order takes"; build/times
 n=40; [ "$1" = long ] && n=1500
 say "random trouble, vise"; build/fuzz 0 $n > build/fuzz.txt || bad "fuzz"; grep "rule breaks" build/fuzz.txt

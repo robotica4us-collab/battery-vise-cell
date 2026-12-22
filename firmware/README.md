@@ -1,6 +1,6 @@
 # Program for the vise drives, the gripper and the relay box
 
-Version 3.3, December 20, 2026. Two Arduino sketches:
+Version 3.4, December 21, 2026. Two Arduino sketches:
 
 | Folder | Goes in | Board |
 |---|---|---|
@@ -11,7 +11,16 @@ Load the same version on every board. Boards with different versions ignore each
 
 **It has never run on the real boards.** It compiles against stand-ins for the board libraries, and the logic runs against a simulated joint, vise, sensor, gripper, radio and Haas. Expect to fix small things on the first day, and do the bench test below before it goes near a machine.
 
-Changed since 3.1: it won't compile until you pick your own key and password. Nothing else.
+What changed:
+
+- **3.4:** five fixes for the vise drives, all found in simulation.
+  - A sensor pin that trips closer to the part than expected could make Learn part time out, or a light clamp come out much too tight. Now the jaw backs off, meets the part again slowly and remembers the distance.
+  - After you turned the torque down with a part clamped, Open could get stuck. Now it pulls harder if the screw doesn't come loose.
+  - Learn part on a part that was already tight left it at the old torque. Now it loosens it first.
+  - A clamp under 30 in-lb could stop with a fault because the joint starts slowly. It doesn't anymore.
+  - One false reading from the sensor, from motor noise for example, could make a light clamp fail. Now it takes three in a row.
+- **3.3:** a 9 V cell keeps the controller on while the battery is out, and the page says so. The gripper got its Finger tooth setting.
+- **3.2:** it won't compile until you pick your own key and password.
 
 ## Load it
 
@@ -22,7 +31,7 @@ Changed since 3.1: it won't compile until you pick your own key and password. No
 
 ## Bench test, with no vise and no machine
 
-You need one joint, one swap pack with its battery plug, a 9 V cell, one drive board, the power switch, the converter and the relay box.
+You need one joint, one swap pack with its battery plug, a 9 V cell, one drive board, the power switch, the converter and the relay box. The torque test in step 5 also needs the hub, part B3, with its screws and dowels. It is the only part you have to make first.
 
 | From | To |
 |---|---|
@@ -113,4 +122,4 @@ sh test/run.sh long     many more random moves
 sh test/serve.sh        the phone page with simulated vises behind it, at http://127.0.0.1:8123
 ```
 
-What they cover: 95 checks of everyday cycles and 96 kinds of wiring fault, 1,734 stops at every moment of the start of a move, and random moves with RESETs, lost radio, power cuts and joint errors thrown in. The rule they hold it to is that the box never reports "clamped" when the simulated vise is loose or empty, or "holding" when the simulated gripper isn't. The longest run so far was 228,000 random moves without breaking it. Simulated clamps from 20 in-lb to 25 ft-lb land within about 7 in-lb of the setting.
+What they cover: 99 checks of everyday cycles, 96 tries with broken, swapped or shorted wires, 1,734 stops at every moment of the start of a move, and random moves with RESETs, lost radio, power cuts and joint errors thrown in. The rule they hold it to is that the box never reports "clamped" when the simulated vise is loose or empty, or "holding" when the simulated gripper isn't. The longest run so far was 228,000 random moves without breaking it. Simulated clamps from 20 in-lb to 25 ft-lb land within about 7 in-lb of the setting, with the sensor pin tripping anywhere from 0.01 to 0.04 in before the jaw meets the part.

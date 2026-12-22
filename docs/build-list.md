@@ -10,7 +10,7 @@ Everything to buy comes to about **$2,548**, without the metal, without the Haas
 | Relay box and Haas | $81.73 |
 | Trays and fan | $485.97 |
 
-Rows marked **first** are one of each for the [bench test](../firmware/README.md#bench-test-with-no-vise-and-no-machine) of a single vise drive, about $561.78. Buy those, run the test, and order the rest once it passes.
+Rows marked **first** are one of each for the [bench test](../firmware/README.md#bench-test-with-no-vise-and-no-machine) of a single vise drive, about $561.78. Buy those, make one hub (part B3), run the test, and order the rest once it passes.
 
 The parts to cut are in [parts-and-stock.md](parts-and-stock.md).
 
@@ -137,7 +137,7 @@ McMaster sells screws by the pack, 25 to 100 at a time and roughly $10 a pack. T
 | M4 x 10 cap head, stainless | 12 | Battery covers | Slip a 3 x 1 mm O-ring over each one behind the cover, so it stays in the cover. | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m4-1/length~10-mm/) |
 | O-ring 3 x 1 mm | 12 | On the battery cover screws |  | [McMaster](https://www.mcmaster.com/products/o-rings/system-of-measurement~metric/id~3-mm/width~1-mm/) |
 | M2.5 x 6 cap head | 4 | Battery plug |  | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m2-5/length~6-mm/) |
-| M8 x 1.25 thread insert, 12 mm long | 4 | Side clamps, in the housing | Steel threads in the aluminum arms. Drill 8.4 mm and use the tap for the insert. | [McMaster](https://www.mcmaster.com/products/helicoils/thread-size~m8-2/) |
+| M8 x 1.25 thread insert, 16 mm long | 4 | Side clamps, in the housing | Steel threads in the aluminum arms. Drill 8.4 mm, use the tap for the insert, and set it just below the outside. | [McMaster](https://www.mcmaster.com/products/helicoils/thread-size~m8-2/) |
 | 3/8 NPT plug, nylon | 2 | Side hole in the battery end | McMaster 3736K233, 13/16 in long, 21/32 in hex. PTFE tape on the thread. Its end has to stay flush inside, or it touches the pack. | [McMaster](https://www.mcmaster.com/3736K233/) |
 | M6 cap head | 4 | Clip holder to robot | Length to suit your robot flange. | [McMaster](https://www.mcmaster.com/products/socket-head-screws/thread-size~m6-2/) |
 
@@ -175,7 +175,7 @@ Lengths have an inch or more to spare.
 
 | From | To | AWG | Color | Cut to, in | Notes |
 |---|---|---|---|---:|---|
-| Battery plug, + | Switch VIN | 16 | Red | 12 | 15 A fuse at the switch end. Through the wire hole, up beside the joint and over its back. |
+| Battery plug, + | Switch VIN | 16 | Red | 12 | 15 A fuse right behind the plug, inside the wire hole. Then up beside the joint and over its back. |
 | Battery plug, - | Switch GND | 16 | Black | 14 | Same way. |
 | 9 V snap, - | Battery plug, - | 26 | Black | 4 | The snap’s own lead, soldered on with the black 16 AWG. |
 | 9 V snap, + | Backup wire | 26 | Red | 4 | The snap’s own lead, spliced in the wire hole. |

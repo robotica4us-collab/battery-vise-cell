@@ -33,7 +33,7 @@ Units are mm. The vise drive's origin is the axis of the vise screw at the front
 | `check_travel.py` | the gripper's jaws over their whole travel |
 | `check_fixtures.py` | trays, flip station, vise and table |
 | `haas.py`, `cellsim.py` | a strict stand-in for the Haas control, and the table it works on. Stops on any code it doesn't know |
-| `check_clearance.py` | the room round the gripper and the part it carries, every few millimeters along the whole program. Takes about 5 minutes |
+| `check_clearance.py` | the room round the gripper and the part it carries, every few millimeters along the whole program. Takes 10 minutes or more, and a lot of memory |
 | `parts/check.py` | every note on the parts page points at real faces, and every stock size is big enough |
 | `parts/features.py`, `reach.py`, `sides.py` | inside corners with their reach, what an end mill can't get to, how few sides a part can be cut from |
 

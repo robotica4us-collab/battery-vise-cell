@@ -6,7 +6,7 @@ How to put the relay box, the vise drives, the gripper and the trays on a Haas V
 
 ## Check these first
 
-Eight things decide whether this works on your machine as drawn. Look inside the cabinet only with the power off, as in step 1.
+Nine things decide whether this works on your machine as drawn. Look inside the cabinet only with the power off, as in step 1.
 
 | What | Where to look | If it isn't there |
 |---|---|---|
@@ -16,6 +16,7 @@ Eight things decide whether this works on your machine as drawn. Look inside the
 | Macros | In MDI, run `#500=1.` An alarm means the option is missing. | Use the [no_macros](../gcode/no_macros) folder of the G-code. |
 | Room at the front | The vise drives stick out 4.5 in past the front of the vises, which is 3 in past the tip of the hex. Bring the table all the way forward and measure from that tip to the inside of the door. With 6.5 in there, 3.4 in is left. | Don't cut the housings until it clears. |
 | Room beside each drive | Each drive is 9.6 in wide with the plug in its end. It reaches 5.6 in to your left of the vise screw and 4.0 in to your right. Between the two drives that leaves 4.5 in. Batteries come out at the front, so nothing has to fit in there. | Move the vises apart a little, and the offsets with them. |
+| Vise screw | Turn the handle exactly ten turns and measure how far the jaw moves. I assumed 1.000 in, because Kurt's manual doesn't say. | With another number it still clamps, but the openings on your phone are wrong. Put a tenth of what you measured after `IN=` near the top of the script in `relay_box/page.h`. |
 | Side windows | A loaded tray needs an opening 14.5 in wide, measured front to back, and 8 in high above the table. | Leave the trays in and load them through the front door. |
 | Three tool pockets in a row | The gripper is a large tool. It needs an empty pocket on each side. | Move your other tools. |
 
@@ -46,7 +47,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 ## 2. Load the programs
 
 1. **Boards.** Put the program on the relay box, both vise drives and the gripper, the way the [firmware read-me](../firmware/README.md) says. Use the same version on all four, because different versions ignore each other.
-2. **Bench test.** Do the whole test in that read-me on a table, torque wrench included, before anything goes on the machine.
+2. **Bench test.** Do the whole test in that read-me on a table, torque wrench included, before anything goes on the machine. The hub is the only part you have to make for it.
 3. **G-code.** Copy the folder that fits your control from a USB stick: [with_macros](../gcode/with_macros) or [no_macros](../gcode/no_macros).
 
 ## 3. Try the wiring
@@ -87,7 +88,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 2. **Tool table.** Tool 20, GRIPPER. Mark it Large and Heavy, and leave the pockets on both sides empty.
 3. **Find zero.** With nothing in the jaws, press Find zero on your phone. The jaws close until they meet the stop ring, then park 3.60 in apart.
 4. **Widths.** For a 4 in blank: Finger tooth 0, Opens to 4.4 in, Smallest part 3.85 in.
-5. **Another part width.** With the gripper out of the machine, pick the tooth: 3.9 in minus the part's width, times 8. A 3 in part goes on tooth 7, and anything over 3.9 in on tooth 0. Take both M5 screws out of each finger, brush the teeth, line the finger up with its number and put the screws back in the two holes you see through the slot, 3 ft-lb. Both fingers go on the same tooth. Then type the tooth number and the new widths in on your phone. Tooth 28 is the last one, for parts under 1.6 in.
+5. **Another part width.** With the gripper out of the machine, pick the tooth: 3.9 in minus the part's width, times 8. A 3 in part goes on tooth 7, and anything from 3.9 to 4.7 in on tooth 0. Wider doesn't fit. Take both M5 screws out of each finger, brush the teeth, line the finger up with its number and put the screws back in the two holes you see through the slot, 3 ft-lb. Both fingers go on the same tooth. Then type the tooth number and the new widths in on your phone. Tooth 28 is the last one.
 6. **Length offset.** Touch off on the fingertips with the jaws closed.
 7. **Charge it.** Unscrew the cap on top and plug the charger cord in, 25.2 V and 3 A or less. Put the cap back on before the gripper goes into the machine.
 8. **Grip.** Squeeze a small load cell or a spring scale between the pads. It should read about 106 lb. Correct it with Torque correction.
@@ -118,7 +119,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 
 These steps are for the macro version. Without macros, send the orders with `M98 P8131` to `P8137`, check the offsets by jogging, and run O08150. It always runs one full tray of 12 and has nothing to set.
 
-1. **Settings.** Open O08101 and put in your part size. It is set for 4 x 6 x 1.5 in blanks. Trays, caps and the flip shoe are drawn for that size. Put your probe's tool number in `#10027`, or 0 for no probe check.
+1. **Settings.** Open O08101 and put in your part size. It is set for 4 x 6 x 1.5 in blanks. Trays, caps and the flip shoe are drawn for that size, and a 1.5 in thick part longer than 6.4 in can't be turned over. Put your probe's tool number in `#10027`, or 0 for no probe check.
 2. **Orders, one at a time.** Door closed, gripper high above the table. In MDI: `G65 P8110 C6.` opens the jaws, `C5.` grips, `C7.` closes them for the carousel. `C1.` and `C2.` clamp and open vise 1, `C3.` and `C4.` vise 2.
 3. **Look at every offset.** With the gripper in the spindle, run `G65 P8101`, then `G154 P21`, then `G65 P8111 X0 Y0`. It stops high above the first stack. Jog down and look. Repeat for P22 to P25.
 4. **A full tray without cutting.** Run O08100 in single block with rapids at 5% and your hand on FEED HOLD. Nothing is counted yet, so it starts with the tray swap. Put a cap on every stack. The cutting programs are still empty and only stop with M00. Set `#10027` to 0 for this one, because uncut parts are too tall for the probe check.

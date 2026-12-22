@@ -29,7 +29,7 @@ YL, ZL, YC0, YCF = 57.5, -.5, 91.0, 95.0                        # ledge the plug
 SOCK = (63.6, 14.95)                                            # XT60E-M on the ledge (x, z), long side up and down, screws 20.4 apart
 PASS = (45.0, 21.5)                                             # wire hole to the controller's side (y, z), drilled from the battery end
 LEAD = (56.4, 22.3)                                             # hole for the 9 V leads (x, z)
-WELL = (32.5, 39.5, 18.0, 31.5)                                 # corner beside the joint where the wires go up : x, x, z, z
+WELL = (32.5, 39.2, 18.0, 30.9)                                 # corner beside the joint where the wires go up : x, x, z, z
 DS = [(x, s*38.5) for x in (52.5, 87.0, 121.0) for s in (1,-1)]  # 6 x M4, battery cover (x, z)
 def rr4(x0, y0, x1, y1, ra, rb, rc, rd):
     """rounded rectangle with its own radius at each corner, counter-clockwise from (x0, y0). 0 = sharp"""
@@ -63,13 +63,13 @@ def housing_b():
     r = RQ; L = [('l',(XQ0+r,-ZQ),(XQ1-r,-ZQ)),('a',(XQ1-r,-ZQ),(XQ1,-ZQ+r),(XQ1-r,-ZQ+r),True),('l',(XQ1,-ZQ+r),(XQ1,ZQ-r)),('a',(XQ1,ZQ-r),(XQ1-r,ZQ),(XQ1-r,ZQ-r),True),('l',(XQ1-r,ZQ),(XP0+r,ZQ)),('a',(XP0+r,ZQ),(XP0,ZQ-r),(XP0+r,ZQ-r),True),
         ('l',(XP0,ZQ-r),(XP0,ZL)),('l',(XP0,ZL),(XQ0+r,ZL)),('a',(XQ0+r,ZL),(XQ0,ZL-r),(XQ0+r,ZL-r),True),('l',(XQ0,ZL-r),(XQ0,-ZQ+r)),('a',(XQ0,-ZQ+r),(XQ0+r,-ZQ),(XQ0+r,-ZQ+r),True)]
     b = cut(b, slab((0,YL+1,0), mY, X, L, YL+1-YQ0)); e = .01; b = cut(b, bxy(XQ0-e, XQ1+e, YL, BY1+5, -ZQ-e, ZQ+e, RQ))
-    x0, z0 = SOCK; b = cut(b, bxy(x0-4.1, x0+4.1, 39.5, YL-7, z0-8.0, z0+8.0, 4.0)); b = cut(b, bxy(x0-4.3, x0+4.3, YL-7.5, YL+1, z0-8.2, z0+8.2, 1.5))
+    x0, z0 = SOCK; b = cut(b, bxy(x0-4.1, x0+4.1, 39.5, YL-7, z0-8.0, z0+8.0, 4.0)); b = cut(b, bxy(x0-4.3, x0+4.3, YL-8.4, YL+1, z0-8.2, z0+8.2, 1.5))   # deep enough to break into the wire hole cleanly
     b = cut(b, [cyl((x0,YL-6.5,z0+s*10.2), Y, 1.025, 7.5) for s in (1,-1)]); b = cut(b, cyl((LEAD[0],PASS[0],LEAD[1]), Y, 1.75, YL+1-PASS[0]))   # M2.5 for the plug, hole for the 9 V leads
     b = cut(b, bxy(WELL[0], WELL[1], 39.8, BY1+5, WELL[2], WELL[3], 3.2)); b = cut(b, cyl((36.0,*PASS), X, 5.1, 60.0)); b = cut(b, cyl((112.0,*PASS), X, 7.34, XH1+1-112.0))      # well beside the joint, wire hole, 3/8 NPT where it leaves the housing
     b = cut(b, cut(slab((0,BY1+3,0), mY, X, bay_path(1.4), 4.5), slab((0,BY1+4,0), mY, X, bay_path(-1.4), 6.5)))
     return cut(b, [cyl((x,BY1-10,z), Y, 1.65, 11) for x, z in DS])
 def cover_b():
-    c = slab((0,YF,0), mY, X, OUTLINE, FL, (), 1.0, 0); c = fuse(c, turn((0,BY1+2,0), Y, [(0,0),(R_CAN,0),(R_CAN,42),(R_CAN-2,44),(0,44)])); x0, x1, z0, z1 = WELL; c = fuse(c, bxy(-48.5, -20, BY1+3, YE-2.2, -13, 13, 5)); lug = lambda o: slab((0,YE-3.2,0), mY, X, o, YE-3.2-BY1-3); c = fuse(c, lug(rr4(16, -14, x1+4.4, z1+3.9, 0, 0, 10, 0)), lug(rr4(-x1-4.4, 5, -16, z1+3.9, 0, 0, 0, 10)))      # room for the joint's plug, and for the wires on both sides
+    c = slab((0,YF,0), mY, X, OUTLINE, FL, (), 1.0, 0); c = fuse(c, turn((0,BY1+2,0), Y, [(0,0),(R_CAN,0),(R_CAN,42),(R_CAN-2,44),(0,44)])); x0, x1, z0, z1 = WELL; c = fuse(c, bxy(-48.5, -20, BY1+3, YE-2.2, -13, 13, 5)); lug = lambda o: slab((0,YE-3.2,0), mY, X, o, YE-3.2-BY1-3); c = fuse(c, lug(rr4(16, -14, x1+4.7, z1+3.9, 0, 0, 10, 0)), lug(rr4(-x1-4.7, 5, -16, z1+3.9, 0, 0, 0, 10)))      # room for the joint's plug, and for the wires on both sides
     c = cut(c, cyl((0,BY1-2,0), Y, R_BORE, 44.0)); c = cut(c, bxy(-45, -18, BY1-3, YE-5.6, -9.5, 9.5, 4)); c = cut(c, bxy(18, x1, BY1-3, YE-6.1, z0, z1, 3.2), bxy(-x1, -18, BY1-3, YE-6.1, z0, z1, 3.2))
     c = cut(c, cyl((PXB,BY1-5,PZB), Y, 14.1, 30), [cyl((x,BY1-5,z), Y, 6.0, 30) for x, z in (BTNB, VENTB)])
     c = cut(c, [cyl((x,BY1-5,z), Y, 2.2, 30) for x, z in CS_B]); return cut(c, [turn((x,YF+.01,z), mY, [(0,0),(4.4,0),(2.19,2.21),(0,2.21)]) for x, z in CS_B])
@@ -79,7 +79,7 @@ def bcover_b():
     return cut(c, [cyl((x,BY1-1,z), Y, 2.25, FL+2) for x, z in DS], [cyl((x,YF-4.4,z), Y, 3.75, 6) for x, z in DS])   # M4 clearance, heads sunk 4.4
 def pack_b():
     """the swap pack : 6S 18650 block with its protection board taped on, as one piece, and a pull tab"""
-    put('pack', bxy(80.0, 119.0, 15.5, 84.5, -28, 28, 4)); put('bms', bx(78.3, 79.9, 19, 79, -18.25, 18.25, 1))
+    put('pack', bxy(80.0, 119.0, 15.5, 84.5, -28, 28, 4)); put('bms', bx(78.3, 79.9, 19, 79, -18.25, 18.25, .5))
     for i, (y, z) in enumerate([(33,-9), (33,9), (51,-9), (51,9)]): put('bf%d' % i, bx(76.5, 78.3, y-5, y+5, z-4, z+4, .4))
     put('ptab', bxy(93, 109, 84.5, 85.7, -12, 12, 2))
 def hub_b():

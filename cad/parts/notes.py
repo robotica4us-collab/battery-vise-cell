@@ -17,7 +17,7 @@ dict(k='B1', n='Housing', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar
   ('fit', 'The two clamp arms are part of it now, 6.016 in apart inside. That leaves 0.008 in a side on a 6 in vise. Measure yours first.', any_(flat(0, 76.4), flat(0, -76.4)), 'B'),
   ('cut', 'The arms stand 1.26 in off the back, so the block has to be 4 in thick and {chips}% of it turns into chips. Clear out between them from the back with a big cutter first.', any_(flat(1, -31.5), flat(1, 2.5)), 'B'),
   ('cut', 'Each arm has a slot for its brass pad, 0.65 in wide and open at the back, and a groove that makes room for the corner of the vise bed. One 1/4 in end mill does both, with 1.3 in of reach.', any_(lambda q: q.k == 'cyl' and abs(q.R-3.2) < .01 and q.lo[1] < -13, flat(1, -13.7)), 'B'),
-  ('fit', 'Put 12 mm steel thread inserts in the two M8 holes. You loosen these screws every time the drive comes off, and bare aluminum threads wear out. Drill for the insert, 8.4 mm, not for the thread.', hole(6.8), 'R'),
+  ('fit', 'Put 16 mm steel thread inserts in the two M8 holes. Shorter ones leave the screw too little thread. You loosen these screws every time the drive comes off, and bare aluminum threads wear out. Drill for the insert, 8.4 mm, not for the thread.', hole(6.8), 'R'),
   ('cut', 'Both bays, controller and battery, have the same R 0.260 corners. One 1/2 in end mill cuts them, with 2.5 in of reach. The battery bay is 2.12 in deep, the other 2.45 in.', cyl(6.6), 'T'),
   ('cut', 'Only 0.046 in of metal is left between the joint bore and the eight M4 screw holes. The robot joint sets that spacing.', any_(hole(4.4), cyl(30.65)), 'T'),
   ('cut', 'Both O-ring grooves are 0.110 in wide and 0.059 in deep. A 3/32 in end mill fits.', flat(1, 66.75), 'T'),

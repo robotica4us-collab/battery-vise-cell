@@ -45,7 +45,7 @@ struct SetRange { float least, most, start; };
 inline SetRange settingRange(bool grip, uint8_t key) {
   switch (key) {
     case KEY_TORQUE:    return grip ? SetRange{0.3f, 2.0f, 1.2f} : SetRange{1.69f, 41.0f, 13.56f};   // 15 in-lb to 30 ft-lb. A vise starts at 10 ft-lb, the gripper at about 106 lb a side
-    case KEY_OPEN:      return grip ? SetRange{0.5f, 6.7f, 3.6f} : SetRange{0.1f, 10.0f, 2.5f};    // 2.5 turns is 1/4 in on a DX6, what the pick-and-place G-code needs. The gripper's 3.6 turns is 4.39 in, enough for a 4 in part
+    case KEY_OPEN:      return grip ? SetRange{0.5f, 6.7f, 3.6f} : SetRange{0.1f, 10.0f, 2.5f};    // 2.5 turns is 1/4 in if the screw moves the jaw 0.1 in a turn, and 1/4 in is what the pick-and-place G-code needs. The gripper's 3.6 turns is 4.39 in, enough for a 4 in part
     case KEY_WINDOW:    return SetRange{0.0f, 2.0f, grip ? 0.0f : 0.5f};
     case KEY_END:       return SetRange{0.0f, 6.5f, 1.2f};                                          // 3.84 in
     case KEY_PARK:      return SetRange{0.1f, 6.5f, 0.15f};
@@ -54,7 +54,7 @@ inline SetRange settingRange(bool grip, uint8_t key) {
     case KEY_DIRECTION: return SetRange{-1.0f, 1.0f, 1.0f};
     case KEY_FAST:      return grip ? SetRange{20, 180, 150} : SetRange{5, 50, 46};
     case KEY_SENSOR:    return SetRange{0.0f, 1.0f, grip ? 0.0f : 1.0f};
-    case KEY_BASE:      return SetRange{0.0f, 150.0f, grip ? 90.5f : 0.0f};                        // 90.5 with the fingers on tooth 0, 3.175 less for each tooth in, 1.6 on tooth 28
+    case KEY_BASE:      return SetRange{grip ? 1.6f : 0.0f, 150.0f, grip ? 90.5f : 0.0f};                        // 90.5 with the fingers on tooth 0, 3.175 less for each tooth in, 1.6 on tooth 28
   }
   return SetRange{0, 0, 0};
 }
@@ -105,7 +105,7 @@ public:
     if ((act == DO_OPEN && s.state == IS_OPEN || act == DO_PARK && s.state == IS_PARKED) && known) { done = true; return; }   // already there. Never creep further out
     if (act == DO_PARK && (!grip || s.state == IS_CLAMPED) || act == DO_HOME && !grip || act == DO_LEARN && grip) { fault = F_REFUSED; return; }
     if (opens && !known || grip && act == DO_CLAMP && !known || !grip && act == DO_CLAMP && s.set[KEY_WINDOW] > 0 && !(known && s.learned)) { fault = F_LOST_PLACE; return; }
-    if (act == DO_CLAMP && fitted() && (felt || b->clampSensor()) && s.state != IS_CLAMPED) { fault = F_SENSE_ON; return; }      // it has to be off first, or it would prove nothing. Learning is done by a person who is looking
+    if (act == DO_CLAMP && fitted() && (felt || feltRaw && b->clampSensor()) && s.state != IS_CLAMPED) { fault = F_SENSE_ON; return; }      // it has to be off first, or it would prove nothing. Learning is done by a person who is looking
     if (!grip && volts < PACK_GONE) { fault = F_PACK_OUT; return; }       // swapping the pack : the 9 V cell only runs the controller
     if (volts < lim.empty) { fault = F_BATTERY; return; }
     before = s.state; moved = warm = cooling = false; haveAngle = false; asking = false; step = 0; tries = 0; begun = now; sagFor = wildFor = edgeFor = 0; pMaxAsked = false;
@@ -134,8 +134,8 @@ public:
         break;
       case APPROACH: approach(now); break;
       case BACKOFF:                // it met the part early, at speed. Back off a little and touch again slowly, the way a probe does
-        ramp = fminf(1, ramp + dt / 0.2f); push(-lim.seekTop, 0.5f * goal() + (loosen() - 0.5f * goal()) * ramp, true);
-        if (turns < touchAt - 0.10f) { gentle = true; go(APPROACH, now); } else if (since(now, t0, 2500)) end(F_STUCK, now);
+        ramp = fminf(1, ramp + dt / 0.2f); push(-lim.seekTop, 0.5f * goal() + (pry(now) - 0.5f * goal()) * ramp, true);
+        if (turns < touchAt - 0.10f) { gentle = true; crawling = false; go(APPROACH, now); } else if (since(now, t0, 2500)) end(F_STUCK, now);
         break;
       case SQUEEZE: squeeze(now); break;
       case HOLD:
@@ -155,7 +155,7 @@ public:
         }
         break; }
       case BREAK: {                // a tight screw needs more to open than it took to close
-        ramp = fminf(1, ramp + dt / 0.25f); push(-lim.seekTop, 0.5f * goal() + (loosen() - 0.5f * goal()) * ramp, true);
+        ramp = fminf(1, ramp + dt / 0.25f); push(-lim.seekTop, 0.5f * goal() + (pry(now) - 0.5f * goal()) * ramp, true);
         { float back = from - turns; if (back > 0.06f && -pull < 0.4f * lim.runTorque || turns < want + 0.1f) go(RUN, now); else if (back < 0.02f * (now - t0) / 700.0f - 0.02f || since(now, t0, 6000)) end(F_STUCK, now); }
         break; }
       case RUN: run(now); break;
@@ -184,7 +184,7 @@ public:
 private:
   enum Phase : uint8_t { REST, WAKE, READY, ENABLE, APPROACH, BACKOFF, SQUEEZE, HOLD, RELAX, BREAK, RUN, SETTLE, LETGO, SHUT };
   Board *b = nullptr; Joint joint; Phase phase = REST; uint8_t act = 0, before = 0, step = 0, tries = 0, askedReg = 0; JointNews news;
-  bool warm = false, cooling = false; uint32_t warmAt = 0; bool tripped = false, sawOff = false, sawIdle = false, crawling = false; float calm = 0, hold = 0, idle = 0, tripAt = 0, touchPull = 0, steadyFor = 0;
+  bool warm = false, cooling = false; uint32_t warmAt = 0; bool tripped = false, sawOff = false, sawIdle = false, crawling = false, pinWas = false; uint8_t pinFor = 0; float pinAt = 0; float calm = 0, swift = 0, hold = 0, idle = 0, tripAt = 0, touchPull = 0, steadyFor = 0;
   bool feltRaw = false; uint32_t feltAt = 0; bool moved = false, gentle = false, haveAngle = false, asking = false, answered = false, fresh = false, pMaxAsked = false; Frame answer;
   uint32_t restAt = 0, fullAt = 0, t0 = 0, begun = 0, lastTick = 0, lastNews = 0, asked = 0, n = 0;
   float dt = 0, lastAngle = 0, unrolled = 0, firstAngle = 0, base = 0, ramp = 0, sum = 0, heldAt = 0, touchAt = 0, lowAt = 0, lowPull = 0, from = 0, want = 0, slowFor = 0, slowSpeed = 0, looseFor = 0, stillFor = 0, sagFor = 0, wildFor = 0, edgeFor = 0, capNow = 0;
@@ -196,9 +196,10 @@ private:
   float drift() const { if (grip || act == DO_LEARN || s.idle <= 0 || !sawIdle) return 0; float d = idle - s.idle, top = fmaxf(0.3f, 0.5f * s.idle); return d > top ? top : d < -top ? -top : d; }   // the screw turns harder or easier than when it was learned : add that to the push
   float goal() const { float g = act == DO_HOME ? 0.35f * lim.runTorque : toJoint(s.set[KEY_TORQUE]) + drift(); return g < lim.topTorque ? g : lim.topTorque; }
   float loosen() const { float t = 1.6f * goal() + 0.12f * lim.topTorque; return t < lim.topTorque ? t : lim.topTorque; }
+  float pry(uint32_t now) const { float h = (now - t0) / 500.0f - 1; return loosen() + (h < 0 ? 0 : h > 1 ? 1 : h) * (lim.topTorque - loosen()); }   // if it does not come loose, pull harder. It may have been tightened at a higher setting
   float seek() const { float v = 0.5f * goal() / sqrtf(lim.mass * (s.stiff > 0 ? s.stiff : lim.hard)); return v > lim.seekTop ? lim.seekTop : v < 0.12f * lim.seekTop ? 0.12f * lim.seekTop : v; }   // a light clamp has to meet the part gently
   float creep() const { float v = 0.18f * goal() / sqrtf(lim.mass * (s.stiff > 0 ? s.stiff : lim.hard)); return v > lim.seekTop ? lim.seekTop : v < 0.05f ? 0.05f : v; }   // slow enough that the turning weight cannot push past the set torque
-  float lead() const { return s.lead > 0 ? s.lead : 0.15f; }
+  float lead() const { return s.lead > 0 ? s.lead : 0.10f; }   // how early the pin trips, a guess until it has been measured
   float fast() const { float v = s.set[KEY_FAST] * RPM, m = 5 * seek(); return v < m ? v : m; }
   float window() const { return s.set[KEY_WINDOW]; }
   bool checks() const { return !grip && act == DO_CLAMP && window() > 0 && s.learned && s.place; }
@@ -263,10 +264,13 @@ private:
   }
 
   void launch(uint32_t now) {
-    from = turns; lastNews = now; gentle = false; tripped = sawOff = sawIdle = crawling = false; steadyFor = 0; idle = s.idle > 0 ? s.idle : s.set[KEY_DRAG] + 0.5f; hold = 0.7f * idle; calm = 0;
+    from = turns; lastNews = now; gentle = false; tripped = sawOff = sawIdle = crawling = pinWas = false; pinFor = 0; steadyFor = 0; idle = s.idle > 0 ? s.idle : s.set[KEY_DRAG] + 0.5f; hold = 0.7f * idle; calm = swift = 0;
     if ((act == DO_OPEN || act == DO_PARK || act == DO_CLAMP && (grip || s.set[KEY_WINDOW] > 0)) && !s.place) { end(F_LOST_PLACE, now); return; }
     switch (act) {
-      case DO_CLAMP: case DO_LEARN: case DO_HOME: go(APPROACH, now); break;
+      case DO_CLAMP: case DO_LEARN: case DO_HOME:
+        if (act == DO_LEARN && fitted() && felt) { tripped = true; tripAt = touchAt = turns; go(BACKOFF, now); }      // already on the part, and nobody knows how tight. Loosen it first
+        else go(APPROACH, now);
+        break;
       case DO_OPEN: want = grip ? -s.set[KEY_OPEN] : s.clampAt - s.set[KEY_OPEN]; go(before == IS_OPEN || before == IS_PARKED || turns <= want + 0.1f ? RUN : BREAK, now); break;
       case DO_PARK: want = -s.set[KEY_PARK]; go(RUN, now); break;
       case DO_JOG_CLOSE: want = turns + 0.25f; go(RUN, now); break;
@@ -277,26 +281,28 @@ private:
   // close until the jaws meet something. The clamp sensor's pin stands out past the jaw, so it feels the part first. From there it creeps
   void feel(uint32_t now) {
     float most = fminf(fmaxf(0.9f * goal(), idle + fmaxf(1.2f, 0.6f * idle)), lim.runTorque), slow = fminf(lim.brake, (0.35f * most + 0.5f * idle) / lim.mass), sk = creep(), near = 0.03f, left;   // the screw's own friction helps it stop
-    bool x = b->clampSensor(); if (!x && !tripped) sawOff = true; if (x && !tripped) { tripped = true; tripAt = turns; }
-    if (tripped) left = sawOff ? tripAt + lead() - near - turns : 0; else left = 0.7f * (lead() - near);                // until the pin trips, only as fast as it could still stop in time
+    bool x = b->clampSensor(); if (x != pinWas) { pinWas = x; pinFor = 0; pinAt = turns; } if (pinFor < 3) pinFor++;      // three readings in a row, so a spike from the motor doesn't count
+    if (pinFor >= 3 && !tripped) { if (x) { tripped = true; tripAt = pinAt; } else sawOff = true; }
+    if (gentle) left = 0; else if (tripped) left = sawOff ? tripAt + lead() - near - turns : 0; else left = 0.7f * fmaxf(lead() - near, 0.03f);                // until the pin trips, only as fast as it could still stop in time
     float v = left > 0 ? fminf(s.set[KEY_FAST] * RPM, sqrtf(sk * sk + 2 * slow * left * TURN)) : sk, miss = v - speed;
     // hold the speed against the screw's friction : 'hold' is the push it takes to keep turning, trimmed all the time
     float room = most - hold; if (room < 0.1f * most) { hold = 0.9f * most; room = 0.1f * most; } float damp = room / v; if (damp > lim.dampTop || speed > 1.03f * v) damp = lim.dampTop;      // going too fast : brake with all it has
     float soft = fminf(room / v, lim.dampTop), gain = soft * soft / (2.6f * lim.mass); if (gain > 30) gain = 30; if (left <= 0 && !crawling) { crawling = true; hold = idle; } if (crawling && speed < 1.6f * v || !tripped && (fabsf(miss) < 0.3f * v || since(now, t0, 400) && speed < 0.5f * v)) hold += miss * gain * dt; if (hold < 0) hold = 0;
     capNow = most; float w = dir(); b->canSend(joint.push(w * v, damp, w * hold));
-    calm += (speed - calm) * fminf(1, dt / 0.05f); bool clear = !tripped || sawOff && crawling && turns < tripAt + 0.6f * lead();          // not touching anything yet
+    calm += (speed - calm) * fminf(1, dt / 0.05f); swift = fmaxf(speed, swift * (1 - fminf(1, dt / 0.08f))); bool clear = !tripped || sawOff && crawling && turns < tripAt + 0.6f * lead();          // not touching anything yet
     steadyFor = clear && speed > 0.4f * v && fabsf(speed - calm) / 0.05f * lim.mass < 0.25f ? steadyFor + dt : 0;
     if (steadyFor > 0.06f) { idle = sawIdle ? idle + (pull - idle) * fminf(1, dt / 0.1f) : pull; sawIdle = true; if (idle < 0) idle = 0; }                  // what it takes just to turn
     if (pull < idle + 0.15f * goal()) { lowAt = turns; lowPull = pull > 0 ? pull : 0; }
     if (turns > farthest()) { end(F_NO_PART, now); return; }
     bool slowed = since(now, t0, 120) && speed < 0.35f * v, pushed = pull - idle > fmaxf(0.25f, 0.12f * goal()) + (sawOff && turns < tripAt + 0.6f * lead() ? 0.5f * idle : 0) && speed < 0.6f * v;   // too early to be the part : more likely the screw sticking
-    if (left > 0 && slowed && (slowFor == 0 || speed > slowSpeed + 0.02f * v)) { slowFor = 0; slowSpeed = speed; }           // still speeding up is not the same as held up
-    slowFor = (left > 0 ? slowed && pull > 0.85f * most : pushed) ? slowFor + dt : 0;
-    if (slowFor > (left > 0 ? 0.035f : 0.02f)) {
+    if (left > 0 && slowed && (slowFor == 0 || speed > slowSpeed + 0.01f * v)) { slowFor = 0; slowSpeed = speed; }           // still speeding up is not the same as held up
+    slowFor = (left > 0 ? slowed && (tripped || pull > 0.85f * most) : pushed) ? slowFor + dt : 0;
+    if (slowFor > (left <= 0 ? 0.02f : tripped ? 0.035f : 0.06f)) {
       touchAt = turns; touchPull = pull > idle ? pull : idle;
       if (!tripped) end(F_NO_SENSE, now);                                              // it met something, and the pin did not feel it : not the part
       else if (checks() && turns < s.partAt - window()) end(F_BLOCKED, now);
-      else { if (sawOff && left <= 0) { float d = lowAt - tripAt; if (d > 0.03f && d < 0.8f) s.lead = s.lead > 0 ? 0.7f * s.lead + 0.3f * d : d; } if (act == DO_LEARN && sawIdle) s.idle = idle; go(SQUEEZE, now); }
+      else if (left > 0 || !gentle && swift > 2.2f * sk) go(BACKOFF, now);             // the pin tripped closer to the part than expected, so they met at speed. Back off, then creep and measure it
+      else { if (sawOff) { float d = lowAt - tripAt; if (d > 0.01f && d < 0.8f) s.lead = s.lead > 0 ? 0.7f * s.lead + 0.3f * d : d; } if (act == DO_LEARN && sawIdle) s.idle = idle; go(SQUEEZE, now); }
     }
     if (since(now, t0, act == DO_LEARN ? 90000 : 22000)) end(F_SLOW, now);
   }
