@@ -25,6 +25,10 @@ The steps hold the part 1 in above the vise bed and leave 0.74 in of grip. Cut t
 
 The drive is drawn for a Kurt DX6 with the center of its screw 1.448 in above the bottom of the vise. Measure yours.
 
+## vise_drive_print
+
+The vise drive drawn again for a 10 in FDM printer, one file for each part, where it sits in the drive. How to print it and put it together is in [print/8_vise_drive_for_a_10_inch_printer](../print/8_vise_drive_for_a_10_inch_printer).
+
 ## gripper
 
 One set.

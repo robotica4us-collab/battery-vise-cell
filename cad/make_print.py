@@ -94,7 +94,7 @@ README = """# 3D print files
 
 Every part of the build as an STL file, %(n)d parts and %(p)d pieces, and the camera box. Millimeters. The number after the x in a file name is how many to print. They stand the way they print with the least support.
 
-**A printed set is for checking fit and for showing.** Don't clamp, lift or cut with printed hubs, jaws, housings or gripper parts. They break. Never put the printed shank in the spindle.
+**The parts in folders 1 to 5 are for checking fit and for showing.** They are the metal parts as plastic. Don't clamp, lift or cut with them. They break. Never put the printed shank in the spindle.
 
 | Folder | What is in it |
 |---|---|
@@ -103,6 +103,7 @@ Every part of the build as an STL file, %(n)d parts and %(p)d pieces, and the ca
 | `5_long_parts_cut_to_fit_a_10_inch_printer` | the five parts longer than 10 in, cut in two or four with jigsaw tabs. Print these instead of the whole ones, and glue them |
 | `6_dummies_of_bought_parts` | stand-ins for the motors, batteries and controllers, so a printed drive goes together without buying them |
 | `7_camera_box` | the camera box on top of the Haas's control, %(en)d pieces. A first draft: check the sizes of your control before you print it |
+| [`8_vise_drive_for_a_10_inch_printer`](8_vise_drive_for_a_10_inch_printer) | the vise drive drawn again for filament: no supports, inserts instead of threads, up to 6 ft-lb. This one is for trying it out with a motor in it |
 
 After printing, tap the threads, because holes for threads are drawn at the tap drill. Holes come out a little small: run a drill through the ones for screws and dowels.
 
@@ -147,7 +148,9 @@ The files are written by [`cad/make_print.py`](../cad/make_print.py).
 if __name__ == '__main__':
     import shutil
     from notes import P; DEFS = {d['k']: d for d in P}; only = sys.argv[1:] == ['camera']; INFO = os.path.join(REPO, 'cad', 'print_info.json')
-    if os.path.isdir(OUT) and not only: shutil.rmtree(OUT)
+    if os.path.isdir(OUT) and not only:
+        for d in os.listdir(OUT):                                # folder 8 comes from make_print_drive.py
+            if not d.startswith('8_') and os.path.isdir(os.path.join(OUT, d)): shutil.rmtree(os.path.join(OUT, d))
     if only: shutil.rmtree(OUT+'/7_camera_box', ignore_errors=True)
     out = [r for r in json.load(open(INFO)) if r['id'] not in BOX] if only else []
     def save(folder, name, q, V, T, **more):

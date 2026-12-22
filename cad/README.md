@@ -19,6 +19,7 @@ The comments and names are terse. The code was written fast, for one machine.
 |---|---|
 | `vise.py` | the Kurt DX6, simplified, and helper shapes. Change `SCREW_H` here if your vise screw sits at another height |
 | `drive_b.py`, `wires_b.py`, `sensor_b.py` | the vise drive, its wires, the jaws with the clamp sensor |
+| `print_b.py` | the vise drive drawn again for a 10 in FDM printer. Runs after the three above |
 | `gripper.py` | the gripper and its tool holder |
 | `cell.py` | trays, caps, flip shoe, and where everything stands on the table. The blank size is here |
 | `model2.py` | puts one drive or one gripper together |
@@ -30,6 +31,7 @@ Units are mm. The vise drive's origin is the axis of the vise screw at the front
 | File | What it checks |
 |---|---|
 | `check_drive.py drive` or `gripper` | every pair of parts that come near each other, cut against each other |
+| `check_print.py` | the same for the printed vise drive, and for every part what hangs in the air on the printer and which walls are thin |
 | `check_travel.py` | the gripper's jaws over their whole travel |
 | `check_fixtures.py` | trays, flip station, vise and table |
 | `haas.py`, `cellsim.py` | a strict stand-in for the Haas control, and the table it works on. Stops on any code it doesn't know |
@@ -44,6 +46,7 @@ Units are mm. The vise drive's origin is the axis of the vise screw at the front
 | File | What it writes |
 |---|---|
 | `make_step.py` | `../step` |
+| `make_print_drive.py` | the printed vise drive, `../print/8_vise_drive_for_a_10_inch_printer` and `../step/vise_drive_print` |
 | `fit_gauge.py` | `../step/fit_gauge`, a print of the drive's mounting side to try on the vise |
 | `make_web.py` | `joint.json`, `gripper.json` and `cell.json` in `../web` |
 | `make_run.py` | `run.json`, the recorded run the page plays back |

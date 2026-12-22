@@ -1,4 +1,4 @@
-"""The whole model.  make_b() : one vise drive with the clamp sensor, on its vise.   make_g() : the gripper in its tool holder.   make_c() : the camera box on the Haas's control.   All give back (solids by name, the names and sizes they were drawn with).
+"""The whole model.  make_b() : one vise drive with the clamp sensor, on its vise.   make_p() : the same drive for a 3D printer.   make_g() : the gripper in its tool holder.   make_c() : the camera box on the Haas's control.   All give back (solids by name, the names and sizes they were drawn with).
 python3 model2.py builds all three and says whether every solid is closed."""
 import math, os, time
 import meshkit
@@ -10,6 +10,9 @@ def _ns(*files):
     return ns
 def make_b():
     K = _ns('vise.py', 'drive_b.py', 'wires_b.py', 'sensor_b.py'); K['build_b'](); K['wires_b'](); K['sensor_b'](); return {k: v for k, v in K['P'].items() if v is not None}, K
+def make_p():
+    """the vise drive again, drawn for a 10 in FDM printer"""
+    K = _ns('vise.py', 'drive_b.py', 'wires_b.py', 'sensor_b.py', 'print_b.py'); K['build_b'](); K['wires_b'](); K['sensor_b'](); K['build_p'](); return {k: v for k, v in K['P'].items() if v is not None}, K
 def make_g(n=0):
     """n : how many teeth in from the outer end the fingers sit, 0 to 28"""
     K = _ns('vise.py', 'wires_b.py', 'gripper.py'); K['build_g'](n); return {k: v for k, v in K['P'].items() if v is not None}, K

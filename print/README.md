@@ -2,7 +2,7 @@
 
 Every part of the build as an STL file, 34 parts and 119 pieces, and the camera box. Millimeters. The number after the x in a file name is how many to print. They stand the way they print with the least support.
 
-**A printed set is for checking fit and for showing.** Don't clamp, lift or cut with printed hubs, jaws, housings or gripper parts. They break. Never put the printed shank in the spindle.
+**The parts in folders 1 to 5 are for checking fit and for showing.** They are the metal parts as plastic. Don't clamp, lift or cut with them. They break. Never put the printed shank in the spindle.
 
 | Folder | What is in it |
 |---|---|
@@ -11,6 +11,7 @@ Every part of the build as an STL file, 34 parts and 119 pieces, and the camera 
 | `5_long_parts_cut_to_fit_a_10_inch_printer` | the five parts longer than 10 in, cut in two or four with jigsaw tabs. Print these instead of the whole ones, and glue them |
 | `6_dummies_of_bought_parts` | stand-ins for the motors, batteries and controllers, so a printed drive goes together without buying them |
 | `7_camera_box` | the camera box on top of the Haas's control, 13 pieces. A first draft: check the sizes of your control before you print it |
+| [`8_vise_drive_for_a_10_inch_printer`](8_vise_drive_for_a_10_inch_printer) | the vise drive drawn again for filament: no supports, inserts instead of threads, up to 6 ft-lb. This one is for trying it out with a motor in it |
 
 After printing, tap the threads, because holes for threads are drawn at the tap drill. Holes come out a little small: run a drill through the ones for screws and dowels.
 

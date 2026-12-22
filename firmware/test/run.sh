@@ -22,6 +22,7 @@ say "RESET at every moment of the start of a move"; build/stop_early || bad "sto
 say "how close the torque lands"; build/light
 say "the same on a vise with a screw twice as coarse, 0.25 in a turn"; SCREW=.25 build/light
 say "how long each order takes"; build/times
+say "a vise drive out of a 3D printer : never harder than 10 ft-lb"; g++ -std=c++17 -O2 -w -DCELL_TEST -DPRINTED_DRIVE=1 -I. -I../drive -Ibuild printed.cpp -o build/printed && build/printed > build/printed.txt || bad "printed"; grep FAIL build/printed.txt; tail -1 build/printed.txt
 say "strangers on the radio : recordings, made-up orders, a flood"; build/strangers > build/strangers.txt || bad "strangers"; tail -1 build/strangers.txt
 n=40; [ "$1" = long ] && n=1500
 say "the camera box at a simulated Haas"; build/camera 1 $n > build/camera.txt || bad "camera"; grep FAIL build/camera.txt; tail -1 build/camera.txt

@@ -13,13 +13,13 @@ static double rnd() { return rand() / (RAND_MAX + 1.0); }
 static uint64_t T_us = 0;                                                        // the world's clock
 struct Load { float J = .20f, gear = 1.0f, drag = 1.0f, contact = 0, stiff = 440, lead = .15f, stick = 1.35f, closedEnd = 9, openEnd = -60, boost = 1, pin = .16f; };   // the vise screw moves the jaw 1/8 in a turn. pin : turns before the jaw face meets the part where the clamp sensor trips, 0.02 in   // turns, Nm, Nm per turn
 struct SimJoint {
-  Load L; bool small = false; float V0 = 23.5f, Rb = .16f; double th = 0, w = 0; float zero = 0; bool power = false, stuckOn = false, dead = false, on = false; uint64_t upAt = 0, lastCmd = 0; uint8_t err = 0; float kd = 0, vd = 0, ff = 0, motor = 0, peak = 0, volts = 23.5f;
+  Load L; bool small = false; float V0 = 23.5f, Rb = .16f; double th = 0, w = 0; float zero = 0; bool power = false, stuckOn = false, dead = false, on = false; uint64_t upAt = 0, lastCmd = 0; uint8_t err = 0; float kd = 0, vd = 0, ff = 0, motor = 0, peak = 0, top = 0, volts = 23.5f; uint8_t hot = 38;
   float pmax = 12.5f, vmax = 20, tmax = 120; uint32_t timeout = 0, mode = 1; bool fixedPmax = false, saturate = false; float boot = .8f; double sess = 0; float scale = 1.0f; double canLoss = 0; std::deque<Frame> out; double J_E = 0; int enables = 0;
   float tpk() const { return small ? 7 : 97; } float w0() const { return (small ? 200 : 60)*RPM*volts/24; } float Kt() const { return small ? 1.2f : 2.58f; } float Rph() const { return small ? .35f : .17f; }
   void setPower(bool p) { if (p && !power) { upAt = T_us+(uint64_t)(boot*1e6); on = false; err = 0; timeout = 0; pmax = small ? 12.5f : 12.5f; kd = vd = ff = 0; double a = fmod(th*TURN+zero, TURN); if (a > TURN/2) a -= TURN; if (a < -TURN/2) a += TURN; sess = a-th*TURN; } power = p || stuckOn; if (!power) { on = false; motor = 0; } }
   bool up() const { return power && !dead && T_us >= upAt; }
   float angle() const { return (float)(th*TURN+sess); }
-  Frame news() { float a = angle(); if (saturate) a = a > pmax ? pmax : a < -pmax ? -pmax : a; else while (a > pmax) a -= 2*pmax; if (!saturate) while (a < -pmax) a += 2*pmax; uint32_t p = Joint::pack(a, pmax, 16), v = Joint::pack((float)w, vmax, 12), t = Joint::pack(on ? motor/scale : 0, tmax, 12); Frame f; f.id = 0x11; f.len = 8; f.d[0] = (err ? err : on ? 1 : 0) << 4 | 1; f.d[1] = p >> 8; f.d[2] = p; f.d[3] = v >> 4; f.d[4] = (v & 15) << 4 | t >> 8; f.d[5] = t; f.d[6] = 35; f.d[7] = 38; return f; }
+  Frame news() { float a = angle(); if (saturate) a = a > pmax ? pmax : a < -pmax ? -pmax : a; else while (a > pmax) a -= 2*pmax; if (!saturate) while (a < -pmax) a += 2*pmax; uint32_t p = Joint::pack(a, pmax, 16), v = Joint::pack((float)w, vmax, 12), t = Joint::pack(on ? motor/scale : 0, tmax, 12); Frame f; f.id = 0x11; f.len = 8; f.d[0] = (err ? err : on ? 1 : 0) << 4 | 1; f.d[1] = p >> 8; f.d[2] = p; f.d[3] = v >> 4; f.d[4] = (v & 15) << 4 | t >> 8; f.d[5] = t; f.d[6] = 35; f.d[7] = hot; return f; }
   void reply(const Frame &f) { if (rnd() >= canLoss) out.push_back(f); }
   void can(const Frame &f) {
     if (!up() || rnd() < canLoss) return;
@@ -32,7 +32,7 @@ struct SimJoint {
   void step(double dt) {
     if (!power && w == 0) { volts = V0; return; }                                  // asleep : nothing moves
     if (on && timeout && T_us-lastCmd > timeout*50) { err = 0xD; on = false; }
-    if (!power) on = false; float t = on ? kd*(vd-(float)w)+ff : 0, cap = tpk()*fmaxf(0, fminf(1, (w0()-fabsf((float)w))/(.55f*w0()))); if (t*w > 0) t = fmaxf(-cap, fminf(cap, t)); t = fmaxf(-tpk(), fminf(tpk(), t)); motor = t*scale;
+    if (!power) on = false; float t = on ? kd*(vd-(float)w)+ff : 0, cap = tpk()*fmaxf(0, fminf(1, (w0()-fabsf((float)w))/(.55f*w0()))); if (t*w > 0) t = fmaxf(-cap, fminf(cap, t)); t = fmaxf(-tpk(), fminf(tpk(), t)); motor = t*scale; if (fabsf(motor) > top) top = fabsf(motor);
     float Tc = stiffTorque(), back = L.lead*Tc, fr = L.gear+L.drag+(1-L.lead)*Tc; double net = motor-back; if (th < L.openEnd) net += 400*(L.openEnd-th);
     if (fabs(w) < 1e-4) { if (fabs(net) > fr*(net < 0 ? L.stick : 1)) w = (net-(net > 0 ? fr : -fr))/L.J*dt; else w = 0; } else { double s = w > 0 ? 1 : -1, nw = w+(net-s*fr)/L.J*dt; w = nw*s < 0 ? 0 : nw; }
     th += w*dt/TURN; if (Tc+0 > peak) peak = Tc; float i = fabsf(motor)/Kt(), P = power ? fmaxf(0, (float)(motor*w))+1.5f*i*i*Rph()+(on ? 4 : 1.5f) : 0; volts = V0-P/V0*Rb; J_E += P*dt;

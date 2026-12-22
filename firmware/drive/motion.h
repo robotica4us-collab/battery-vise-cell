@@ -9,6 +9,10 @@
 
 const float TURN = 6.2831853f, FTLB = 1.3558179f, RPM = 0.10471976f;
 
+#ifndef PRINTED_DRIVE
+#define PRINTED_DRIVE 0            // 1 in drive.ino : a vise drive with a 3D printed housing, arms and hub. It sets 6 ft-lb at most, and never pulls harder than 10, not even to break the vise loose
+#endif
+
 struct Saved {                   // survives a dead battery
   uint32_t layout;
   float turns, rest;             // where the screw is, and the joint's own angle there (rad, inside one turn)
@@ -37,14 +41,14 @@ struct Limits {
   float angleScale;              // rad, so the joint can report many turns
   float low, empty, sag;         // volts : warn, refuse to start, stop
 };
-const Limits VISE_LIMITS = {75, 25, 5.0f, 6.0f, 2.5f, 0.33f, 140, 40, 0.12f, 8, 1.0f, 0.08f, 0.08f, 120, 20.4f, 19.2f, 16.5f};
+const Limits VISE_LIMITS = {PRINTED_DRIVE ? 12.7f : 75, PRINTED_DRIVE ? 12.7f : 25, 5.0f, 6.0f, 2.5f, 0.33f, 140, 40, 0.12f, 8, 1.0f, 0.08f, 0.08f, 120, 20.4f, 19.2f, 16.5f};
 const Limits GRIP_LIMITS = {5, 1.2f, 0.10f, 0.05f, 10.0f, 0.003f, 1.0f, 300, 0.30f, 99, 3.0f, 0.30f, 0.30f, 120, 20.4f, 19.2f, 16.5f};
 const float PACK_GONE = 13.0f;   // volts : below this a vise drive runs on its 9 V backup, so its pack is out (a 6S pack is never this low)
 
 struct SetRange { float least, most, start; };
 inline SetRange settingRange(bool grip, uint8_t key) {
   switch (key) {
-    case KEY_TORQUE:    return grip ? SetRange{0.3f, 2.0f, 1.2f} : SetRange{1.69f, 41.0f, 13.56f};   // 15 in-lb to 30 ft-lb. A vise starts at 10 ft-lb, the gripper at about 106 lb a side
+    case KEY_TORQUE:    return grip ? SetRange{0.3f, 2.0f, 1.2f} : PRINTED_DRIVE ? SetRange{1.69f, 8.14f, 6.78f} : SetRange{1.69f, 41.0f, 13.56f};   // 15 in-lb to 30 ft-lb. A vise starts at 10 ft-lb, the gripper at about 106 lb a side. A printed drive goes to 6 and starts at 5, so there is enough left to open it again
     case KEY_OPEN:      return grip ? SetRange{0.5f, 6.7f, 3.6f} : SetRange{0.1f, 10.0f, 2.0f};    // 2 turns is 1/4 in, what the pick-and-place G-code needs. The DX6's screw is 1"-8, so the jaw moves 1/8 in a turn. The gripper's 3.6 turns is 4.39 in, enough for a 4 in part
     case KEY_WINDOW:    return SetRange{0.0f, 2.0f, grip ? 0.0f : 0.4f};                                // 0.05 in
     case KEY_END:       return SetRange{0.0f, 6.5f, 1.2f};                                          // 3.84 in
@@ -80,6 +84,7 @@ public:
     if (old && old->layout == SAVED_LAYOUT) s = *old;
     else { memset(&s, 0, sizeof s); s.layout = SAVED_LAYOUT; for (int k = 1; k < KEYS; k++) s.set[k] = settingRange(grip, k).start; }
     if (s.moving) { s.moving = 0; s.place = 0; s.state = IS_UNKNOWN; fault = F_RESTARTED; b->store(s); }   // power was lost in the middle of a move
+    float most = settingRange(grip, KEY_TORQUE).most; if (s.set[KEY_TORQUE] > most) s.set[KEY_TORQUE] = most;   // saved by a program that allowed more
     turns = s.turns;
   }
   bool busy() const { return phase != REST; }                       // the joint may still have power
@@ -214,10 +219,11 @@ private:
   void push(float v, float most, bool boost) {
     float a = fabsf(v), damp = (boost ? 0.6f : 1.0f) * most / (a > 1e-3f ? a : 1e-3f); if (damp > lim.dampTop) damp = lim.dampTop;
     float ff = 0; if (boost) { ff = most - damp * a; float span = ff / lim.boostTop; if (span < a) span = a; float k = 1 - fabsf(speed) / span; ff *= k < 0 ? 0 : k; }
+    float gap = fabsf(v - speed), room = 0.9f * lim.topTorque - ff; if (PRINTED_DRIVE && damp * gap > room) damp = room / gap;              // going much faster than wanted : a printed drive slows down without pulling harder than it may
     capNow = most; float w = dir(); b->canSend(joint.push(w * v, damp, w * (v < 0 ? -ff : ff)));
   }
   void brake() {                   // stop turning, firmly
-    float f = -lim.boostTop * speed, top = 0.5f * lim.topTorque; f = f > top ? top : f < -top ? -top : f; capNow = lim.topTorque; b->canSend(joint.push(0, lim.dampTop, dir() * f));
+    float f = -lim.boostTop * speed, top = 0.5f * lim.topTorque; f = f > top ? top : f < -top ? -top : f; capNow = lim.topTorque; float a = fabsf(speed), damp = lim.dampTop; if (PRINTED_DRIVE && damp * a > 0.9f * top) damp = 0.9f * top / a; b->canSend(joint.push(0, damp, dir() * f));
   }
   bool stopped(uint32_t now) { if (fabsf(speed) < 1.5f * lim.still) { if (!restAt) restAt = now | 1; } else restAt = 0; return restAt && since(now, restAt, 20); }        // really standing still, or the turn count it saves would be wrong
   void ask(uint8_t reg, uint32_t now) { b->canSend(joint.ask(reg)); asking = true; answered = false; askedReg = reg; asked = now; }
@@ -241,7 +247,7 @@ private:
     if (phase < APPROACH || phase == SHUT || phase == LETGO) return true;
     if (since(now, lastNews, 40)) { cut(F_NO_JOINT, now); s.place = 0; return false; }
     if (news.status != 1) { detail = news.status; cut(F_JOINT, now); return false; }
-    if (heat > 100) { end(F_HOT, now); return false; }
+    if (heat > (PRINTED_DRIVE ? 70 : 100)) { end(F_HOT, now); return false; }                 // PETG gets soft at about 80 C
     if (edgeFor > 6) { end(F_LOST_PLACE, now); s.place = 0; return false; }
     bool wild = fabsf(speed) > 1.5f * fmaxf(s.set[KEY_FAST] * RPM, lim.seekTop) + 0.5f * lim.seekTop || fabsf(pull) > 1.4f * capNow + 0.1f * lim.topTorque;
     wildFor = wild ? wildFor + dt : 0; if (wildFor > 0.05f) { end(F_WILD, now); return false; }
@@ -289,6 +295,7 @@ private:
     // hold the speed against the screw's friction : 'hold' is the push it takes to keep turning, trimmed all the time
     float room = most - hold; if (room < 0.1f * most) { hold = 0.9f * most; room = 0.1f * most; } float damp = room / v; if (damp > lim.dampTop || speed > 1.03f * v) damp = lim.dampTop;      // going too fast : brake with all it has
     float soft = fminf(room / v, lim.dampTop), gain = soft * soft / (2.6f * lim.mass); if (gain > 30) gain = 30; if (left <= 0 && !crawling) { crawling = true; hold = idle; } if (crawling && speed < 1.6f * v || !tripped && (fabsf(miss) < 0.3f * v || since(now, t0, 400) && speed < 0.5f * v)) hold += miss * gain * dt; if (hold < 0) hold = 0;
+    float spare = 0.9f * lim.topTorque - hold; if (PRINTED_DRIVE && damp * fabsf(miss) > spare) damp = spare / fabsf(miss);
     capNow = most; float w = dir(); b->canSend(joint.push(w * v, damp, w * hold));
     calm += (speed - calm) * fminf(1, dt / 0.05f); swift = fmaxf(speed, swift * (1 - fminf(1, dt / 0.08f))); bool clear = !tripped || sawOff && crawling && turns < tripAt + 0.6f * lead();          // not touching anything yet
     steadyFor = clear && speed > 0.4f * v && fabsf(speed - calm) / 0.05f * lim.mass < 0.25f ? steadyFor + dt : 0;

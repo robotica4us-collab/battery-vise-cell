@@ -42,7 +42,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 |---|---|
 | [`docs`](docs) | [Install manual](docs/manual.md), [build list](docs/build-list.md), [parts to make with material and stock](docs/parts-and-stock.md) |
 | [`step`](step) | STEP files of the 34 parts to make, the camera box, and an assembly for each group |
-| [`print`](print) | STL files of every part for 3D printing, to check the fit before you cut metal |
+| [`print`](print) | STL files of every part for 3D printing, to check the fit before you cut metal, and a [vise drive made for a 10 in printer](print/8_vise_drive_for_a_10_inch_printer) to try it out |
 | [`gcode`](gcode) | The pick-and-place programs, with macros and without, for the relay box and for the camera box |
 | [`firmware`](firmware) | Programs for the vise drives, the gripper, the relay box and the camera box, with tests that run on a PC |
 | [`web`](web) | The 3D page |
