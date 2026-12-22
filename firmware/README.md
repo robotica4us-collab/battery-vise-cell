@@ -30,7 +30,7 @@ What changed:
 ## Load it
 
 1. Install the Arduino IDE. In Boards Manager install "esp32 by Espressif Systems", version 3.
-2. Open `config.h`. Pick your own `CELL_KEY` (exactly 16 characters) and `PHONE_PASS`. Both folders need the same `config.h`.
+2. Open `config.h`. Pick your own `CELL_KEY` (exactly 16 characters) and `PHONE_PASS`. All the Arduino folders need the same `config.h`.
 3. Open `drive/drive.ino`. Set `THIS_UNIT` near the top to `VISE1`, `VISE2` or `GRIPPER`. Board: M5Atom (some versions call it M5Stack-ATOM). Plug in the USB cable and press Upload. Do this before the board goes into the housing, because the USB plug doesn't fit in there. Never have the USB cable and the battery connected at the same time.
 4. Open `relay_box/relay_box.ino`. Set `UNITS_IN_USE` to what you have built. Board: ESP32S3 Dev Module, "USB CDC On Boot" enabled, flash size 16 MB. Upload.
 
@@ -150,7 +150,7 @@ Run the wiring test first. If the Haas waits instead, the phone page says which 
 ## Tests on a PC
 
 ```
-sh test/run.sh          needs g++, takes about a minute
+sh test/run.sh          needs g++, takes about ten minutes
 sh test/run.sh long     many more random moves
 sh test/serve.sh        the phone page with simulated vises behind it, at http://127.0.0.1:8123
 python3 camera_pi/test_pi.py            the computer of the camera box. Needs OpenCV, Pillow and ffmpeg too
