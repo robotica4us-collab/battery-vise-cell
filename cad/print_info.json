@@ -1,0 +1,677 @@
+[
+{
+"file": "1_vise_drive/B1_housing_x2.stl",
+"q": 2,
+"size": [
+228.6,
+99.8,
+88.0
+],
+"vol": 731.566,
+"use": 245.068,
+"sup": 335.2,
+"id": "B1"
+},
+{
+"file": "1_vise_drive/B2_cover_x2.stl",
+"q": 2,
+"size": [
+148.5,
+46.0,
+88.0
+],
+"vol": 128.535,
+"use": 65.159,
+"sup": 34.8,
+"id": "B2"
+},
+{
+"file": "1_vise_drive/B3_hub_x2.stl",
+"q": 2,
+"size": [
+40.0,
+40.0,
+41.0
+],
+"vol": 32.277,
+"use": 17.852,
+"sup": 0.0,
+"id": "B3"
+},
+{
+"file": "1_vise_drive/B6_clip_holder_x1.stl",
+"q": 1,
+"size": [
+63.0,
+55.5,
+33.5
+],
+"vol": 71.154,
+"use": 26.41,
+"sup": 0.0,
+"id": "B6"
+},
+{
+"file": "1_vise_drive/B7_battery_cover_x2.stl",
+"q": 2,
+"size": [
+88.0,
+79.6,
+26.8
+],
+"vol": 59.995,
+"use": 34.365,
+"sup": 16.1,
+"id": "B7"
+},
+{
+"file": "2_jaws_and_sensor/S1_moving_jaw_with_sensor_x2.stl",
+"q": 2,
+"size": [
+152.4,
+44.1,
+23.4
+],
+"vol": 113.287,
+"use": 39.273,
+"sup": 3.5,
+"id": "S1"
+},
+{
+"file": "2_jaws_and_sensor/S2_sensor_pin_x2.stl",
+"q": 2,
+"size": [
+32.8,
+12.8,
+8.4
+],
+"vol": 1.06,
+"use": 0.929,
+"sup": 0.0,
+"id": "S2"
+},
+{
+"file": "2_jaws_and_sensor/S3_sensor_cover_x2.stl",
+"q": 2,
+"size": [
+42.6,
+22.6,
+2.2
+],
+"vol": 2.034,
+"use": 1.838,
+"sup": 0.0,
+"id": "S3"
+},
+{
+"file": "2_jaws_and_sensor/S4_fixed_jaw_x2.stl",
+"q": 2,
+"size": [
+152.4,
+44.1,
+23.4
+],
+"vol": 122.641,
+"use": 38.824,
+"sup": 0.0,
+"id": "S4"
+},
+{
+"file": "3_gripper/G1_body_x1.stl",
+"q": 1,
+"size": [
+108.0,
+106.6,
+64.0
+],
+"vol": 220.767,
+"use": 103.177,
+"sup": 21.7,
+"id": "G1"
+},
+{
+"file": "3_gripper/G2_gear_cover_x1.stl",
+"q": 1,
+"size": [
+80.4,
+61.0,
+2.0
+],
+"vol": 7.924,
+"use": 7.924,
+"sup": 0.0,
+"id": "G2"
+},
+{
+"file": "3_gripper/G3_clear_cover_x1.stl",
+"q": 1,
+"size": [
+94.1,
+91.6,
+3.0
+],
+"vol": 25.617,
+"use": 18.806,
+"sup": 0.0,
+"id": "G3"
+},
+{
+"file": "3_gripper/G4_shank_x1.stl",
+"q": 1,
+"size": [
+62.0,
+62.0,
+60.0
+],
+"vol": 40.764,
+"use": 16.89,
+"sup": 0.0,
+"id": "G4"
+},
+{
+"file": "3_gripper/G5_slide_x2.stl",
+"q": 2,
+"size": [
+101.0,
+34.8,
+14.0
+],
+"vol": 26.41,
+"use": 13.081,
+"sup": 0.0,
+"id": "G5"
+},
+{
+"file": "3_gripper/G6_finger_x2.stl",
+"q": 2,
+"size": [
+105.0,
+58.4,
+30.9
+],
+"vol": 34.148,
+"use": 14.962,
+"sup": 0.0,
+"id": "G6"
+},
+{
+"file": "3_gripper/G7_pad_x2.stl",
+"q": 2,
+"size": [
+24.8,
+24.8,
+13.6
+],
+"vol": 2.045,
+"use": 1.565,
+"sup": 0.0,
+"id": "G7"
+},
+{
+"file": "3_gripper/G8_nut_block_x2.stl",
+"q": 2,
+"size": [
+28.0,
+17.0,
+15.0
+],
+"vol": 4.988,
+"use": 2.906,
+"sup": 0.0,
+"id": "G8"
+},
+{
+"file": "3_gripper/G9_pad_washer_x2.stl",
+"q": 2,
+"size": [
+16.0,
+16.0,
+1.8
+],
+"vol": 0.308,
+"use": 0.308,
+"sup": 0.0,
+"id": "G9"
+},
+{
+"file": "3_gripper/G10_stop_ring_x1.stl",
+"q": 1,
+"size": [
+13.0,
+13.0,
+5.5
+],
+"vol": 0.424,
+"use": 0.424,
+"sup": 0.0,
+"id": "G10"
+},
+{
+"file": "3_gripper/G11_screw_x1.stl",
+"q": 1,
+"size": [
+104.4,
+8.0,
+8.0
+],
+"vol": 4.796,
+"use": 2.675,
+"sup": 0.0,
+"id": "G11"
+},
+{
+"file": "3_gripper/G12_gear_hub_x1.stl",
+"q": 1,
+"size": [
+36.0,
+36.0,
+5.0
+],
+"vol": 4.946,
+"use": 2.853,
+"sup": 0.0,
+"id": "G12"
+},
+{
+"file": "4_trays_and_flip/C1_stack_cap_x8.stl",
+"q": 8,
+"size": [
+163.8,
+113.0,
+52.1
+],
+"vol": 151.897,
+"use": 118.75,
+"sup": 0.0,
+"id": "C1"
+},
+{
+"file": "4_trays_and_flip/C2_tray_pan_x2.stl",
+"q": 2,
+"size": [
+358.0,
+293.3,
+14.0
+],
+"vol": 290.796,
+"use": 238.789,
+"sup": 0.0,
+"id": "C2"
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C2_tray_pan_piece_1_of_4_x2.stl",
+"q": 2,
+"size": [
+196.8,
+153.2,
+14.0
+],
+"vol": 79.908,
+"use": 62.96,
+"sup": 0,
+"id": "C2",
+"piece": 1
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C2_tray_pan_piece_2_of_4_x2.stl",
+"q": 2,
+"size": [
+166.6,
+153.2,
+14.0
+],
+"vol": 66.998,
+"use": 51.186,
+"sup": 0,
+"id": "C2",
+"piece": 2
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C2_tray_pan_piece_3_of_4_x2.stl",
+"q": 2,
+"size": [
+196.8,
+146.5,
+14.0
+],
+"vol": 77.957,
+"use": 64.361,
+"sup": 0,
+"id": "C2",
+"piece": 3
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C2_tray_pan_piece_4_of_4_x2.stl",
+"q": 2,
+"size": [
+166.5,
+146.5,
+14.0
+],
+"vol": 65.571,
+"use": 49.907,
+"sup": 0,
+"id": "C2",
+"piece": 4
+},
+{
+"file": "4_trays_and_flip/C3_blank_bar_x16.stl",
+"q": 16,
+"size": [
+92.0,
+19.0,
+14.0
+],
+"vol": 24.249,
+"use": 9.502,
+"sup": 0.0,
+"id": "C3"
+},
+{
+"file": "4_trays_and_flip/C4_tray_rod_x44.stl",
+"q": 44,
+"size": [
+109.0,
+8.0,
+8.0
+],
+"vol": 5.305,
+"use": 3.039,
+"sup": 0.0,
+"id": "C4"
+},
+{
+"file": "4_trays_and_flip/C5_tray_handle_x2.stl",
+"q": 2,
+"size": [
+187.0,
+39.9,
+12.0
+],
+"vol": 39.274,
+"use": 16.792,
+"sup": 0.0,
+"id": "C5"
+},
+{
+"file": "4_trays_and_flip/C6_front_runner_x2.stl",
+"q": 2,
+"size": [
+363.1,
+40.6,
+26.0
+],
+"vol": 237.318,
+"use": 85.227,
+"sup": 0.0,
+"id": "C6"
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C6_front_runner_piece_1_of_2_x2.stl",
+"q": 2,
+"size": [
+155.1,
+40.6,
+26.0
+],
+"vol": 97.986,
+"use": 34.206,
+"sup": 0,
+"id": "C6",
+"piece": 1
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C6_front_runner_piece_2_of_2_x2.stl",
+"q": 2,
+"size": [
+216.8,
+40.6,
+26.0
+],
+"vol": 139.193,
+"use": 48.881,
+"sup": 0,
+"id": "C6",
+"piece": 2
+},
+{
+"file": "4_trays_and_flip/C7_back_runner_x2.stl",
+"q": 2,
+"size": [
+363.1,
+40.6,
+26.0
+],
+"vol": 237.318,
+"use": 85.222,
+"sup": 0.0,
+"id": "C7"
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C7_back_runner_piece_1_of_2_x2.stl",
+"q": 2,
+"size": [
+155.1,
+40.6,
+26.0
+],
+"vol": 97.986,
+"use": 34.209,
+"sup": 0,
+"id": "C7",
+"piece": 1
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C7_back_runner_piece_2_of_2_x2.stl",
+"q": 2,
+"size": [
+216.8,
+40.6,
+26.0
+],
+"vol": 139.193,
+"use": 48.885,
+"sup": 0,
+"id": "C7",
+"piece": 2
+},
+{
+"file": "4_trays_and_flip/C8_end_stop_x2.stl",
+"q": 2,
+"size": [
+333.0,
+24.0,
+9.0
+],
+"vol": 70.168,
+"use": 29.769,
+"sup": 0.0,
+"id": "C8"
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C8_end_stop_piece_1_of_2_x2.stl",
+"q": 2,
+"size": [
+146.0,
+24.0,
+9.0
+],
+"vol": 29.782,
+"use": 12.931,
+"sup": 0,
+"id": "C8",
+"piece": 1
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C8_end_stop_piece_2_of_2_x2.stl",
+"q": 2,
+"size": [
+194.8,
+24.0,
+9.0
+],
+"vol": 40.332,
+"use": 17.447,
+"sup": 0,
+"id": "C8",
+"piece": 2
+},
+{
+"file": "4_trays_and_flip/C9_latch_pin_x2.stl",
+"q": 2,
+"size": [
+18.0,
+18.0,
+51.5
+],
+"vol": 6.008,
+"use": 2.972,
+"sup": 0.0,
+"id": "C9"
+},
+{
+"file": "4_trays_and_flip/C10_splash_wall_x2.stl",
+"q": 2,
+"size": [
+433.0,
+150.0,
+2.0
+],
+"vol": 129.758,
+"use": 129.758,
+"sup": 0.0,
+"id": "C10"
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C10_splash_wall_piece_1_of_2_x2.stl",
+"q": 2,
+"size": [
+209.0,
+150.0,
+2.0
+],
+"vol": 60.844,
+"use": 60.844,
+"sup": 0,
+"id": "C10",
+"piece": 1
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C10_splash_wall_piece_2_of_2_x2.stl",
+"q": 2,
+"size": [
+232.8,
+150.0,
+2.0
+],
+"vol": 68.853,
+"use": 68.853,
+"sup": 0,
+"id": "C10",
+"piece": 2
+},
+{
+"file": "4_trays_and_flip/C11_flip_base_x1.stl",
+"q": 1,
+"size": [
+120.0,
+100.0,
+71.0
+],
+"vol": 166.289,
+"use": 58.607,
+"sup": 0.0,
+"id": "C11"
+},
+{
+"file": "4_trays_and_flip/C12_flip_shoe_x1.stl",
+"q": 1,
+"size": [
+55.7,
+50.0,
+37.0
+],
+"vol": 61.325,
+"use": 25.022,
+"sup": 0.0,
+"id": "C12"
+},
+{
+"file": "4_trays_and_flip/C13_flip_shaft_x1.stl",
+"q": 1,
+"size": [
+89.5,
+10.0,
+10.0
+],
+"vol": 6.8,
+"use": 3.43,
+"sup": 0.0,
+"id": "C13"
+},
+{
+"file": "6_dummies_of_bought_parts/dummy_robot_joint_DM-J6248P_x2.stl",
+"q": 2,
+"size": [
+76.0,
+76.0,
+62.5
+],
+"vol": 218.55,
+"use": 61.656,
+"sup": 1.9,
+"id": "dummy"
+},
+{
+"file": "6_dummies_of_bought_parts/dummy_drive_battery_pack_x2.stl",
+"q": 2,
+"size": [
+69.0,
+56.0,
+39.0
+],
+"vol": 149.731,
+"use": 38.14,
+"sup": 0.0,
+"id": "dummy"
+},
+{
+"file": "6_dummies_of_bought_parts/dummy_controller_ATOM_on_CAN_base_x3.stl",
+"q": 3,
+"size": [
+48.0,
+24.0,
+18.0
+],
+"vol": 17.644,
+"use": 6.843,
+"sup": 0.0,
+"id": "dummy"
+},
+{
+"file": "6_dummies_of_bought_parts/dummy_gripper_joint_x1.stl",
+"q": 1,
+"size": [
+57.0,
+57.0,
+45.0
+],
+"vol": 114.434,
+"use": 29.699,
+"sup": 0.0,
+"id": "dummy"
+},
+{
+"file": "6_dummies_of_bought_parts/dummy_gripper_battery_pack_x1.stl",
+"q": 1,
+"size": [
+71.0,
+56.9,
+38.4
+],
+"vol": 150.033,
+"use": 37.594,
+"sup": 0.0,
+"id": "dummy"
+}
+]
