@@ -224,6 +224,7 @@ def recorder():
     c = k.kept()
     check(len(c) == 1 and 2 <= len(c[0]['files']) <= 5, 'kept what lies around the trouble, once', c)
     p = os.path.join(k.dir('KEPT'), c[0]['name'], c[0]['files'][0]) if c else ''
+    until(lambda: os.path.getsize(k.files('screen')[-1][1]) > 200000, 6)      # not in the first half second of a new file
     w.p.kill()
     w.p.wait()
     last = k.files('screen')[-1][1]

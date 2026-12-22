@@ -24,7 +24,9 @@ The camera only watches. Nothing goes from it to the Haas, the vises or the grip
    flash for ten seconds before you go on.
    Press Q in the picture when you are done.
 
-Send me camera_test_result.txt and camera_test.jpg.
+Every run saves a text file and a picture, camera_test_ with the date and time. Send me both.
+
+Two cameras?  Start the program a second time in another command window, with the other address.
 
 No pet camera yet?  Film the screen and the light with your phone while O08190 runs, copy the clip
 to the PC, and type:         python camera_test.py clip.mp4

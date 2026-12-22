@@ -1,6 +1,6 @@
 # 3D print files
 
-Every part of the build as an STL file, 34 parts and 119 pieces. Millimeters. The number after the x in a file name is how many to print. They stand the way they print with the least support.
+Every part of the build as an STL file, 34 parts and 119 pieces, and the camera box. Millimeters. The number after the x in a file name is how many to print. They stand the way they print with the least support.
 
 **A printed set is for checking fit and for showing.** Don't clamp, lift or cut with printed hubs, jaws, housings or gripper parts. They break. Never put the printed shank in the spindle.
 
@@ -10,6 +10,7 @@ Every part of the build as an STL file, 34 parts and 119 pieces. Millimeters. Th
 | `1_vise_drive` to `4_trays_and_flip` | the parts, whole |
 | `5_long_parts_cut_to_fit_a_10_inch_printer` | the five parts longer than 10 in, cut in two or four with jigsaw tabs. Print these instead of the whole ones, and glue them |
 | `6_dummies_of_bought_parts` | stand-ins for the motors, batteries and controllers, so a printed drive goes together without buying them |
+| `7_camera_box` | the camera box on top of the Haas's control, 13 pieces. A first draft: check the sizes of your control before you print it |
 
 After printing, tap the threads, because holes for threads are drawn at the tap drill. Holes come out a little small: run a drill through the ones for screws and dowels.
 
@@ -63,6 +64,25 @@ Weight is PETG with three walls and 15% inside.
 | controller ATOM on CAN base | 3 | 1.9 x 0.94 x 0.71 | 9 |
 | gripper joint | 1 | 2.2 x 2.2 x 1.8 | 38 |
 | gripper battery pack | 1 | 2.8 x 2.2 x 1.5 | 48 |
+
+## Camera box
+
+0.7 lb of PETG for all of it. It isn't in the costs below.
+
+| No. | Part | Print | Size, in | Each, g | Good for real use? |
+|---|---|---:|---|---:|---|
+| E1 | Housing | 1 | 8.3 x 5.4 x 1.7 | 135 | to try it out. Use aluminum later, it carries the heat away |
+| E2 | Back cover | 1 | 8.3 x 4.4 x 0.16 | 70 | yes |
+| E3 | Camera arm | 1 | 1.6 x 1.5 x 4.7 | 28 | yes |
+| E4 | Arm lid | 1 | 3.4 x 1.1 x 0.07 | 6 | yes |
+| E5 | Camera cover | 1 | 1.4 x 1.2 x 0.08 | 3 | yes |
+| E6 | SD card cover | 1 | 1.5 x 1.5 x 0.31 | 7 | yes |
+| E7 | Display bar | 2 | 4.1 x 0.47 x 0.12 | 3 | yes |
+| E8 | Finger block | 1 | 6.7 x 3.4 x 2.5 | 47 | to try it out |
+| E9 | Servo cover | 1 | 1.2 x 1.1 x 0.08 | 2 | yes |
+| E10 | Plunger | 1 | 0.79 x 0.79 x 2.3 | 4 | to try it out. Acetal slides better |
+| E11 | Button cap, green | 1 | 1.0 x 1.0 x 0.31 | 3 | yes |
+| E12 | Lever | 1 | 1.8 x 0.75 x 0.78 | 3 | to try it out |
 
 ## What a full set costs
 

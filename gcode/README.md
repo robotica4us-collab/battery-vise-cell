@@ -10,6 +10,7 @@ The right tray holds the blanks, the left tray gets the finished parts. Vise 1 i
 |---|---|---|
 | [`with_macros`](with_macros) | Controls with the Macros option. It remembers what is loaded, so it can carry on after you swap a tray. | O08100 |
 | [`no_macros`](no_macros) | Everybody else. Plain code for one full tray of 12 blanks, 4 x 6 x 1.5 in. No memory and no options. | O08150 |
+| [`camera_box`](camera_box) | The same two, for the [camera box](../firmware/README.md#the-camera-box) in place of the relay box. An order is a QR code on the screen instead of three relays. | O08100 or O08150 |
 
 To find out which you have, type `#500=1.` in MDI and press CYCLE START. An alarm about macros means you don't have the option.
 

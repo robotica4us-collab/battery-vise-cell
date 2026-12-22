@@ -673,5 +673,161 @@
 "use": 37.594,
 "sup": 0.0,
 "id": "dummy"
+},
+{
+"file": "7_camera_box/E1_housing_x1.stl",
+"q": 1,
+"size": [
+210.0,
+136.0,
+43.0
+],
+"vol": 171.305,
+"use": 106.56,
+"sup": 0.0,
+"id": "E1"
+},
+{
+"file": "7_camera_box/E2_back_cover_x1.stl",
+"q": 1,
+"size": [
+210.0,
+111.6,
+4.0
+],
+"vol": 93.305,
+"use": 55.211,
+"sup": 0.0,
+"id": "E2"
+},
+{
+"file": "7_camera_box/E3_camera_arm_x1.stl",
+"q": 1,
+"size": [
+41.9,
+37.6,
+120.4
+],
+"vol": 33.93,
+"use": 22.084,
+"sup": 0.0,
+"id": "E3"
+},
+{
+"file": "7_camera_box/E4_arm_lid_x1.stl",
+"q": 1,
+"size": [
+86.5,
+28.0,
+1.9
+],
+"vol": 4.646,
+"use": 4.646,
+"sup": 0.0,
+"id": "E4"
+},
+{
+"file": "7_camera_box/E5_camera_cover_x1.stl",
+"q": 1,
+"size": [
+36.4,
+31.4,
+2.0
+],
+"vol": 2.193,
+"use": 2.193,
+"sup": 0.0,
+"id": "E5"
+},
+{
+"file": "7_camera_box/E6_sd_card_cover_x1.stl",
+"q": 1,
+"size": [
+38.0,
+38.0,
+8.0
+],
+"vol": 7.608,
+"use": 5.12,
+"sup": 0.0,
+"id": "E6"
+},
+{
+"file": "7_camera_box/E7_display_bar_x2.stl",
+"q": 2,
+"size": [
+104.8,
+12.0,
+3.0
+],
+"vol": 3.162,
+"use": 2.696,
+"sup": 0.0,
+"id": "E7"
+},
+{
+"file": "7_camera_box/E8_finger_block_x1.stl",
+"q": 1,
+"size": [
+171.2,
+86.5,
+64.0
+],
+"vol": 68.362,
+"use": 35.907,
+"sup": 6.7,
+"id": "E8"
+},
+{
+"file": "7_camera_box/E9_servo_cover_x1.stl",
+"q": 1,
+"size": [
+31.7,
+26.8,
+2.0
+],
+"vol": 1.566,
+"use": 1.566,
+"sup": 0.0,
+"id": "E9"
+},
+{
+"file": "7_camera_box/E10_plunger_x1.stl",
+"q": 1,
+"size": [
+20.0,
+20.0,
+58.0
+],
+"vol": 5.286,
+"use": 3.266,
+"sup": 0.0,
+"id": "E10"
+},
+{
+"file": "7_camera_box/E11_button_cap_green_x1.stl",
+"q": 1,
+"size": [
+26.0,
+26.0,
+8.0
+],
+"vol": 3.596,
+"use": 1.997,
+"sup": 0.0,
+"id": "E11"
+},
+{
+"file": "7_camera_box/E12_lever_x1.stl",
+"q": 1,
+"size": [
+45.6,
+19.0,
+19.8
+],
+"vol": 2.879,
+"use": 2.177,
+"sup": 0.0,
+"id": "E12"
 }
 ]

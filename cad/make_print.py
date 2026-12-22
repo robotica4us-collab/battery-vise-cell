@@ -1,4 +1,5 @@
-"""3D print files for every part, from the STEP files.   python3 make_print.py      writes ../print. Takes four minutes
+"""3D print files for every part, from the STEP files.   python3 make_print.py      writes ../print. Takes five minutes
+                                                          python3 make_print.py camera    only the camera box
   one STL a part, standing the way it prints with the least support
   the parts that are longer than a normal printer also come cut in two or four, with jigsaw tabs to glue them
   stand-ins for the bought parts, and the list with weights and prices in ../print/README.md
@@ -40,7 +41,9 @@ def best(V, T, name):
         W = turned(V, ax, s); d = W.max(0); sup, bed = support(W, T); foot = d[0]*d[1]/100
         R.append((sup+.012*d[2]+(3 if bed < .12*foot else 0)+(4 if d[2] > 2.5*d[1] else 0)+(1000 if max(d[:2]) > 460 else 0), (ax, s), sup, bed))
     R.sort(key=lambda r: r[0]); return R[0][1:]
-HAND = {'B3': (1,-1), 'C9': (2,-1), 'G5': (2,-1)}                # part -> (axis, side) that goes up, where a person knows better : hub on its closed end, pin on its head, teeth up
+HAND = {'B3': (1,-1), 'C9': (2,-1), 'G5': (2,-1), 'E10': (1,1)}  # part -> (axis, side) that goes up, where a person knows better : hub on its closed end, pin on its head, teeth up
+BOX = {'E1': ('Housing', 1, 'to try it out. Use aluminum later, it carries the heat away'), 'E2': ('Back cover', 1, 'yes'), 'E3': ('Camera arm', 1, 'yes'), 'E4': ('Arm lid', 1, 'yes'), 'E5': ('Camera cover', 1, 'yes'), 'E6': ('SD card cover', 1, 'yes'),
+       'E7': ('Display bar', 2, 'yes'), 'E8': ('Finger block', 1, 'to try it out'), 'E9': ('Servo cover', 1, 'yes'), 'E10': ('Plunger', 1, 'to try it out. Acetal slides better'), 'E11': ('Button cap, green', 1, 'yes'), 'E12': ('Lever', 1, 'to try it out')}
 
 # ---------------------------------------------------------------- cutting the long ones
 def split(S, u, at, thru, tabs, wide=12.0, deep=7.0, flare=2.0):
@@ -82,13 +85,14 @@ def dummies():
 def slug(t): return ''.join(c if c.isalnum() else '_' for c in t).strip('_').lower().replace('__', '_')
 def grams(r): return (r['use']+.15*r['sup'])*PETG
 def readme(R, DEFS):
-    inch = lambda d: ' x '.join('%.1f' % (x/25.4) if x >= 25.4 else '%.2f' % (x/25.4) for x in d); full = [r for r in R if r['id'] != 'dummy' and not r.get('piece')]; cutup = {r['id'] for r in R if r.get('piece')}
+    inch = lambda d: ' x '.join('%.1f' % (x/25.4) if x >= 25.4 else '%.2f' % (x/25.4) for x in d); E = [r for r in R if r['id'] in BOX]; R = [r for r in R if r['id'] not in BOX]; full = [r for r in R if r['id'] != 'dummy' and not r.get('piece')]
+    ebox = '\n'.join('| %s | %s | %d | %s | %s | %s |' % (r['id'], BOX[r['id']][0], r['q'], inch(r['size']), '%.0f' % grams(r) if grams(r) >= 1 else 'under 1', BOX[r['id']][2]) for r in E); elb = sum(r['q']*grams(r) for r in E)/453.6; cutup = {r['id'] for r in R if r.get('piece')}
     rows = ['| %s | %s | %d | %s | %s | %s |' % (r['id'], DEFS[r['id']]['n']+(' (also cut in %d)' % len([q for q in R if q['id'] == r['id'] and q.get('piece')]) if r['id'] in cutup else ''), r['q'], inch(r['size']), '%.0f' % grams(r) if grams(r) >= 1 else 'under 1', 'yes' if r['id'] in REAL else 'buy '+BUY[r['id']] if r['id'] in BUY else 'fit check only') for r in full]
-    dm = ['| %s | %d | %s | %.0f |' % (os.path.basename(r['file'])[6:].rsplit('_x', 1)[0].replace('_', ' '), r['q'], inch(r['size']), grams(r)) for r in R if r['id'] == 'dummy']; t = README % dict(n=len(full), p=sum(r['q'] for r in full), rows='\n'.join(rows), dm='\n'.join(dm), lb=sum(r['q']*grams(r) for r in R if r['id'] != 'dummy' and not (r['id'] in cutup and not r.get('piece')))/453.6, vol=sum(r['q']*r['vol'] for r in full)/1000)
+    dm = ['| %s | %d | %s | %.0f |' % (os.path.basename(r['file'])[6:].rsplit('_x', 1)[0].replace('_', ' '), r['q'], inch(r['size']), grams(r)) for r in R if r['id'] == 'dummy']; t = README % dict(ebox=ebox, elb=elb, en=sum(r['q'] for r in E), n=len(full), p=sum(r['q'] for r in full), rows='\n'.join(rows), dm='\n'.join(dm), lb=sum(r['q']*grams(r) for r in R if r['id'] != 'dummy' and not (r['id'] in cutup and not r.get('piece')))/453.6, vol=sum(r['q']*r['vol'] for r in full)/1000)
     open(os.path.join(OUT, 'README.md'), 'w').write(t)
 README = """# 3D print files
 
-Every part of the build as an STL file, %(n)d parts and %(p)d pieces. Millimeters. The number after the x in a file name is how many to print. They stand the way they print with the least support.
+Every part of the build as an STL file, %(n)d parts and %(p)d pieces, and the camera box. Millimeters. The number after the x in a file name is how many to print. They stand the way they print with the least support.
 
 **A printed set is for checking fit and for showing.** Don't clamp, lift or cut with printed hubs, jaws, housings or gripper parts. They break. Never put the printed shank in the spindle.
 
@@ -98,6 +102,7 @@ Every part of the build as an STL file, %(n)d parts and %(p)d pieces. Millimeter
 | `1_vise_drive` to `4_trays_and_flip` | the parts, whole |
 | `5_long_parts_cut_to_fit_a_10_inch_printer` | the five parts longer than 10 in, cut in two or four with jigsaw tabs. Print these instead of the whole ones, and glue them |
 | `6_dummies_of_bought_parts` | stand-ins for the motors, batteries and controllers, so a printed drive goes together without buying them |
+| `7_camera_box` | the camera box on top of the Haas's control, %(en)d pieces. A first draft: check the sizes of your control before you print it |
 
 After printing, tap the threads, because holes for threads are drawn at the tap drill. Holes come out a little small: run a drill through the ones for screws and dowels.
 
@@ -114,6 +119,14 @@ Weight is PETG with three walls and 15%% inside.
 | Part | Print | Size, in | Each, g |
 |---|---:|---|---:|
 %(dm)s
+
+## Camera box
+
+%(elb).1f lb of PETG for all of it. It isn't in the costs below.
+
+| No. | Part | Print | Size, in | Each, g | Good for real use? |
+|---|---|---:|---|---:|---|
+%(ebox)s
 
 ## What a full set costs
 
@@ -133,20 +146,23 @@ The files are written by [`cad/make_print.py`](../cad/make_print.py).
 """
 if __name__ == '__main__':
     import shutil
-    from notes import P; DEFS = {d['k']: d for d in P}
-    if os.path.isdir(OUT): shutil.rmtree(OUT)
-    out = []; total = 0
+    from notes import P; DEFS = {d['k']: d for d in P}; only = sys.argv[1:] == ['camera']; INFO = os.path.join(REPO, 'cad', 'print_info.json')
+    if os.path.isdir(OUT) and not only: shutil.rmtree(OUT)
+    if only: shutil.rmtree(OUT+'/7_camera_box', ignore_errors=True)
+    out = [r for r in json.load(open(INFO)) if r['id'] not in BOX] if only else []
     def save(folder, name, q, V, T, **more):
         W, up, sup, bed = V, more.pop('up'), more.pop('sup'), more.pop('bed'); assert tight(W, T), name; full, use = plastic(W, T); d = W.max(0); vol = _br.volume(W, T)/1000; path = os.path.join(OUT, folder, '%s_x%d.stl' % (name, q)); write(path, W, T, name+', millimeters')
         r = dict(file=folder+'/'+os.path.basename(path), q=q, size=[round(float(x), 1) for x in d], vol=round(vol, 3), use=round(use*vol/full, 3), sup=round(sup, 1), **more); out.append(r); print('%-64s %5.0f x %4.0f x %3.0f mm %7.1f cm3, %6.1f printed, support %5.1f, bed %5.1f cm2' % (r['file'], *d, vol, r['use'], sup, bed), flush=True); return r
-    for k in ORDER:
+    for k in [] if only else ORDER:
         S, V, N, T = load(k); ax_s, sup, bed = best(V, T, k) if k not in HAND else (HAND[k], *support(turned(V, *HAND[k]), T)); W = turned(V, *ax_s); name = k+'_'+slug(DEFS[k]['n']); q = DEFS[k]['q']
         r = save(GROUP[k[0]], name, q, W, T, up=ax_s, sup=sup, bed=bed, id=k)
         if max(r['size'][:2]) > BED:
             C = pieces(k, sol(S)); tot = sum(p.vol() for p in C)/1000; assert all(not p.open() for p in C), k; assert r['vol']*.97 < tot < r['vol'], (k, tot, r['vol'])
             for i, p in enumerate(C):
                 w = turned(p.V, *ax_s); assert max(w.max(0)[:2]) <= BED, (k, i, w.max(0)); save('5_long_parts_cut_to_fit_a_10_inch_printer', '%s_piece_%d_of_%d' % (name, i+1, len(C)), q, w, p.T, up=ax_s, sup=0, bed=0, id=k, piece=i+1)
-    for name, q, s in dummies():
+    for name, q, s in [] if only else dummies():
         assert not s.open(), name; ax_s, sup, bed = best(s.V, s.T, name); save('6_dummies_of_bought_parts', 'dummy_'+name, q, turned(s.V, *ax_s), s.T, up=ax_s, sup=sup, bed=bed, id='dummy')
+    for k in CAMERA:
+        S, V, N, T = load(k); ax_s, sup, bed = best(V, T, k) if k not in HAND else (HAND[k], *support(turned(V, *HAND[k]), T)); save('7_camera_box', k+'_'+slug(BOX[k][0]), BOX[k][1], turned(V, *ax_s), T, up=ax_s, sup=sup, bed=bed, id=k)
     os.makedirs(OUT+'/0_print_this_first', exist_ok=True); shutil.copy(os.path.join(REPO, 'step', 'fit_gauge', 'DX6_fit_gauge.stl'), OUT+'/0_print_this_first/DX6_fit_gauge_x1.stl')
-    json.dump(out, open(os.path.join(HERE, 'print_info.json'), 'w'), indent=0); readme(out, DEFS); print(len(out)+1, 'files', round(sum(os.path.getsize(os.path.join(a, f)) for a, _, c in os.walk(OUT) for f in c)/1e6, 1), 'MB')
+    json.dump(out, open(INFO, 'w'), indent=0); readme(out, DEFS); print(len(out)+1, 'files', round(sum(os.path.getsize(os.path.join(a, f)) for a, _, c in os.walk(OUT) for f in c)/1e6, 1), 'MB')

@@ -57,4 +57,16 @@ The right tray and the flip station are in the assembly. The left tray is the sa
 
 Drawn for 4 x 6 x 1.5 in blanks, three high. Another size changes C1 to C4 and C12.
 
+## camera_box
+
+A first draft, one set. It sits on two of the screws along the top of the Haas's control, and the finger block on two at the bottom left. **It is drawn from a photo of a control.** Check the spacing of those screws and how far CYCLE START stands out before you make anything.
+
+| Part | Notes |
+|---|---|
+| E1, E2 | Housing, 6061, because the computer gets rid of its heat through it. Back cover, plastic, because the radio goes out through it. |
+| E3, E4, E5 | Camera arm, its lid, and the camera's cover. Print them or cut them from 6061. |
+| E6, E7 | Cover of the SD card slot. Bars that hold the touchscreen, make 2. |
+| E8, E9 | Finger block and the cover of its servo. |
+| E10, E11, E12 | Plunger, acetal. Its green button cap, so CYCLE START can still be pressed by hand. The lever on the servo. |
+
 The files are written by [`cad/make_step.py`](../cad/make_step.py).

@@ -41,9 +41,10 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | Folder | What's in it |
 |---|---|
 | [`docs`](docs) | [Install manual](docs/manual.md), [build list](docs/build-list.md), [parts to make with material and stock](docs/parts-and-stock.md) |
-| [`step`](step) | STEP files of the 34 parts to make, and three assemblies |
-| [`gcode`](gcode) | The pick-and-place programs, with macros and without |
-| [`firmware`](firmware) | Arduino programs for the vise drives, the gripper and the relay box, with tests that run on a PC |
+| [`step`](step) | STEP files of the 34 parts to make, the camera box, and an assembly for each group |
+| [`print`](print) | STL files of every part for 3D printing, to check the fit before you cut metal |
+| [`gcode`](gcode) | The pick-and-place programs, with macros and without, for the relay box and for the camera box |
+| [`firmware`](firmware) | Programs for the vise drives, the gripper, the relay box and the camera box, with tests that run on a PC |
 | [`web`](web) | The 3D page |
 | [`cad`](cad) | The Python scripts that draw all of it, check it for collisions and run the G-code on a simulated mill |
 
@@ -60,7 +61,8 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 - The joint maker's drawings don't label the hole angles. Check them on the part, along with the 24.3 mm circle on the gripper's joint.
 - The battery shop doesn't list the size of its pack. With its protection board taped on it has to fit 72 x 58 x 46 mm. Measure it before you cut the housing.
 - Nobody knows yet how long the gripper runs on a charge.
-- The radio link is encrypted with your own key, but nobody has tried to break into it.
+- Every radio message is signed with your own key since version 4.0 of the program. Older versions could be fooled by a stranger's message, so don't use them.
+- A [camera box](firmware/README.md#the-camera-box) could take the place of the relays and the wires into the Haas's cabinet. It is a first draft.
 - Coolant and chips are guessed at. Seals are drawn, not tested.
 
 ## Safety

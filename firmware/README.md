@@ -1,18 +1,22 @@
-# Program for the vise drives, the gripper and the relay box
+# Programs for the vise drives, the gripper, the relay box and the camera box
 
-Version 3.4, December 21, 2026. Two Arduino sketches:
+Version 4.0, December 21, 2026.
 
 | Folder | Goes in | Board |
 |---|---|---|
 | `drive` | each vise drive, and the gripper | M5Stack ATOM Lite on its CAN base (A103) |
 | `relay_box` | the box at the Haas | Waveshare ESP32-S3-POE-ETH-8DI-8RO, 8 inputs and 8 relays |
+| `camera_box` | the camera box on top of the Haas's control, which takes the place of the relay box. A first draft | M5Stack ATOM Lite |
+| `camera_pi` | the computer in the camera box | Raspberry Pi 4. Python, not Arduino |
+| `camera_test` | your PC | tries out any cheap camera at the Haas |
 
-Load the same version on every board. Boards with different versions ignore each other.
+Load the same version on every board. Boards with different versions ignore each other. Use the relay box or the camera box, never both at once.
 
 **It has never run on the real boards.** It compiles against stand-ins for the board libraries, and the logic runs against a simulated joint, vise, sensor, gripper, radio and Haas. Expect to fix small things on the first day, and do the bench test below before it goes near a machine.
 
 What changed:
 
+- **4.0:** every radio message is signed and counted, and the camera box is new. **Don't use an older version.** Up to 3.4 a receiver took any message that looked right, also one from a stranger. In simulation a made-up order opened a clamped vise. If you have loaded 3.4 or older on any board, replace it on all of them.
 - **3.4:** six fixes for the vise drives. The first five came out of simulation.
   - A sensor pin that trips closer to the part than expected could make Learn part time out, or a light clamp come out much too tight. Now the jaw backs off, meets the part again slowly and remembers the distance.
   - After you turned the torque down with a part clamped, Open could get stuck. Now it pulls harder if the screw doesn't come loose.
@@ -98,7 +102,35 @@ Run each pair of wires from the Haas relay's NO and COM screws to an input and D
 
 On your phone, join the box's Wi-Fi and open `http://192.168.4.1`.
 
-The box and the drives talk over ESP-NOW, the radio built into the boards. Orders are numbered and checked, so a lost or repeated message can't clamp twice or report the wrong vise. `cell_link.h` has the details.
+## The radio
+
+The boxes, the drives and the gripper talk over ESP-NOW, the radio built into the boards. Each message ends with a signature that only somebody with your `CELL_KEY` can make (HMAC-SHA-256, `sign.h`), and with a count that only goes up. So a made-up message is ignored, and so is a real one that was recorded and sent again. A lost or repeated message can't clamp twice or report the wrong vise. `cell_link.h` has the details.
+
+What a signature can't stop is jamming. Without radio a vise finishes nothing new, stays as it is, and the Haas stays stopped.
+
+## The camera box
+
+A first draft of a box that needs no wire to the Haas, only power. The Haas shows a QR code for each order (`M130`) and stops (`M00`). The box reads the code, sends the order by radio, waits for the vise or the gripper to report, and a small finger presses CYCLE START. The programs for the Haas are in [`gcode/camera_box`](../gcode/camera_box).
+
+- **The computer only passes on what the camera reads.** The radio board checks the signature of every code and decides. It is the only one that knows `CELL_KEY`.
+- **No network.** The setup script switches off Wi-Fi and Bluetooth, and no service listens on a network. The USB port takes sticks only.
+- **When something is missing nothing happens.** No code, no light, no answer from a vise: the finger stays out and the Haas stays stopped.
+
+| On the ATOM | Goes to |
+|---|---|
+| USB | the Raspberry Pi |
+| Grove socket (G26 data, G32 clock) | color sensor that looks at the light on top of the Haas. Its own lamp has to be off or covered |
+| G33 | signal wire of the finger's servo, a DYNAMIXEL XL330-M288-T, through a 3.3 to 5 V level shifter. Set the servo to 57,600 baud and number 1 |
+| G23 | VISE STOP, normally closed, to ground |
+
+Setting it up:
+
+1. Load `camera_box.ino` on the ATOM: `UNITS_IN_USE` near the top, and the same `config.h` as in the drives.
+2. Set up the Raspberry Pi with `camera_pi/install.sh`. The steps are at the top of that file. **It has not run on a real one yet.**
+3. On the touchscreen, under Set up: show the finger where out and in are, let it learn how the light flashes, and check that it reads the code.
+4. Under USB, write the pictures and programs for the Haas on a stick. The pictures are signed with your key, so every cell has its own.
+
+Before you build any of it, try a cheap camera with [`camera_test`](camera_test/README.txt). It shows whether the codes can be read off your control and how its light flashes.
 
 ## Orders from the Haas
 
@@ -121,6 +153,10 @@ Run the wiring test first. If the Haas waits instead, the phone page says which 
 sh test/run.sh          needs g++, takes about a minute
 sh test/run.sh long     many more random moves
 sh test/serve.sh        the phone page with simulated vises behind it, at http://127.0.0.1:8123
+python3 camera_pi/test_pi.py            the computer of the camera box. Needs OpenCV, Pillow and ffmpeg too
+python3 camera_pi/test_pi.py --serve    its touchscreen with a simulated cell behind it, at http://127.0.0.1:8000
 ```
 
 What they cover: 99 checks of everyday cycles, 96 tries with broken, swapped or shorted wires, 1,734 stops at every moment of the start of a move, and random moves with RESETs, lost radio, power cuts and joint errors thrown in. The rule they hold it to is that the box never reports "clamped" when the simulated vise is loose or empty, or "holding" when the simulated gripper isn't. The longest run so far was 228,000 random moves without breaking it. Simulated clamps from 20 in-lb to 25 ft-lb land within about 7 in-lb of the setting, with the sensor pin tripping anywhere from 0.01 to 0.04 in before the jaw meets the part.
+
+The camera box: 74,000 orders at a simulated Haas, with RESETs, blocked views and late pictures thrown in. The finger never pressed CYCLE START before an order was done, and never pressed it for the wrong order. In 21 of 75,000 presses somebody hit RESET less than a sixth of a second before. Then a press can start the program again, and it stops at its first M00 before anything moves. Strangers on the radio: 13 kinds of attack, none got through.

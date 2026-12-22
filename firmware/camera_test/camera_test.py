@@ -6,7 +6,8 @@ It only watches. It sends nothing to the Haas, the vises or the gripper.
     python camera_test.py 0                                                       a webcam
     python camera_test.py clip.mp4                                                a video file, from a phone for example
 
-Click on the light on top of the Haas in the picture, so it gets timed too. Q ends it. The result is in camera_test_result.txt and camera_test.jpg.
+Click on the light on top of the Haas in the picture, so it gets timed too. Q ends it. Every run saves a text file and a picture, with the time in their names.
+Two cameras : open a second command window and start it there as well.
 Needs Python 3 and once :  python -m pip install opencv-python"""
 import argparse
 import os
@@ -119,7 +120,7 @@ def main():
         sys.exit('No picture from ' + re.sub(r'//.*@', '//', a.source) + '\nIs the address right, with user and password? Is RTSP turned on in the camera\'s app? Is the PC on the same network?')
     h, w = p.shape[:2]
     lines, codes, reader, light, saved, n, t, t0 = [], {}, Reader(), None, False, 0, 0, time.monotonic()
-    first = cap.get(cv2.CAP_PROP_POS_MSEC)
+    first, file = cap.get(cv2.CAP_PROP_POS_MSEC), time.strftime('camera_test_%Y-%m-%d_%H-%M-%S')
 
     def say(s):
         lines.append(clock(t) + '  ' + s)
@@ -167,7 +168,7 @@ def main():
             q = q.copy() if q is p else q
             cv2.circle(q, (light.x, light.y), light.r * 4, (0, 190, 255) if light.on else (120, 120, 120), max(2, w // 700))
         if text and not saved:
-            cv2.imwrite('camera_test.jpg', q)
+            cv2.imwrite(file + '.jpg', q)
             saved = True
         if not a.no_window:
             cv2.imshow(name, q)
@@ -176,14 +177,14 @@ def main():
                 break
         ok, p = cap.read()
     if not saved:
-        cv2.imwrite('camera_test.jpg', p if p is not None else np.zeros((h, w, 3), np.uint8))
+        cv2.imwrite(file + '.jpg', p if p is not None else np.zeros((h, w, 3), np.uint8))
     out = ['', '%d x %d pixels, %.1f pictures a second, %s long' % (w, h, n / max(t, .1), clock(t))]
     out += ['%s: read in %.0f%% of the pictures while it was up, %.1f pixels a square' % (k, 100 * c['n'] / (c['n'] + c['miss']), c['px']) for k, c in codes.items()] or ['No QR code read. Move the camera closer, or make the picture darker']
     if light:
         out.append(light.rhythm())
-    with open('camera_test_result.txt', 'w', encoding='utf-8') as f:
+    with open(file + '.txt', 'w', encoding='utf-8') as f:
         f.write('\n'.join(['Source: ' + re.sub(r'//.*@', '//', a.source)] + lines + out) + '\n')
-    print('\n'.join(out) + '\n\nSaved: camera_test_result.txt and camera_test.jpg')
+    print('\n'.join(out) + '\n\nSaved: %s.txt and .jpg' % file)
 
 
 if __name__ == '__main__':

@@ -26,6 +26,7 @@ say "strangers on the radio : recordings, made-up orders, a flood"; build/strang
 n=40; [ "$1" = long ] && n=1500
 say "the camera box at a simulated Haas"; build/camera 1 $n > build/camera.txt || bad "camera"; grep FAIL build/camera.txt; tail -1 build/camera.txt
 say "the camera box as a whole : finger, light sensor, touchscreen"; build/desk > build/desk.txt || bad "desk"; grep FAIL build/desk.txt; tail -1 build/desk.txt
+if python3 -c 'import cv2, PIL' 2>/dev/null && command -v ffmpeg > /dev/null; then say "the computer in the camera box, two minutes"; python3 ../camera_pi/test_pi.py > build/pi.txt 2>&1 || bad "camera_pi"; grep FAIL build/pi.txt; tail -1 build/pi.txt; else say "the computer in the camera box : skipped, it needs OpenCV, Pillow and ffmpeg"; fi
 say "random trouble, vise"; build/fuzz 0 $n > build/fuzz.txt || bad "fuzz"; grep "rule breaks" build/fuzz.txt
 say "random trouble, gripper"; build/fuzz_g 0 $n > build/fuzz_g.txt || bad "fuzz_g"; grep "rule breaks" build/fuzz_g.txt
 [ $ok = 0 ] && printf '\nAll of it passed.\n'; exit $ok
