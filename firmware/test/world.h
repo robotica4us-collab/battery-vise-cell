@@ -10,7 +10,7 @@
 #include "../drive/box.h"
 static double rnd() { return rand() / (RAND_MAX + 1.0); }
 static uint64_t T_us = 0;                                                        // the world's clock
-struct Load { float J = .20f, gear = 1.0f, drag = 1.0f, contact = 0, stiff = 280, lead = .15f, stick = 1.35f, closedEnd = 9, openEnd = -60, boost = 1, pin = .20f; };   // pin : turns before the jaw face meets the part where the clamp sensor trips   // turns, Nm, Nm per turn
+struct Load { float J = .20f, gear = 1.0f, drag = 1.0f, contact = 0, stiff = 440, lead = .15f, stick = 1.35f, closedEnd = 9, openEnd = -60, boost = 1, pin = .16f; };   // the vise screw moves the jaw 1/8 in a turn. pin : turns before the jaw face meets the part where the clamp sensor trips, 0.02 in   // turns, Nm, Nm per turn
 struct SimJoint {
   Load L; bool small = false; float V0 = 23.5f, Rb = .16f; double th = 0, w = 0; float zero = 0; bool power = false, stuckOn = false, dead = false, on = false; uint64_t upAt = 0, lastCmd = 0; uint8_t err = 0; float kd = 0, vd = 0, ff = 0, motor = 0, peak = 0, volts = 23.5f;
   float pmax = 12.5f, vmax = 20, tmax = 120; uint32_t timeout = 0, mode = 1; bool fixedPmax = false, saturate = false; float boot = .8f; double sess = 0; float scale = 1.0f; double canLoss = 0; std::deque<Frame> out; double J_E = 0; int enables = 0;

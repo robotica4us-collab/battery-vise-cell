@@ -6,7 +6,7 @@ How to put the relay box, the vise drives, the gripper and the trays on a Haas V
 
 ## Check these first
 
-Nine things decide whether this works on your machine as drawn. Look inside the cabinet only with the power off, as in step 1.
+Eight things decide whether this works on your machine as drawn. Look inside the cabinet only with the power off, as in step 1.
 
 | What | Where to look | If it isn't there |
 |---|---|---|
@@ -16,7 +16,6 @@ Nine things decide whether this works on your machine as drawn. Look inside the 
 | Macros | In MDI, run `#500=1.` An alarm means the option is missing. | Use the [no_macros](../gcode/no_macros) folder of the G-code. |
 | Room at the front | The vise drives stick out 4.5 in past the front of the vises, which is 3 in past the tip of the hex. Bring the table all the way forward and measure from that tip to the inside of the door. With 6.5 in there, 3.4 in is left. | Don't cut the housings until it clears. |
 | Room beside each drive | Each drive is 9.6 in wide with the plug in its end. It reaches 5.6 in to your left of the vise screw and 4.0 in to your right. Between the two drives that leaves 4.5 in. Batteries come out at the front, so nothing has to fit in there. | Move the vises apart a little, and the offsets with them. |
-| Vise screw | Turn the handle exactly ten turns and measure how far the jaw moves. I assumed 1.000 in, because Kurt's manual doesn't say. | With another number it still clamps, but the openings on your phone are wrong. Put a tenth of what you measured after `IN=` near the top of the script in `relay_box/page.h`. |
 | Side windows | A loaded tray needs an opening 14.5 in wide, measured front to back, and 8 in high above the table. | Leave the trays in and load them through the front door. |
 | Three tool pockets in a row | The gripper is a large tool. It needs an empty pocket on each side. | Move your other tools. |
 
@@ -78,7 +77,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 4. **Drive.** Slide the hub over the hex of the vise screw and the arms over the bed. Set the two M6 height screws so that the hub turns freely with Nudge, then tighten the side clamps to about 4 ft-lb. With the drive on, don't open the vise past 8 in: at 8.2 in the moving jaw runs into the arms.
 5. **Sensor cable.** Through the gland in the top of the housing. Leave a loop for all the jaw travel you use, and keep it out of the chips.
 6. **Battery.** A charged pack and a 9 V cell in each drive, as in Swapping a battery below.
-7. **Settings.** Manual switch on. For both vises set Opens by to 0.25 in. Then set the torque: 5 to 20 ft-lb is usual for Op 1, and Op 2 can be in inch-pounds.
+7. **Settings.** Manual switch on. Press Nudge out eight times on each vise: the jaw has to open a quarter inch. Set Opens by to 0.25 in for both. Then set the torque: 5 to 20 ft-lb is usual for Op 1, and Op 2 can be in inch-pounds.
 8. **Teach the part.** Put a real part in, hold it down on the steps and press Learn part. Do it on each vise with the part that belongs there.
 9. **Test the sensor.** Take the part out and press Clamp. It has to report a fault. If it says Clamped with nothing in the jaws, stop and find out why.
 

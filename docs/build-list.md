@@ -114,7 +114,7 @@ Read off the [maker's drawing](https://rcdrone.top/products/damiao-dm-j6248p-2ec
 | Body | 76 mm diameter, 62.5 mm long |  |  | Sits 1.2 mm below the table top, so the front of the vise has to be flush with or past the table edge |
 | Rear section | 57 mm diameter, 10 mm long |  |  | Power and CAN plugs come out the side here |
 | Torque | 30 Nm rated, 97 Nm peak |  |  | 22 and 71 ft-lb. 25 ft-lb on the vise is about 35% of peak |
-| Speed | 40 rpm rated, 60 rpm no load |  |  | About 6 seconds from order to clamped, in simulation |
+| Speed | 40 rpm rated, 60 rpm no load |  |  | About 5 seconds from order to clamped, in simulation |
 | Supply | 24 V, 16 A peak |  |  | Needs at least 15 V |
 
 ## Hardware

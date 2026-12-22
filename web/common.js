@@ -15,4 +15,4 @@ export const FIN = {
 // part names with numbers, and ways to move a part when the model opens up
 export const R = (p, n, a = 0) => Array.from({ length: n }, (_, i) => p + (a + i));
 export const to = (x, y, z, a = 0, b = 1) => [[[x, y, z], a, b]], arm = (id, x, y, z) => to((id.includes('L') ? 1 : -1) * x, y, z);
-export const OPEN = 6.35, LEAD = 2.54; // the vise jaw backs off 1/4 in, and its screw moves it 1/10 in a turn
+export const OPEN = 6.35, LEAD = 3.175; // the vise jaw backs off 1/4 in, and its 1"-8 screw moves it 1/8 in a turn

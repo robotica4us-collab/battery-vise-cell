@@ -5,11 +5,11 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); GC = REPO+'/
 from cell import *
 from haas import Haas, Err
 GAUGE_TIP, PAD_UP = 318.2, 14.0                                 # gauge line to fingertip, fingertip to pad axis
-TIME = {1: 6.2, 2: 5.3, 3: 8.3, 4: 5.3, 5: 2.8, 6: 2.4, 7: 2.2, 0: 1.6}   # seconds per order, from program/test/times.cpp
+TIME = {1: 5.3, 2: 4.6, 3: 7.7, 4: 4.7, 5: 2.8, 6: 2.4, 7: 2.2, 0: 1.6}   # seconds per order, from firmware/test/times.cpp
 DIAL = .62                                                      # of which sending the number
 OPENING = lambda t: 90.5+5.818*t
 JAWX = {'closed': -10.25+2.909*.3, 'open': -10.25+2.909*3.6, 'hold': (BX-111.0)/2}
-V_OPEN = 2.5*2.54                                               # the vises open a quarter inch
+V_OPEN = .25*25.4                                               # the vises open a quarter inch
 IN = 25.4
 mach = lambda x, y, z: (x/IN-25.0, y/IN-19.0, z/IN-29.2)         # cell mm (z = height over the table) -> machine inches of the spindle nose
 cellp = lambda p: np.array([(p[0]+25)*IN, (p[1]+19)*IN, (p[2]+29.2)*IN])

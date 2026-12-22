@@ -45,8 +45,8 @@ struct SetRange { float least, most, start; };
 inline SetRange settingRange(bool grip, uint8_t key) {
   switch (key) {
     case KEY_TORQUE:    return grip ? SetRange{0.3f, 2.0f, 1.2f} : SetRange{1.69f, 41.0f, 13.56f};   // 15 in-lb to 30 ft-lb. A vise starts at 10 ft-lb, the gripper at about 106 lb a side
-    case KEY_OPEN:      return grip ? SetRange{0.5f, 6.7f, 3.6f} : SetRange{0.1f, 10.0f, 2.5f};    // 2.5 turns is 1/4 in if the screw moves the jaw 0.1 in a turn, and 1/4 in is what the pick-and-place G-code needs. The gripper's 3.6 turns is 4.39 in, enough for a 4 in part
-    case KEY_WINDOW:    return SetRange{0.0f, 2.0f, grip ? 0.0f : 0.5f};
+    case KEY_OPEN:      return grip ? SetRange{0.5f, 6.7f, 3.6f} : SetRange{0.1f, 10.0f, 2.0f};    // 2 turns is 1/4 in, what the pick-and-place G-code needs. The DX6's screw is 1"-8, so the jaw moves 1/8 in a turn. The gripper's 3.6 turns is 4.39 in, enough for a 4 in part
+    case KEY_WINDOW:    return SetRange{0.0f, 2.0f, grip ? 0.0f : 0.4f};                                // 0.05 in
     case KEY_END:       return SetRange{0.0f, 6.5f, 1.2f};                                          // 3.84 in
     case KEY_PARK:      return SetRange{0.1f, 6.5f, 0.15f};
     case KEY_SCALE:     return SetRange{0.5f, 1.5f, 1.0f};

@@ -11,7 +11,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:6px;pa
 details{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}summary{min-height:36px;font-weight:600}label{display:grid;grid-template-columns:1fr 92px 46px;gap:8px;align-items:center;margin:8px 0}label small{grid-column:1/-1;color:var(--soft);margin-top:-6px}
 input{font:inherit;width:100%;min-height:42px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}ul{list-style:none;margin:0;padding:0}li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}li:first-child{border:0}li span{color:var(--soft);float:right;margin-left:10px}
 </style></head><body><main><h1>Vise cell</h1><p id="top">Connecting…</p><p id="fault" class="bad"></p><div id="units"></div><section><h2>Last moves</h2><ul id="log"></ul></section><section><h2>Signals from the Haas</h2><p id="haas"></p></section></main><button id="stop" hidden>Stop</button><script>
-const IN=.1; // how far the vise jaw moves in one turn of its screw, in inches. Not in Kurt's manual, so turn the handle ten turns and measure : 1.000 in means .1
+const IN=.125; // how far the vise jaw moves in one turn of its screw, in inches. Kurt's DX6 screw, part DX6-5, is 1"-8
 const $=i=>document.getElementById(i),FT=1.3558,PT=5.818,LBN=96.4,E=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n};let last=null,note='';
 const ST=['Not known','Clamped','Open','Parked'],GST=['Not known','Holding','Open','Parked'],ACT={1:'Clamping',2:'Opening',3:'Parking',4:'Learning the part',5:'Finding zero',6:'Closing a little',7:'Opening a little'};
 const SET=[ // key, name, unit, to screen, from screen, help, vise, gripper, decimals

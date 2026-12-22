@@ -13,12 +13,13 @@ Load the same version on every board. Boards with different versions ignore each
 
 What changed:
 
-- **3.4:** five fixes for the vise drives, all found in simulation.
+- **3.4:** six fixes for the vise drives. The first five came out of simulation.
   - A sensor pin that trips closer to the part than expected could make Learn part time out, or a light clamp come out much too tight. Now the jaw backs off, meets the part again slowly and remembers the distance.
   - After you turned the torque down with a part clamped, Open could get stuck. Now it pulls harder if the screw doesn't come loose.
   - Learn part on a part that was already tight left it at the old torque. Now it loosens it first.
   - A clamp under 30 in-lb could stop with a fault because the joint starts slowly. It doesn't anymore.
   - One false reading from the sensor, from motor noise for example, could make a light clamp fail. Now it takes three in a row.
+  - The phone page counted 0.100 in of jaw travel a turn. The DX6's screw, Kurt part DX6-5, is 1"-8, so it's 0.125 in. The openings on the page are right now, and Opens by starts at 0.25 in.
 - **3.3:** a 9 V cell keeps the controller on while the battery is out, and the page says so. The gripper got its Finger tooth setting.
 - **3.2:** it won't compile until you pick your own key and password.
 
