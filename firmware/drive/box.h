@@ -88,15 +88,16 @@ public:
     if (r.key && r.key < KEYS) { k.set[r.key] = r.value; k.has |= 1 << r.key; if (wantKey == r.key && wantUnit == r.from && sentKey && (r.value > wantValue - 2e-3f && r.value < wantValue + 2e-3f || since(now, wantSince, 1500))) wantKey = 0; }
     if ((phase == CALLING || phase == WORKING) && r.from == to && r.order == order) {
       if (phase == CALLING) { phase = WORKING; since_ = now; }
-      if (r.flags & T_DONE) finish(now); else if (r.fault) { faultDetail = r.detail; fail(r.fault, now, 2); }
+      if (r.flags & T_DONE) finish(now); else if (r.fault == F_BUTTON && fromPage) { note(3, now, F_BUTTON); phase = FAILED; since_ = now; }                 // somebody at the vise wants it open after all. It is on its way, and that is no trouble
+      else if (r.fault) { faultDetail = r.detail; fail(r.fault, now, 2); }
     }
     if (r.fault == F_LET_GO) {                                                   // a part came loose while nothing was being ordered. Answer, and raise the alarm once
       if (phase == WAITING) { asking = r.from; askSince = now; }
       if (loose && !((phase == CALLING || phase == WORKING) && to == r.from)) { uint8_t t = to, a = act; to = r.from; act = DO_NOTHING; note(2, now, F_LET_GO); to = t; act = a; fault = F_LET_GO; faultUnit = r.from; faultDetail = 0; beep = true; }
     }
-    if (r.flags & T_BUTTON && phase == WAITING) {
-      if (!in.go && in.manual && !wantKey) { fromPage = true; pageSeen = now; begin_(r.from, r.state == IS_CLAMPED ? DO_OPEN : k.s.flags & T_LEARNED ? DO_CLAMP : DO_LEARN, now); byButton = true; }
-      else { asking = r.from; askSince = now; }                                                  // not now. Any answer tells the unit that the box is here, so it will not act by itself
+    if (r.button) {                                                              // somebody pressed the push button on a vise. It knows itself whether that means clamp or unclamp
+      if (phase == WAITING && !in.go && in.manual && !wantKey && (r.button == DO_CLAMP || r.button == DO_LEARN || r.button == DO_BACK)) { fromPage = true; pageSeen = now; begin_(r.from, r.button, now); byButton = true; }
+      else nodTo(r.from);                                                                       // not now. Any answer tells the vise that the box is here, so it will not act by itself
     }
   }
 
@@ -114,7 +115,7 @@ public:
         break;
       case TESTING: if (!in.go) phase = WAITING; else if (since(now, since_, 1000)) finish(now); break;
       case CALLING: if (lostGrip(now)) { fail(F_STOPPED, now, 3); break; } if (since(now, since_, 5000)) { unit[to].lost = true; fail(F_NO_ANSWER, now, 2); } break;
-      case WORKING: if (lostGrip(now)) { fail(F_STOPPED, now, 3); break; } if (since(now, unit[to].at, 1500)) { unit[to].lost = true; fail(F_NO_ANSWER, now, 2); } else if (since(now, since_, act == DO_LEARN || act == DO_HOME ? 110000 : 35000)) fail(F_SLOW, now, 2); break;
+      case WORKING: if (lostGrip(now)) { fail(F_STOPPED, now, 3); break; } if (since(now, unit[to].at, 1500)) { unit[to].lost = true; fail(F_NO_ANSWER, now, 2); } else if (since(now, since_, 140000)) fail(F_SLOW, now, 2); break;                 // the unit gives up long before that
       case ANSWERED: if (since(now, since_, 2000)) out.mfin = false; if (!in.go) { out.mfin = false; phase = WAITING; } break;   // hold the finish signal until the machine lets go
       case FAILED: if (!in.go && (since(now, since_, 400) || !(unit[to].s.flags & T_BUSY))) phase = WAITING; break;
     }
@@ -132,7 +133,8 @@ public:
   // what to send now, if anything
   bool talk(Command &c, uint32_t now) {
     uint32_t gap = phase == WORKING ? 25 : 10; if (!since(now, sent, gap)) return false; memset(&c, 0, sizeof c); c.cell = cell;
-    if (phase == CALLING || phase == WORKING) { c.to = to; c.order = order; c.action = act; c.flags = C_KEEP | (fromPage ? C_MANUAL : 0); }
+    if (nod) { c.to = nod; nod = 0; }
+    else if (phase == CALLING || phase == WORKING) { c.to = to; c.order = order; c.action = act; c.flags = C_KEEP | (fromPage ? C_MANUAL : 0); }
     else if (phase == FAILED && to && !since(now, since_, 400)) { c.to = to; c.order = order; c.action = act; }       // no KEEP : stop
     else if (wantKey) { c.to = wantUnit; c.key = wantKey; c.value = wantValue; sentKey = true; }
     else if (soon) { do next = next % (UNITS - 1) + 1; while (!(soon & 1 << next)); c.to = next; c.flags = C_SOON; } else if (asking) c.to = asking; else return false;
@@ -142,16 +144,17 @@ public:
 
 private:
   enum Phase : uint8_t { WAITING, TESTING, CALLING, WORKING, ANSWERED, FAILED } phase = WAITING; Ear ear; uint8_t next = 1;
-  MachineInputs last = {}, in = {}; uint32_t steady = 0, since_ = 0, sent = 0, order = 0, next_ = 1, askSince = 0, wantSince = 0, due[UNITS]; uint8_t to = 0, act = 0, asking = 0, soon = 0, wantUnit = 0, wantKey = 0; float wantValue = 0; bool seenGo = true, primed = false, fromPage = false, byButton = false, sentKey = false;
+  MachineInputs last = {}, in = {}; uint32_t steady = 0, since_ = 0, sent = 0, order = 0, next_ = 1, askSince = 0, wantSince = 0, due[UNITS]; uint8_t to = 0, act = 0, asking = 0, nod = 0, soon = 0, wantUnit = 0, wantKey = 0; float wantValue = 0; bool seenGo = true, primed = false, fromPage = false, byButton = false, sentKey = false;
 
   // is this an answer to something just asked? A recording is not, and neither is a unit that speaks first. Then find out where its counter stands and ask it, before believing any of it
   bool answers(Known &k, const Status &r, uint32_t now) {
     if (r.ticket == k.ticket && k.asked && !since(now, k.sent, 2000) && (int32_t)(r.count - k.from) >= 0 && (int32_t)(k.count - r.count) >= 0) return true;
     if (r.ticket != k.ticket) { if (k.seen && !since(now, k.at, 200)) return false; k.ticket = r.ticket; k.count = r.count; k.from = k.count + 1; }    // it has restarted, unless it answered properly a moment ago
     else if ((int32_t)(r.count - k.count) > 0) { k.count = r.count; k.from = k.count + 1; }                                                        // this box has restarted
-    if (phase == WAITING && !wantKey) { asking = r.from; askSince = now; }
+    if (phase == WAITING && !wantKey) { asking = r.from; askSince = now; } else if (r.button) nodTo(r.from);
     return false;
   }
+  void nodTo(uint8_t u) { if (u != to || phase != CALLING && phase != WORKING) nod = u; }       // never to the one that is moving for us : a message without KEEP would stop it
   bool held(uint8_t u) const { return inUse & 1 << u && unit[u].seen && unit[u].sure && unit[u].s.state == IS_CLAMPED && !((phase == CALLING || phase == WORKING) && to == u); }
   bool lostGrip(uint32_t now) const { return fromPage ? !in.manual || in.go || (!byButton && since(now, pageSeen, 1500)) : !in.go; }
   void note(uint8_t kind, uint32_t now, uint8_t f = NO_FAULT) { Event &e = log[logged++ % 24]; e.at = now; e.unit = to; e.action = act; e.fault = f; e.kind = kind; if (logged >= 240) logged -= 120; }

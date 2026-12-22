@@ -50,6 +50,9 @@ struct Rig : Board { virtual ~Rig() {}
   void store(const Saved &s) override { flash = s; hasFlash = true; stores++; }
   uint32_t random() override { return (uint32_t)rand() << 16 ^ (uint32_t)rand(); }
   void boot(uint32_t ms) { d = Device(); j.setPower(false); d.begin(this, hasFlash ? &flash : nullptr, unit, 1, ms); asleep = false; }
+  Tap wire; uint64_t inFrom = 0, inTo = 0; bool cut = false;                      // the push button, pressed from one time to another. cut : its wire is broken, which looks the same as pressed
+  void press(double ms) { inFrom = T_us; inTo = T_us+(uint64_t)(ms*1000); }
+  void button(uint32_t t, bool napping) { wire.see(cut || T_us >= inFrom && T_us < inTo, t, napping); bool a = wire.down(t), b = wire.up(), c = wire.held(t); if (a) d.down(t); if (b) d.tap(t); if (c) d.stayUp(t, 100); if (a || b || c) asleep = false; }   // the same steps as in drive.ino
   bool ears(uint32_t ms) const { return powered && !frozen && (!asleep || (int32_t)(earsUntil-ms) > 0); }
 };
 struct Air { uint64_t at; bool toBox; uint8_t unit; std::vector<uint8_t> b; };
@@ -68,6 +71,7 @@ struct World {
       uint32_t t = ms();
       for (size_t i = 0; i < air.size();) { if (T_us >= air[i].at) { Air a = air[i]; air.erase(air.begin()+i); if (a.toBox) { Status s; if (boxOn && (int)a.b.size() == sizeof s) { memcpy(&s, a.b.data(), sizeof s); if (sound(s, (int)a.b.size())) box.hear(s, t); } } else for (auto r : rigs) if (r->unit == a.unit && r->ears(t)) { Command c; memcpy(&c, a.b.data(), sizeof c); if (sound(c, (int)a.b.size())) { r->asleep = false; r->d.hear(c, t); } } } else i++; }
       for (auto r : rigs) if (r->powered && !r->frozen) {
+        bool nap = r->asleep && !r->ears(t); if (nap ? (r->napUntil-t) % 65 < 2 : t % 4 == 0) r->button(t, nap);                                    // asleep it looks at the button every 65 ms
         if (r->asleep) { r->napMs += 2; if ((int32_t)(t-r->napUntil) >= 0) { r->earsUntil = t+30; r->napUntil = t+500; } if (!r->ears(t)) continue; r->d.tick(t); Status s; if (r->d.talk(s, t)) send(true, 0, &s, sizeof s); if (!r->d.mayNap(t)) r->asleep = false; continue; }   // 470 ms of sleep, 30 ms of listening
         r->upMs += 2; r->d.tick(t); Status s; if (r->d.talk(s, t)) send(true, 0, &s, sizeof s); if (r->d.mayNap(t)) { r->asleep = true; r->earsUntil = t; r->napUntil = t+470; }
       }

@@ -38,7 +38,7 @@ const $=i=>document.getElementById(i),E=(t,p={},...k)=>{const{data,...q}=p,n=Obj
 const post=async(p,q={})=>{try{const t=await(await fetch(p,{method:'POST',body:new URLSearchParams(q)})).text();if(t)toast(t)}catch(e){toast('The box does not answer.')}poll()},send=l=>post('/send',{l});
 let S=null,page='cell',unit=1,over=null,hid='',topic='finger',tt=0,typed='',clips=null;
 function toast(t){txt($('toast'),t);$('toast').className='on';clearTimeout(tt);tt=setTimeout(()=>$('toast').className='',6000)}
-const FT=1.3558,LBN=96.4,NAMES=['Test','Vise 1 clamp','Vise 1 open','Vise 2 clamp','Vise 2 open','Grip','Let go','Close the gripper','READY'],DOING={1:'Clamping',2:'Opening',3:'Closing',4:'Learning',5:'Finding zero',6:'A bit in',7:'A bit out'},WORK=['Testing','Clamping vise 1','Opening vise 1','Clamping vise 2','Opening vise 2','Gripping the part','Letting go of the part','Closing the gripper'];
+const FT=1.3558,LBN=96.4,NAMES=['Test','Vise 1 clamp','Vise 1 open','Vise 2 clamp','Vise 2 open','Grip','Let go','Close the gripper','READY'],DOING={1:'Clamping',2:'Opening',3:'Closing',4:'Learning',5:'Finding zero',6:'A bit in',7:'A bit out',8:'Opening'},WORK=['Testing','Clamping vise 1','Opening vise 1','Clamping vise 2','Opening vise 2','Gripping the part','Letting go of the part','Closing the gripper'];
 const bat=v=>Math.max(0,Math.min(100,Math.round((v-19.2)/5.8*100)));
 // ---- the three units
 function state(d,c){const g=d.u===3,mine=c.doing[0]===d.u&&c.doing[1];if(!d.seen)return['lost','No contact',''];if(mine)return['move',(g&&mine===1?'Gripping':g&&mine===2?'Letting go':DOING[mine])+'…',''];if(d.lost)return['lost','No answer','Battery? Antenna?'];

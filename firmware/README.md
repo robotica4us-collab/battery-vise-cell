@@ -1,6 +1,6 @@
 # Programs for the vise drives, the gripper, the relay box and the camera box
 
-Version 4.0, December 21, 2026.
+Version 5.0, December 22, 2026.
 
 | Folder | Goes in | Board |
 |---|---|---|
@@ -16,7 +16,7 @@ Load the same version on every board. Boards with different versions ignore each
 
 What changed:
 
-- **4.0, December 22:** a switch for a vise drive out of a 3D printer, `PRINTED_DRIVE` in `drive.ino`: 6 ft-lb at most, slow, and never harder than 10 ft-lb. Everything else is the same, and boards with the version from December 21 still listen.
+- **5.0:** the push button on a vise drive clamps and unclamps, and does nothing else. See [The button](#the-button). And there is a switch for a vise drive out of a 3D printer, `PRINTED_DRIVE` in `drive.ino`: 6 ft-lb at most, slow, and never harder than 10 ft-lb. The radio messages have changed, so load it on every board. Two things that came out of the tests: a short press was missed when the drive was asleep, and the page only showed that a battery was out after the next move. Both are mended.
 - **4.0:** every radio message is signed and counted, and the camera box is new. **Don't use an older version.** Up to 3.4 a receiver took any message that looked right, also one from a stranger. In simulation a made-up order opened a clamped vise. If you have loaded 3.4 or older on any board, replace it on all of them.
 - **3.4:** six fixes for the vise drives. The first five came out of simulation.
   - A sensor pin that trips closer to the part than expected could make Learn part time out, or a light clamp come out much too tight. Now the jaw backs off, meets the part again slowly and remembers the distance.
@@ -67,7 +67,19 @@ With the joint unplugged, load the program, then open the Serial Monitor at 1152
    - For light clamps check again at 40 in-lb with an inch-pound wrench. The drag number matters most down there. Adjust it until the wrench agrees.
 6. **Battery swap.** With the joint at rest, pull the battery plug. The controller has to stay on, and the page has to say "Battery out, running on the 9 V backup". Press Open: it must refuse. Plug the pack back in and press Open again: it has to open.
 7. **Power cut.** Nudge it, wait 5 seconds, unplug the pack and the 9 V cell and put them back, then press Open. If it says every time that it doesn't know where the jaws are, something is wrong.
-8. **Range.** Put the controller inside a closed metal box with a 1.1 in hole, at the distance it will have in the machine. The phone page should still call the signal good or fair.
+8. **Button.** Nothing in the hub, Manual switch on. Press the button on the drive: the hub turns. Press it again: it has to turn round at once and go back. Turn the Manual switch off and press it once more: nothing may move.
+9. **Range.** Put the controller inside a closed metal box with a 1.1 in hole, at the distance it will have in the machine. The phone page should still call the signal good or fair.
+
+## The button
+
+One press clamps, the next unclamps. That is all it does.
+
+- **While the jaws close**, a press sends them back at once. If they have stopped on something that isn't the part, it opens them. Both always work, whoever had them close. If it was the Haas, it gets no finish signal and stays stopped, and the page says why. While they open, more presses change nothing.
+- **With a relay box or a camera box in reach**, everything else needs the Manual switch. The box is the only one that can know a program is running, and nothing may open a clamped vise in the middle of a cut. If the box goes off, the button still clamps, but it doesn't unclamp until the box is back.
+- **A drive that has heard no box since it got power** works by itself. It then clamps a part of any size within an inch of travel. It can't know whether the machine is cutting, so take its battery pack out before you cut. The screw stays tight without it.
+- **If the button sticks, its wires touch, or the wire that reads the battery breaks**, it looks as if somebody held the button down. That starts nothing. After five seconds the drive says its battery is out, and won't move until it is mended.
+
+The gripper has no button.
 
 ## The clamp sensor
 
@@ -94,7 +106,7 @@ Run each pair of wires from the Haas relay's NO and COM screws to an input and D
 | Input 2 | from the M22 relay (plug TB3-A, screws 4 and 5) |
 | Input 3 | from the M25 relay (plug TB2, screws 1 and 2) |
 | Input 6 | OK to open. Not used unless you turn it on in `relay_box.ino` |
-| Input 7 | Manual switch. The phone page can only move things while this is on |
+| Input 7 | Manual switch. The phone page and the buttons on the drives can only move things while this is on |
 | Relay 1 | finish signal to the Haas (M-FIN). It is a bare contact. Put no voltage on M-FIN |
 | Relays 2 and 3 | vise 1 is clamped, vise 2 is clamped |
 | Relay 4 | the gripper holds a part |
@@ -158,6 +170,6 @@ python3 camera_pi/test_pi.py            the computer of the camera box. Needs Op
 python3 camera_pi/test_pi.py --serve    its touchscreen with a simulated cell behind it, at http://127.0.0.1:8000
 ```
 
-What they cover: 99 checks of everyday cycles, 96 tries with broken, swapped or shorted wires, 1,734 stops at every moment of the start of a move, and random moves with RESETs, lost radio, power cuts and joint errors thrown in. The rule they hold it to is that the box never reports "clamped" when the simulated vise is loose or empty, or "holding" when the simulated gripper isn't. The longest run so far was 228,000 random moves without breaking it. Simulated clamps from 20 in-lb to 25 ft-lb land within about 7 in-lb of the setting, with the sensor pin tripping anywhere from 0.01 to 0.04 in before the jaw meets the part.
+What they cover: 118 checks of everyday cycles and of the button on the drives, 96 tries with broken, swapped or shorted wires, 1,734 stops at every moment of the start of a move, and random moves with RESETs, lost radio, power cuts, joint errors and presses of the button thrown in. The rule they hold it to is that the box never reports "clamped" when the simulated vise is loose or empty, or "holding" when the simulated gripper isn't. The longest run so far was 228,000 random moves without breaking it. Simulated clamps from 20 in-lb to 25 ft-lb land within about 7 in-lb of the setting, with the sensor pin tripping anywhere from 0.01 to 0.04 in before the jaw meets the part.
 
 The camera box: 74,000 orders at a simulated Haas, with RESETs, blocked views and late pictures thrown in. The finger never pressed CYCLE START before an order was done, and never pressed it for the wrong order. In 21 of 75,000 presses somebody hit RESET less than a sixth of a second before. Then a press can start the program again, and it stops at its first M00 before anything moves. Strangers on the radio: 13 kinds of attack, none got through.

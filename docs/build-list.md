@@ -1,6 +1,6 @@
 # Build list
 
-Everything to buy comes to about **$2,548**, without the metal, without the Haas kits and without the mill. Prices were looked up on December 19 to 21, 2026, without tax or shipping. Every row links to a shop. Where it also says estimate, the price is my guess, because the shop didn’t list one for that exact part. Nothing here has been ordered or tried yet.
+Everything to buy comes to about **$2,548**, without the metal, without the Haas kits and without the mill. Prices were looked up on December 19 to 22, 2026, without tax or shipping. Every row links to a shop. Where it also says estimate, the price is my guess, because the shop didn’t list one for that exact part. Nothing here has been ordered or tried yet.
 
 | For | Total |
 |---|---:|
@@ -18,7 +18,7 @@ The parts to cut are in [parts-and-stock.md](parts-and-stock.md).
 
 | Part | Qty | Each | Size or number | Price from | Notes |
 |---|---:|---:|---|---|---|
-| Robot joint **(first)** | 2 | $265.00 | DAMIAO DM-J6248P-2EC, 24 V, 48:1, 97 Nm peak | [Robotics Center](https://www.roboticscenter.ai/store/product/damiao-dm-j6248p-2ec) | Motor, gearbox, driver, encoders and output bearing in one unit. Comes with a short power and CAN lead. |
+| Robot joint **(first)** | 2 | $265.00 | DAMIAO DM-J6248P-2EC, 24 V, 48:1, 97 Nm peak | [Torque Micro](https://torquemicro.com/products/damiao-dm-j6248p-2ec-motor), [Foxtech, $267](https://store.foxtech.com/dm-j6248p-2ec-mit-driven-brushless-servo-joint-motor-for-robotic-arms/) | Motor, gearbox, driver, encoders and output bearing in one unit. Comes with a short power and CAN lead. Compare prices: on December 22 another shop, Robotics Center, asked $520 for it. |
 | Radio controller **(first)** | 2 | $7.50 | M5Stack ATOM Lite, C008 | [M5Stack](https://shop.m5stack.com/products/atom-lite-esp32-development-kit) | Load the program before it goes into the housing. |
 | CAN base **(first)** | 2 | $7.50 | M5Stack Atomic CAN Base, A103 | [M5Stack](https://shop.m5stack.com/products/atomic-canbus-base-ca-is3050g) | The controller plugs into it. Put a 120 ohm resistor across its two CAN screws. |
 | 5 V converter **(first)** | 2 | $13.95 | Pololu 2831, 36 V input, 5 V at 1 A, 0.5 x 0.7 in | [Pololu](https://www.pololu.com/product/2831) | Runs the controller from the battery. Out of stock on Dec 20, but Pololu takes back orders. No. 2858, 2.5 A, fits too and costs $26.95. |

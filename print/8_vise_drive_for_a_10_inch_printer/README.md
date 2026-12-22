@@ -52,7 +52,7 @@ Only what differs from the metal drive. Motor, battery, boards, plugs, port, but
 
 ## Load the gentle program first
 
-Do it before the controller goes into the housing, because the USB plug doesn't fit in there. In `drive.ino`, choose `PRINTED_DRIVE 1`. The drive then clamps with 6 ft-lb at most, turns at 15 rpm, and is meant never to pull harder than 10 ft-lb, not even to break a tight vise loose. It is also meant to stop when the motor reports 160 °F, before PETG gets soft.
+Do it before the controller goes into the housing, because the USB plug doesn't fit in there. Never have the USB cable and the battery connected at the same time. In `drive.ino`, choose `PRINTED_DRIVE 1`. The drive then clamps with 6 ft-lb at most, turns at 15 rpm, and is meant never to pull harder than 10 ft-lb, not even to break a tight vise loose. It is also meant to stop when the motor reports 160 °F, before PETG gets soft.
 
 The program for the metal drive pulls up to 55 ft-lb and would break the plastic. Leave out the 25 ft-lb test in its [bench test](../../firmware/README.md#bench-test-with-no-vise-and-no-machine). Don't tighten the vise with a wrench before you let the drive open it.
 
@@ -74,6 +74,32 @@ Snug is enough for every screw, about 9 in-lb for the M4s. Go over them again af
 1. Slide the hub over the hex and hang the arms on the bed.
 2. Turn the two height screws until the hub sits centered on the hex and turns freely.
 3. Turn the side screws until both pads touch, then **half a turn more on one side**. No tighter: they bend the arms outward. The torque in the manual is for the metal drive.
+
+## The button
+
+One press clamps, the next unclamps. Press it while the jaws are closing and they open again.
+
+- **You don't need the relay box to try it.** Without one the drive works by itself. It opens a quarter inch, and closes up to an inch until it finds a part.
+- **With a relay box in reach** the button only works while the Manual switch is on.
+- **No clamp sensor in the jaw yet?** Type `sensor 0` on the USB cable while you load the program. The jaws then creep, and the first clamp can take two minutes.
+- **The first press has to close the jaws.** If they open instead, the motor turns the other way round: type `direction -1` on the USB cable. Try that on the bench, before the controller goes into the housing.
+- On its own the drive can't know whether the machine is cutting. Take the battery pack out before anybody starts the spindle.
+
+## What the rest costs
+
+For one drive, without tax and shipping, December 19 to 22, 2026. Links are in the [build list](../../docs/build-list.md).
+
+| Part | About |
+|---|---|
+| Motor, gearbox and motor driver in one unit | $265 |
+| Battery pack, protection board, plug, 9 V backup | $131 |
+| Radio controller, power boards, small parts, wire | $56 |
+| Charge port, button, vent | $59 |
+| Clamp sensor | $25 |
+| Inserts, screws, pins, foam | $25, or $90 if you buy full packs of every size |
+| **Together** | **$560 to $630** |
+| Once for all drives: charger, charging clip, setup adapter for the motor | $64 |
+| To run it from the Haas or a phone: relay box, its supply and switch | $67 |
 
 ## Checked, on the computer only
 

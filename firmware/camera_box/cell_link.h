@@ -15,7 +15,8 @@ enum Action : uint8_t {
   DO_LEARN = 4,        // clamp, and remember this place as "the part is here"
   DO_HOME = 5,         // gripper only: close fully with no part, to find zero
   DO_JOG_CLOSE = 6,    // quarter turn at low torque
-  DO_JOG_OPEN = 7
+  DO_JOG_OPEN = 7,
+  DO_BACK = 8          // vise only, what its push button does to unclamp: open. After a clamp that came to nothing, go back to where the jaws started
 };
 
 enum State : uint8_t { IS_UNKNOWN = 0, IS_CLAMPED = 1, IS_OPEN = 2, IS_PARKED = 3 };
@@ -27,6 +28,7 @@ enum Fault : uint8_t {
   F_NO_ANSWER, F_BAD_CODE, F_NOT_OK, F_SWAPPED,
   F_NO_SENSE, F_SENSE_ON, F_LET_GO, F_PACK_OUT,
   F_BOX_STOP, F_HAAS_STOPPED, F_WENT_ON, F_NO_START, F_FINGER, F_LIGHT,        // only from the camera box
+  F_BUTTON,
   FAULTS
 };
 
@@ -63,12 +65,13 @@ inline const char *faultText(uint8_t f) {
     case F_NO_START:     return "The finger pressed CYCLE START three times and the Haas did not go on. Is the door closed?";
     case F_FINGER:       return "The finger does not answer. Check its cable.";
     case F_LIGHT:        return "The sensor for the light on the Haas does not answer. Check its cable.";
+    case F_BUTTON:       return "Somebody pressed the button on the drive while the jaws were closing, so they opened again.";
   }
   return "Unknown fault.";
 }
 inline const char *unitName(uint8_t u) { return u == VISE1 ? "Vise 1" : u == VISE2 ? "Vise 2" : u == GRIPPER ? "Gripper" : "Relay box"; }
 inline const char *actionName(uint8_t a) {
-  switch (a) { case DO_CLAMP: return "clamp"; case DO_OPEN: return "open"; case DO_PARK: return "park"; case DO_LEARN: return "learn part"; case DO_HOME: return "find zero"; case DO_JOG_CLOSE: return "jog closed"; case DO_JOG_OPEN: return "jog open"; }
+  switch (a) { case DO_CLAMP: return "clamp"; case DO_OPEN: return "open"; case DO_PARK: return "park"; case DO_LEARN: return "learn part"; case DO_HOME: return "find zero"; case DO_JOG_CLOSE: return "jog closed"; case DO_JOG_OPEN: return "jog open"; case DO_BACK: return "open"; }
   return "nothing";
 }
 
@@ -91,9 +94,9 @@ enum Key : uint8_t {
 
 // ---------------------------------------------------------------- messages. Both ends are ESP32, so the byte order matches
 const uint16_t LINK_MAGIC = 0x5643;          // marks our own packets
-const uint8_t LINK_VERSION = 4;          // boards with different numbers ignore each other, so load the same version on all of them
+const uint8_t LINK_VERSION = 5;          // boards with different numbers ignore each other, so load the same version on all of them
 enum CommandFlags : uint8_t { C_KEEP = 1, C_MANUAL = 2, C_SOON = 4 };   // KEEP : the machine still wants this move. Without it the unit stops.  SOON : stay awake, an order is coming
-enum StatusFlags : uint8_t { T_BUSY = 1, T_DONE = 2, T_LOW = 4, T_PLACE = 8, T_LEARNED = 16, T_SWITCH = 32, T_BUTTON = 64, T_FELT = 128 };     // FELT : the clamp sensor feels a part
+enum StatusFlags : uint8_t { T_BUSY = 1, T_DONE = 2, T_LOW = 4, T_PLACE = 8, T_LEARNED = 16, T_SWITCH = 32, T_FELT = 128 };     // FELT : the clamp sensor feels a part
 
 // Three things keep strangers out. Every message is signed with the key from config.h, on top of the radio's own encryption, because the radio chip also hands over
 // messages that were never encrypted. A unit picks a new random 'ticket' each time it starts, and only obeys commands that carry it. And 'count' goes up with every
@@ -116,6 +119,7 @@ struct Status {                // unit -> box
   int8_t heat;                 // C, the hotter of the joint's two sensors
   uint8_t detail;              // the joint's own error number, if it gave one
   uint8_t key;                 // which setting 'value' is
+  uint8_t button;              // somebody pressed the push button, and this is the move it asks for. 0 = nobody did
   float value;
   uint32_t cycles;
   uint32_t ticket, count;      // this unit's ticket, and the last count it obeyed

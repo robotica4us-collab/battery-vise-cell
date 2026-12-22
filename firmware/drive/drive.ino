@@ -31,6 +31,7 @@ const float BATTERY_TRIM = 1.00f;                              // meter reading 
 
 // ---------------------------------------------------------------- how it sleeps
 const uint32_t NAP_MS = 450;        // asleep this long...
+const uint32_t PEEK_MS = 65;        // ...but with a quick look at the push button this often, because a short press is over in a tenth of a second
 const uint32_t LISTEN_MS = 30;      // ...then listen this long. The box repeats itself every 10 ms
 const uint32_t FIRST_AWAKE_MS = 60000;   // after power-up it stays awake a minute, for the USB cable
 
@@ -50,19 +51,17 @@ public:
   bool clampSensor() override { return digitalRead(PIN_CLAMP) == LOW; }
   uint32_t random() override { return esp_random(); }
 
-  void sense(uint32_t now) {        // battery and push button share a wire
-    float v = analogReadMilliVolts(PIN_SENSE) * 0.001f;
-    if (v < 0.25f) { if (!down) { down = true; downAt = now; } return; }
-    if (down) { down = false; asked = false; return; }
+  Tap button;
+  void sense(uint32_t now, bool napping = false) {        // battery and push button share a wire
+    float v = analogReadMilliVolts(PIN_SENSE) * 0.001f; bool was = button.in(); if (v < 0.25f && !was) { if (napping) delay(2); v = analogReadMilliVolts(PIN_SENSE) * 0.001f; } bool in = v < 0.25f;     // look twice
+    button.see(in, now, napping); if (in || was) { if (button.stuck(now)) volts = 0; return; }                     // held in for 5 seconds : more likely the wire is broken. Then nobody knows how full the battery is, so nothing may move
     v *= SENSE_RATIO * BATTERY_TRIM; if (v > PACK_GONE) v += PACK_DIODE;   // below PACK_GONE it is the 9 V backup, read through its own 1N4001
     volts = volts < 1 || fabsf(v - volts) > 4 ? v : volts + (v - volts) * 0.08f;   // a pack going in or out is a step, not noise
   }
-  bool pressed(uint32_t now) { if (down && !asked && now - downAt >= 60) { asked = true; return true; } return false; }
   void canStop() { twai_status_info_t s; if (twai_get_status_info(&s) == ESP_OK) { if (s.state == TWAI_STATE_RUNNING) twai_stop(); twai_driver_uninstall(); } }
-  bool isDown() const { return down; }
 
 private:
-  float volts = 0; bool down = false, asked = false; uint32_t downAt = 0;
+  float volts = 0;
   void canRestart() {
     canStop(); twai_general_config_t g = TWAI_GENERAL_CONFIG_DEFAULT(CAN_TX, CAN_RX, TWAI_MODE_NORMAL); g.tx_queue_len = 8; g.rx_queue_len = 32;
     twai_timing_config_t t = TWAI_TIMING_CONFIG_1MBITS(); twai_filter_config_t f = TWAI_FILTER_CONFIG_ACCEPT_ALL(); if (twai_driver_install(&g, &t, &f) == ESP_OK) twai_start();
@@ -116,13 +115,13 @@ void setup() {
 void loop() {
   uint32_t now = millis(); static uint32_t lastTick = 0, lastSense = 0; static bool wasBusy = false;
   Heard h; while (xQueueReceive(inbox, &h, 0)) { Command c; if (h.len == sizeof c) { memcpy(&c, h.data, sizeof c); if (sound(c, h.len)) unit.hear(c, now); } }
-  if (now - lastSense >= 4) { lastSense = now; hw.sense(now); if (hw.pressed(now)) unit.button(now); if (hw.isDown()) unit.stayUp(now, 100); }
+  if (now - lastSense >= 4) { lastSense = now; hw.sense(now); if (hw.button.down(now)) unit.down(now); if (hw.button.up()) unit.tap(now); if (hw.button.held(now)) unit.stayUp(now, 100); }
   if (now - lastTick >= 2) { lastTick = now; unit.tick(now); }
   Status s; if (unit.talk(s, now)) linkSend(BOX, &s, sizeof s);
   typed(now); if (wasBusy && !unit.m.busy()) { hw.canStop(); say(now); } wasBusy = unit.m.busy();
-  const Motion &m = unit.m; if (m.busy()) lamp(20, 20, 20); else if (m.fault) lamp(30, 0, 0); else if (m.s.state == IS_CLAMPED) lamp(0, 25, 0); else if (m.s.state == IS_OPEN || m.s.state == IS_PARKED) lamp(0, 0, 30); else lamp(20, 12, 0);
+  const Motion &m = unit.m; if (m.busy()) lamp(20, 20, 20); else if (m.fault && m.fault != F_BUTTON) lamp(30, 0, 0); else if (m.s.state == IS_CLAMPED) lamp(0, 25, 0); else if (m.s.state == IS_OPEN || m.s.state == IS_PARKED) lamp(0, 0, 30); else lamp(20, 12, 0);
   if (unit.mayNap(now)) {
-    lamp(0, 0, 0); Serial.flush(); radioDown(); esp_sleep_enable_timer_wakeup((uint64_t)NAP_MS * 1000); esp_light_sleep_start(); hw.sense(millis()); radioUp(); unit.stayUp(millis(), LISTEN_MS);
+    lamp(0, 0, 0); Serial.flush(); radioDown(); esp_sleep_enable_timer_wakeup((uint64_t)PEEK_MS * 1000); for (uint32_t t = 0; t < NAP_MS && !hw.button.held(millis()); t += PEEK_MS) { esp_light_sleep_start(); hw.sense(millis(), true); } radioUp(); unit.stayUp(millis(), LISTEN_MS);
   }
   delay(1);
 }

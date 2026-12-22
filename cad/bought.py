@@ -10,7 +10,7 @@ D1N = ('1N5819, DigiKey', DK+'vishay-general-semiconductor-diodes-division/1N581
 MOUSER = 'https://www.mouser.com/c/connectors/power-connectors/dc-power-connectors/?m=Rosenberger'; HOLD = 'https://www.carbidecart.com/products/cat40-end-mill-holder-3-4'
 BUY = {
 'Vise drives (two of them)': [
- ('joint', 'Robot joint', 2, 265.00, 0, 'DAMIAO DM-J6248P-2EC, 24 V, 48:1, 97 Nm peak', [('Robotics Center', 'https://www.roboticscenter.ai/store/product/damiao-dm-j6248p-2ec')], 'Motor, gearbox, driver, encoders and output bearing in one unit. Comes with a short power and CAN lead.', 1),
+ ('joint', 'Robot joint', 2, 265.00, 0, 'DAMIAO DM-J6248P-2EC, 24 V, 48:1, 97 Nm peak', [('Torque Micro', 'https://torquemicro.com/products/damiao-dm-j6248p-2ec-motor'), ('Foxtech, $267', 'https://store.foxtech.com/dm-j6248p-2ec-mit-driven-brushless-servo-joint-motor-for-robotic-arms/')], 'Motor, gearbox, driver, encoders and output bearing in one unit. Comes with a short power and CAN lead. Compare prices: on December 22 another shop, Robotics Center, asked $520 for it.', 1),
  ('atom', 'Radio controller', 2, 7.50, 0, 'M5Stack ATOM Lite, C008', ATOM, 'Load the program before it goes into the housing.', 1),
  ('canb', 'CAN base', 2, 7.50, 0, 'M5Stack Atomic CAN Base, A103', CANB, 'The controller plugs into it. Put a 120 ohm resistor across its two CAN screws.', 1),
  ('buck', '5 V converter', 2, 13.95, 0, 'Pololu 2831, 36 V input, 5 V at 1 A, 0.5 x 0.7 in', BUCK, 'Runs the controller from the battery. Out of stock on Dec 20, but Pololu takes back orders. No. 2858, 2.5 A, fits too and costs $26.95.', 1),

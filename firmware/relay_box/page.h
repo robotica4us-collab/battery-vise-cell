@@ -13,7 +13,7 @@ input{font:inherit;width:100%;min-height:42px;padding:0 8px;border:1px solid var
 </style></head><body><main><h1>Vise cell</h1><p id="top">Connecting…</p><p id="fault" class="bad"></p><div id="units"></div><section><h2>Last moves</h2><ul id="log"></ul></section><section><h2>Signals from the Haas</h2><p id="haas"></p></section></main><button id="stop" hidden>Stop</button><script>
 const IN=.125; // how far the vise jaw moves in one turn of its screw, in inches. Kurt's DX6 screw, part DX6-5, is 1"-8
 const $=i=>document.getElementById(i),FT=1.3558,PT=5.818,LBN=96.4,E=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n};let last=null,note='';
-const ST=['Not known','Clamped','Open','Parked'],GST=['Not known','Holding','Open','Parked'],ACT={1:'Clamping',2:'Opening',3:'Parking',4:'Learning the part',5:'Finding zero',6:'Closing a little',7:'Opening a little'};
+const ST=['Not known','Clamped','Open','Parked'],GST=['Not known','Holding','Open','Parked'],ACT={1:'Clamping',2:'Opening',3:'Parking',4:'Learning the part',5:'Finding zero',6:'Closing a little',7:'Opening a little',8:'Opening'};
 const SET=[ // key, name, unit, to screen, from screen, help, vise, gripper, decimals
 [1,'Torque','ft-lb',v=>v/FT,v=>v*FT,'What a torque wrench on the screw should read. Up to 30.',1,0,1],[1,'The same','in-lb',v=>v/FT*12,v=>v*FT/12,'Easier for light clamps. Use 20 or more. It goes no lower than 15.',1,0,0],[1,'Grip','lb',v=>Math.max(0,(v-.1)*LBN),v=>v/LBN+.1,'Push on each side of the part. 106 is enough for a 10 lb part.',0,1,0],
 [2,'Opens by','in',v=>v*IN,v=>v/IN,'How far the jaw backs off.',1,0],[2,'Opens to','in',(v,b)=>(b+v*PT)/25.4,(v,b)=>(v*25.4-b)/PT,'About 0.4 in more than the part is wide.',0,1],

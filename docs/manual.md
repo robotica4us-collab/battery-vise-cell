@@ -32,7 +32,7 @@ Eight things decide whether this works on your machine as drawn. Look inside the
 3. **M22 and M25.** Run a shielded 4-wire cable, 22 AWG, from plugs TB3-A and TB2 out through a cable gland.
 4. **Relay box.** Connect it as drawn. All of these are bare contacts, so never put a voltage on the M-FIN pins. Leave the box's own COM screw empty.
 5. **Power for the box.** A USB-C phone charger, or any 7 to 36 V DC supply. Don't take it from the Haas.
-6. **Manual switch.** An on-off switch between input 7 and DGND. Your phone can only move things while it is on.
+6. **Manual switch.** An on-off switch between input 7 and DGND. Your phone and the buttons on the drives can only move things while it is on.
 7. **A place for the box.** Radio doesn't go through sheet metal. Mount it on the outside of the enclosure beside a window, with the antenna looking in.
 
 ![Wiring table as a drawing. M-FIN plug pin 1 goes to relay 1 NO, pin 2 to relay 1 COM, pin 3 to input 1, pin 4 to DGND. TB3-A screw 4 goes to input 2 and screw 5 to DGND. TB2 screw 1 goes to input 3 and screw 2 to DGND.](img/wiring.svg)
@@ -80,6 +80,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 7. **Settings.** Manual switch on. Press Nudge out eight times on each vise: the jaw has to open a quarter inch. Set Opens by to 0.25 in for both. Then set the torque: 5 to 20 ft-lb is usual for Op 1, and Op 2 can be in inch-pounds.
 8. **Teach the part.** Put a real part in, hold it down on the steps and press Learn part. Do it on each vise with the part that belongs there.
 9. **Test the sensor.** Take the part out and press Clamp. It has to report a fault. If it says Clamped with nothing in the jaws, stop and find out why.
+10. **Try the button.** With the Manual switch on, press the button on the drive: it clamps. Press it again: it unclamps. Then press it while the jaws are closing: they have to turn round at once. Turn the switch off and press again: nothing may move.
 
 ## 5. Get the gripper ready
 
@@ -158,6 +159,8 @@ The box beeps, and your phone shows the reason in words.
 | No part found, or stopped early | Wrong size, or a chip behind the part. After changing parts, teach it again with Learn part. |
 | It does not know where the jaws are | Learn part for a vise, Find zero for the gripper. |
 | Battery out, running on the 9 V backup | A pack is unplugged or flat. Put a charged one in and send the order again. |
+| Somebody pressed the button on the drive while the jaws were closing | They opened again, and the Haas is still waiting. Press RESET, look at the part, and follow the steps below. |
+| Battery out, although a charged pack is in | The button on that drive is stuck, its wires touch, or the wire that reads the battery is broken. |
 | No answer by radio | The pack and the 9 V cell first, then the antenna and the window in front of it. |
 | PART MOVED SIDEWAYS, or PART LIFTED OR TILTED, on the Haas | The probe check found a part out of place. The vise is still clamped. Look at the part, the tool and the jaws. If it's scrap, open the vise, take it out and count that vise as 0. Then follow the steps below. |
 | PATH OBSTRUCTED, or another probe alarm | A part stands too high or is gone, or the probe has a problem. Jog the probe up and look. Then follow the steps below. |
@@ -176,7 +179,7 @@ The version without macros can't remember where it was. Finish the parts in the 
 
 - The door interlock and E-STOP keep you safe. The relay box, the sensors and this program don't, and they aren't safety devices.
 - Run the cell with the door closed. Before you reach in, press RESET. That drops the relays, and a move stops within about half a second.
-- A jaw can crush a finger even at 20 in-lb. Keep the Manual switch off unless you are using the phone page, and tell whoever is near.
+- A jaw can crush a finger even at 20 in-lb. Keep the Manual switch off unless you are using the phone page or the buttons on the drives, turn it off again before you press CYCLE START, and tell whoever is near. If the jaws catch something while they close, press the button on that drive: they open again, also with the switch off. A clamp that is finished only opens with the switch on.
 - The battery packs are lithium. Use the right charger, don't charge them unattended, and take a pack out if it swells, gets hot or got wet.
 - Swap packs only with the program stopped and the vise at rest. Keep coolant out of the open bay, and don't short the plug of a loose pack.
 
