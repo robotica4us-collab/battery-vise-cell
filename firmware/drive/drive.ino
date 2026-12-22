@@ -3,8 +3,12 @@
 //
 // >>> Change this one line before you load it: VISE1, VISE2 or GRIPPER <<<
 #define THIS_UNIT VISE1
-// >>> And this one, if the housing, arms and hub of this vise drive came out of a 3D printer: 1 instead of 0. It then sets 6 ft-lb at most and never pulls harder than 10 <<<
-#define PRINTED_DRIVE 0
+// >>> And take the // off one of these two lines <<<
+//#define PRINTED_DRIVE 0      // machined vise drive, or the gripper
+//#define PRINTED_DRIVE 1      // vise drive with its housing, arms and hub out of a 3D printer. It then sets 6 ft-lb at most, turns slowly and never pulls harder than 10
+#ifndef PRINTED_DRIVE
+#error "Choose PRINTED_DRIVE near the top of drive.ino: 0 for a machined vise drive or the gripper, 1 for a 3D printed vise drive"
+#endif
 
 #include <Arduino.h>
 #include <Preferences.h>

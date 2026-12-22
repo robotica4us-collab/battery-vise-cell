@@ -10,7 +10,7 @@
 const float TURN = 6.2831853f, FTLB = 1.3558179f, RPM = 0.10471976f;
 
 #ifndef PRINTED_DRIVE
-#define PRINTED_DRIVE 0            // 1 in drive.ino : a vise drive with a 3D printed housing, arms and hub. It sets 6 ft-lb at most, and never pulls harder than 10, not even to break the vise loose
+#define PRINTED_DRIVE 0            // 1 in drive.ino : a vise drive with a 3D printed housing, arms and hub. It sets 6 ft-lb at most, turns slowly, and never pulls harder than 10, not even to break the vise loose
 #endif
 
 struct Saved {                   // survives a dead battery
@@ -56,7 +56,7 @@ inline SetRange settingRange(bool grip, uint8_t key) {
     case KEY_SCALE:     return SetRange{0.5f, 1.5f, 1.0f};
     case KEY_DRAG:      return SetRange{0.0f, 6.0f, 0.0f};
     case KEY_DIRECTION: return SetRange{-1.0f, 1.0f, 1.0f};
-    case KEY_FAST:      return grip ? SetRange{20, 180, 150} : SetRange{5, 50, 46};
+    case KEY_FAST:      return grip ? SetRange{20, 180, 150} : PRINTED_DRIVE ? SetRange{5, 20, 15} : SetRange{5, 50, 46};   // slow, because the turning motor hits whatever is in the way with its whole weight
     case KEY_SENSOR:    return SetRange{0.0f, 1.0f, grip ? 0.0f : 1.0f};
     case KEY_BASE:      return SetRange{grip ? 1.6f : 0.0f, 150.0f, grip ? 90.5f : 0.0f};                        // 90.5 with the fingers on tooth 0, 3.175 less for each tooth in, 1.6 on tooth 28
   }
@@ -84,7 +84,7 @@ public:
     if (old && old->layout == SAVED_LAYOUT) s = *old;
     else { memset(&s, 0, sizeof s); s.layout = SAVED_LAYOUT; for (int k = 1; k < KEYS; k++) s.set[k] = settingRange(grip, k).start; }
     if (s.moving) { s.moving = 0; s.place = 0; s.state = IS_UNKNOWN; fault = F_RESTARTED; b->store(s); }   // power was lost in the middle of a move
-    float most = settingRange(grip, KEY_TORQUE).most; if (s.set[KEY_TORQUE] > most) s.set[KEY_TORQUE] = most;   // saved by a program that allowed more
+    for (uint8_t k : {(uint8_t)KEY_TORQUE, (uint8_t)KEY_FAST}) { float most = settingRange(grip, k).most; if (s.set[k] > most) s.set[k] = most; }   // saved by a program that allowed more
     turns = s.turns;
   }
   bool busy() const { return phase != REST; }                       // the joint may still have power

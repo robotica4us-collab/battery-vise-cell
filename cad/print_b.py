@@ -11,7 +11,7 @@ Same outside size and the same bought parts in the same places as the metal driv
 YB = 2.0                                                        # flat back of the housing. the arms are bolted on here
 RI, RC, RS = 2.8, 2.25, 4.7                                     # hole for an M4 heat-set insert 5.6 mm, M4 clearance, sunk hole for an M4 flat head
 PAX, PZ0, PZ1, PLY = 76.8, 0.0, 56.0, -14.5                     # arms : inside face, bottom, top, how far the ledge reaches back
-ARM = [(87.5, 11.0), (87.5, 33.3), (95.9, 5.6), (95.9, 38.5)]     # screws from the back of the arms into the housing (x, z). an arm comes off without opening anything
+ARM = [(87.5, 11.0), (87.5, 33.3), (95.9, 5.6), (95.9, 38.5)]     # M4 x 30 from the back of the arms into the housing (x, z). an arm comes off without opening anything. the longest screw of the drive, so that none that comes with it can reach the battery
 AXO = 101.9                                                     # outside face of the arms
 HXB, HYP = 68.5, -5.5                                           # height screw (x, y), close to the root of the ledge
 DSP = [(x, s*37.5) for x in (54.0, 87.0, 119.5) for s in (1,-1)]   # battery cover screws, a little further in than on the metal one
@@ -55,7 +55,7 @@ def parm(s):
     a = slab((0,YB,0), mY, X, rpoly([(s*x,z,r) for x, z, r in (O if s > 0 else O[::-1])]), YB-AY, (), .6, 0); a = cut(a, bx(*q(lx-5, PAX+.4), AY-5, PLY, lz-2.4, PZ1+5))
     a = cut(a, bxy(*q(70, 80), AY-1, -13.7, ZPAD-8.4, ZPAD+8.4, 1)); a = cut(a, hexbar((s*79.5,-22,ZPAD), (s,0,0), Y, 10.35, 5.9)); a = cut(a, cyl((s*79,-22,ZPAD), (s,0,0), 3.3, 30))      # pad, behind it a pocket for the M6 nut of the side screw
     a = cut(a, hexbar((s*HXB,HYP,lz-1), Z, Y, 10.35, 6.3)); a = cut(a, cyl((s*HXB,HYP,lz-1), Z, 3.3, 30))      # M6 for the height with its nut underneath
-    return cut(a, [sunk(s*x, z, -5.5, AY-1, YB+1, 4.5) for x, z in ARM])
+    return cut(a, [sunk(s*x, z, -19.5, AY-1, YB+1, 4.5) for x, z in ARM])
 def _can(y0, y1, both=False):
     """outline of the cover behind the flange, from y0 to y1 : the round can, the bump for the joint's plug, the two wire corners and four screw posts. drawn too long, each a bit different, then cut off flat"""
     x0, x1, z0, z1 = WELL; e = iter((.31, .62, .93, 1.27, 1.58, 1.83, 2.14, 2.45)); B_ = 200.0
@@ -100,7 +100,7 @@ def build_p():
     for i, (x, z) in enumerate(DSP): fl('ds%d' % i, x, 74.8, z, mY); put('id%d' % i, insert_((x,BY1-.2,z), mY))
     for i, (x, z) in enumerate(HUBS): fl('hp%d' % i, x, 29.95, z, Y); put('ih%d' % i, insert_((x,YH+.1,z), Y))
     for s, q in ((1,'L'),(-1,'R')):
-        for i, (x, z) in enumerate(ARM): fl('ao%s%d' % (q, i), s*x, -5.25, z, Y); put('io%s%d' % (q, i), insert_((s*x,YB+.2,z), Y))
+        for i, (x, z) in enumerate(ARM): fl('ao%s%d' % (q, i), s*x, -19.25, z, Y, 30); put('io%s%d' % (q, i), insert_((s*x,YB+.2,z), Y))
         put('clamp'+q, setscrew((s*94.8,-22,ZPAD), (-s,0,0), 6, 16, 3, 2.5)); put('n6s'+q, cut(hexbar((s*80.3,-22,ZPAD), (s,0,0), Y, 10.0, 5.0), cyl((s*79,-22,ZPAD), (s,0,0), 2.99, 9)))
         put('height'+q, setscrew((s*HXB,HYP,BED+16.02), mZ, 6, 16, 3, 4)); put('n6'+q, cut(hexbar((s*HXB,HYP,LIP[2]+.1), Z, Y, 10.0, 5.0), cyl((s*HXB,HYP,LIP[2]-1), Z, 2.99, 8)))
     for i, (x, z) in enumerate(J34): put('jw%d' % i, ringy(x, 43.25, 44.25, z, 4.5, 2.15))
