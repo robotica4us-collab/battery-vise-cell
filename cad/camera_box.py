@@ -121,7 +121,13 @@ def build_c():
     # finger : servo, horn, spring, tip
     s = bx(vx-10, vx+10, vy-9.5, vy+24.5, zf, zf+26, 1.2); put('serv', s); put('shorn', turn((vx,vy,zf-.02), mZ, [(0,0),(8,0),(8,3.0),(0,3.0)])); put('shs', join([screw('button', (PIV[0]+6*math.cos(k), PIV[1]+6*math.sin(k), zf-8.1), Z, 2, 6.5, 3.8, 1.2, 1.3, .7) for k in (.6, 2.17, 3.74, 5.31)])); put('fspr', coil((CS[0],-48.0,CS[2]), (0,1,0), 7.0, .8, 12.0, 5)); put('ftip', turn((CS[0],-STICK-1.5,CS[2]), mY, [(0,0),(3.2,0),(3.6,.4),(3.6,2),(2.45,2),(2.45,13),(0,13)])); put('fset', setscrew((CS[0],-72.5,CS[2]-12.9), Z, 3, 7.6, 1.5, 2))
     put('epad', join([bx(-90, 90, 4, 14, 0, 1), bx(-90, 90, 24, 34, 0, 1)]))
-    haas_(); cables_c()
+    ui_(); haas_(); cables_c()
+def ui_():
+    """what the touchscreen shows, as plain fields : one for each unit, a line on top, two keys below"""
+    f = lambda x, z, w, h, r=1.6, y=-5.10: bxy(DX-55.2+x, DX-55.2+x+w, y, -5.03, DZ+31-z-h, DZ+31-z, r)
+    put('ubar', f(3, 3, 104.4, 8)); put('ukeys', join([f(3+35.3*k, 45.5, 33.8, 13.4) for k in range(3)]))
+    for k, nm in enumerate(('uv1', 'uv2', 'ugr')): put(nm+'a', f(3+35.3*k, 14, 33.8, 28.5))
+    put('uv1b', f(3, 14, 33.8, 28.5)); put('uv1c', f(3, 14, 33.8, 28.5))
 def cables_c():
     WIRE.clear(); B = lambda nm, P_, r, w, h: ribbon_(nm, P_, w, h)
     y = np.array([0,0,0]); w0 = L0+UV*11.8-NV*2.6; ribbon_('crib', [tuple(w0), (AX,-101,15.2), (AX,-94,12.2), (AX,-16,12.1), (AX,6,12.1), (AX-8,19,13.5), (46,21,19), (8,24,25), (DX+11.5,28,DZ-20), (DX+11.5,19,DZ-13)], 16.0, .4)

@@ -1,9 +1,9 @@
-"""Writes the solids the web page loads into ../web : joint.json (one vise drive), gripper.json, cell.json.   python3 make_web.py [drive] [gripper] [cell]
+"""Writes the solids the web page loads into ../web : joint.json (one vise drive), gripper.json, cell.json, camera.json (the camera box on the control).   python3 make_web.py [drive] [gripper] [cell] [camera]
 The page shows a loading bar from the byte counts in joint.js, gripper.js and cell.js, so put the new sizes there when they change."""
 import sys, json, os, math
 from model2 import *
 import meshfile as X_
-WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web')+'/'; WHAT = sys.argv[1:] or ['drive', 'gripper', 'cell']
+WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web')+'/'; WHAT = sys.argv[1:] or ['drive', 'gripper', 'cell', 'camera']
 def put_all(P, out, skip=()):
     o = X_.Out(); o.TWIN = {}
     for nm, s in P.items():
@@ -51,3 +51,4 @@ if 'cell' in WHAT:
         L.append(curl(x, y, z, random.uniform(1.6, 3.4), random.uniform(0, 6.3), random.uniform(.0, .7)))
     add('chips', *L)
     o.write(WEB+'cell.json')
+if 'camera' in WHAT: P, K = make_c(); put_all(P, WEB+'camera.json')
