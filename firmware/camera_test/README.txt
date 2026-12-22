@@ -20,7 +20,7 @@ The camera only watches. Nothing goes from it to the Haas, the vises or the grip
 4  THE TEST
    Type, with your address:  python camera_test.py rtsp://USER:PASSWORD@192.168.1.50:554/av_stream/ch0
    Click on the light on top of the Haas in the picture. A ring shows the place it watches.
-   Load O08190 and press CYCLE START. The pictures say what to do next. At each stop let the light
+   Load O04320 and press CYCLE START. The pictures say what to do next. At each stop let the light
    flash for ten seconds before you go on.
    Press Q in the picture when you are done.
 
@@ -28,6 +28,6 @@ Every run saves a text file and a picture, camera_test_ with the date and time. 
 
 Two cameras?  Start the program a second time in another command window, with the other address.
 
-No pet camera yet?  Film the screen and the light with your phone while O08190 runs, copy the clip
+No pet camera yet?  Film the screen and the light with your phone while O04320 runs, copy the clip
 to the PC, and type:         python camera_test.py clip.mp4
 A webcam works too:          python camera_test.py 0
