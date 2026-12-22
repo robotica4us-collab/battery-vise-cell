@@ -56,7 +56,7 @@ void setup() {
   Serial.begin(115200); turnstile = xSemaphoreCreateMutex();
   WiFi.persistent(false); WiFi.mode(WIFI_AP_STA); esp_wifi_stop(); uint8_t mac[6]; addressOf(BOX, mac); esp_wifi_set_mac(WIFI_IF_STA, mac); esp_wifi_start(); esp_wifi_set_ps(WIFI_PS_NONE);
   WiFi.softAP(PHONE_NAME, PHONE_PASS, RADIO_CHANNEL); esp_wifi_set_channel(RADIO_CHANNEL, WIFI_SECOND_CHAN_NONE);
-  box.begin(UNITS_IN_USE, CELL_NUMBER, USE_OK_TO_OPEN, esp_random() & 0xFFFF, millis()); if (!linkStart(UNITS_IN_USE)) Serial.println("The radio did not start.");
+  box.begin(UNITS_IN_USE, CELL_NUMBER, USE_OK_TO_OPEN, esp_random(), millis()); if (!linkStart(UNITS_IN_USE)) Serial.println("The radio did not start.");
   xTaskCreatePinnedToCore(webTask, "web", 8192, nullptr, 1, nullptr, 0); enableLoopWDT();
   Serial.printf("\nRelay box, cell %d. On your phone join \"%s\", then open http://%s\n", CELL_NUMBER, PHONE_NAME, WiFi.softAPIP().toString().c_str());
 }

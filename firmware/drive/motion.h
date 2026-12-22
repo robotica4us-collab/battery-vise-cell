@@ -66,6 +66,7 @@ struct Board {                   // the jobs the hardware does for this code
   virtual float battery() = 0;   // volts
   virtual void store(const Saved &s) = 0;
   virtual bool clampSensor() { return false; }                    // true while the part pushes the pin in
+  virtual uint32_t random() = 0;                                   // real chance, for the ticket
 };
 
 class Motion {

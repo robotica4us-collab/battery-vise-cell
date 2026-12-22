@@ -34,7 +34,8 @@ void rgbLedWrite(uint8_t, uint8_t, uint8_t, uint8_t);
 void neopixelWrite(uint8_t, uint8_t, uint8_t, uint8_t);
 #endif
 struct String { std::string s; String(const char *c = "") : s(c) {} void toLowerCase(); bool operator==(const char *c) const { return s == c; } bool operator!=(const char *c) const { return s != c; } long toInt() const; float toFloat() const; const char *c_str() const { return s.c_str(); } };
-struct HardwareSerial { void begin(unsigned long); size_t printf(const char *, ...) __attribute__((format(printf, 2, 3))); size_t println(const char *); int available(); int read(); void flush(); }; extern HardwareSerial Serial;
+#define SERIAL_8N1 0x800001c
+struct HardwareSerial { void begin(unsigned long, uint32_t config = SERIAL_8N1, int8_t rx = -1, int8_t tx = -1); size_t setTxBufferSize(size_t); size_t setRxBufferSize(size_t); size_t write(const uint8_t *, size_t); size_t printf(const char *, ...) __attribute__((format(printf, 2, 3))); size_t println(const char *); int available(); int read(); void flush(); }; extern HardwareSerial Serial, Serial1;
 typedef void *QueueHandle_t; typedef void *SemaphoreHandle_t; typedef void *TaskHandle_t; typedef int BaseType_t; typedef unsigned UBaseType_t; typedef uint32_t TickType_t; typedef void (*TaskFunction_t)(void *);
 #define portMAX_DELAY 0xffffffffu
 #define IRAM_ATTR

@@ -42,6 +42,7 @@ public:
   float battery() override { return volts; }
   void store(const Saved &s) override { memory.putBytes("saved", &s, sizeof s); }
   bool clampSensor() override { return digitalRead(PIN_CLAMP) == LOW; }
+  uint32_t random() override { return esp_random(); }
 
   void sense(uint32_t now) {        // battery and push button share a wire
     float v = analogReadMilliVolts(PIN_SENSE) * 0.001f;
@@ -99,8 +100,9 @@ void setup() {
   hw.jointPower(false);                                        // first thing : make sure the joint has no power
   Serial.begin(115200); pinMode(PIN_TOP, INPUT); pinMode(PIN_CLAMP, INPUT_PULLUP); analogSetPinAttenuation(PIN_SENSE, ADC_11db); for (int i = 0; i < 60; i++) { hw.sense(millis()); delay(2); }
   memory.begin("vise", false); Saved old; bool have = memory.getBytes("saved", &old, sizeof old) == sizeof old;
+  WiFi.persistent(false); WiFi.mode(WIFI_STA);                 // before begin() : the chance in esp_random() comes from the radio
   unit.begin(&hw, have ? &old : nullptr, THIS_UNIT, CELL_NUMBER, millis()); unit.stayUp(millis(), FIRST_AWAKE_MS);
-  WiFi.persistent(false); WiFi.mode(WIFI_STA); esp_wifi_stop(); uint8_t mac[6]; addressOf(THIS_UNIT, mac); esp_wifi_set_mac(WIFI_IF_STA, mac); radioUp();
+  esp_wifi_stop(); uint8_t mac[6]; addressOf(THIS_UNIT, mac); esp_wifi_set_mac(WIFI_IF_STA, mac); radioUp();
   enableLoopWDT();                                             // restarts the board if this program ever hangs. The joint stops by itself long before that
   Serial.printf("\n%s, cell %d. Type 'status'.\n", unitName(THIS_UNIT), CELL_NUMBER); say(millis());
 }

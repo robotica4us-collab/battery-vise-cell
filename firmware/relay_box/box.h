@@ -1,4 +1,4 @@
-// box.h : the relay box's side. It turns the Haas's relays into orders, and the answers into the finish signal.
+// box.h : the side at the Haas, for the relay box and for the camera box. It turns the Haas's signals into orders, and the answers into the finish signal.
 //
 // An order is a number from 1 to 7. The machine sends it over two relays, M22 and M25 :
 //   start   M22 on, then M25 on as well, then both off
@@ -35,6 +35,7 @@ public:
   bool swapped() const { return wrongWay; }
   int heard() const { return open ? pulses : -1; }                            // pulses so far, -1 = no start yet
   void clear() { open = wrongWay = false; pulses = number = 0; }
+  void set(uint8_t n, uint32_t now) { clear(); open = true; pulses = 3; number = n; stage = NONE; was = 0; at = now; }   // the camera box reads the whole number at once
   void hear(bool zero, bool one, uint32_t now) {
     if (open && since(now, at, 60000)) clear();                              // half an order from a minute ago
     uint8_t x = zero | one << 1; if (x == was) return; was = x; at = now;
@@ -48,16 +49,20 @@ private:
 
 class Box {
 public:
-  struct Known { Status s; uint32_t at; bool seen, lost, sure; float set[KEYS]; uint16_t has; };
+  struct Known { Status s; uint32_t at; bool seen, lost, sure; float set[KEYS]; uint16_t has; uint32_t ticket, count, from, sent; bool asked; };   // from : the first count of this conversation
   struct Event { uint32_t at; uint8_t unit, action, fault, kind; };                       // kind 0 = started, 1 = done, 2 = fault, 3 = stopped
   Known unit[UNITS]; MachineOutputs out; uint8_t inUse = 0, cell = 1; bool needOk = false; uint32_t pageSeen = 0;
   uint8_t fault = NO_FAULT, faultUnit = 0, faultDetail = 0; Event log[24]; uint8_t logged = 0; bool beep = false;
 
-  void begin(uint8_t units, uint8_t cellNumber, bool okInputUsed, uint16_t random, uint32_t now) {
-    memset(unit, 0, sizeof unit); memset(&out, 0, sizeof out); memset(log, 0, sizeof log); inUse = units; cell = cellNumber; needOk = okInputUsed; next_ = (uint32_t)random << 16 | 1; for (int i = 0; i < UNITS; i++) due[i] = now; seenGo = true;
+  void begin(uint8_t units, uint8_t cellNumber, bool okInputUsed, uint32_t random, uint32_t now) {
+    memset(unit, 0, sizeof unit); memset(&out, 0, sizeof out); memset(log, 0, sizeof log); inUse = units; cell = cellNumber; needOk = okInputUsed; next_ = random ? random : 1; for (int i = 0; i < UNITS; i++) due[i] = now; seenGo = true;
   }
   int8_t lastNumber = -1;                                                                  // the last order number from the Haas, -1 = it did not come through whole
   bool idle() const { return phase == WAITING; }
+  bool failed() const { return phase == FAILED; }
+  bool free() const { return phase == WAITING && !seenGo && !in.go && !out.mfin; }           // done with the last order, and has seen the signal go away. Only then can 'done' belong to the next one
+  bool did(int number) const { return out.mfin && lastNumber == number; }
+  void spoken(uint8_t n, uint32_t now) { ear.set(n, now); }                                // the camera box : this order is on the screen. It starts when 'go' comes on
   const MachineInputs &inputs() const { return in; }
   uint8_t doingUnit() const { return phase == WAITING ? 0 : to; } uint8_t doingAction() const { return act; }
 
@@ -79,7 +84,7 @@ public:
 
   void hear(const Status &r, uint32_t now) {
     if (r.cell != cell || r.from < 1 || r.from >= UNITS || !(inUse & 1 << r.from)) return;
-    Known &k = unit[r.from]; bool loose = r.fault == F_LET_GO && !(k.seen && k.s.fault == F_LET_GO); k.s = r; k.at = now; k.seen = true; k.lost = false; k.sure = !(r.flags & T_BUSY) || r.flags & T_DONE; due[r.from] = now + 60000; if (asking == r.from) asking = 0;
+    Known &k = unit[r.from]; if (!answers(k, r, now)) return; bool loose = r.fault == F_LET_GO && !(k.seen && k.s.fault == F_LET_GO); k.s = r; k.at = now; k.seen = true; k.lost = false; k.sure = !(r.flags & T_BUSY) || r.flags & T_DONE; due[r.from] = now + 60000; if (asking == r.from) asking = 0;
     if (r.key && r.key < KEYS) { k.set[r.key] = r.value; k.has |= 1 << r.key; if (wantKey == r.key && wantUnit == r.from && sentKey && (r.value > wantValue - 2e-3f && r.value < wantValue + 2e-3f || since(now, wantSince, 1500))) wantKey = 0; }
     if ((phase == CALLING || phase == WORKING) && r.from == to && r.order == order) {
       if (phase == CALLING) { phase = WORKING; since_ = now; }
@@ -131,17 +136,26 @@ public:
     else if (phase == FAILED && to && !since(now, since_, 400)) { c.to = to; c.order = order; c.action = act; }       // no KEEP : stop
     else if (wantKey) { c.to = wantUnit; c.key = wantKey; c.value = wantValue; sentKey = true; }
     else if (soon) { do next = next % (UNITS - 1) + 1; while (!(soon & 1 << next)); c.to = next; c.flags = C_SOON; } else if (asking) c.to = asking; else return false;
-    sent = now; seal(c); return true;
+    Known &k = unit[c.to]; if (!k.asked || since(now, k.sent, 2000)) k.from = k.count + 1;
+    k.asked = true; k.sent = now; c.ticket = k.ticket; c.count = ++k.count; sent = now; seal(c); return true;
   }
 
 private:
   enum Phase : uint8_t { WAITING, TESTING, CALLING, WORKING, ANSWERED, FAILED } phase = WAITING; Ear ear; uint8_t next = 1;
   MachineInputs last = {}, in = {}; uint32_t steady = 0, since_ = 0, sent = 0, order = 0, next_ = 1, askSince = 0, wantSince = 0, due[UNITS]; uint8_t to = 0, act = 0, asking = 0, soon = 0, wantUnit = 0, wantKey = 0; float wantValue = 0; bool seenGo = true, primed = false, fromPage = false, byButton = false, sentKey = false;
 
+  // is this an answer to something just asked? A recording is not, and neither is a unit that speaks first. Then find out where its counter stands and ask it, before believing any of it
+  bool answers(Known &k, const Status &r, uint32_t now) {
+    if (r.ticket == k.ticket && k.asked && !since(now, k.sent, 2000) && (int32_t)(r.count - k.from) >= 0 && (int32_t)(k.count - r.count) >= 0) return true;
+    if (r.ticket != k.ticket) { if (k.seen && !since(now, k.at, 200)) return false; k.ticket = r.ticket; k.count = r.count; k.from = k.count + 1; }    // it has restarted, unless it answered properly a moment ago
+    else if ((int32_t)(r.count - k.count) > 0) { k.count = r.count; k.from = k.count + 1; }                                                        // this box has restarted
+    if (phase == WAITING && !wantKey) { asking = r.from; askSince = now; }
+    return false;
+  }
   bool held(uint8_t u) const { return inUse & 1 << u && unit[u].seen && unit[u].sure && unit[u].s.state == IS_CLAMPED && !((phase == CALLING || phase == WORKING) && to == u); }
   bool lostGrip(uint32_t now) const { return fromPage ? !in.manual || in.go || (!byButton && since(now, pageSeen, 1500)) : !in.go; }
   void note(uint8_t kind, uint32_t now, uint8_t f = NO_FAULT) { Event &e = log[logged++ % 24]; e.at = now; e.unit = to; e.action = act; e.fault = f; e.kind = kind; if (logged >= 240) logged -= 120; }
-  void begin_(uint8_t u, uint8_t a, uint32_t now) { to = u; act = a; order = next_++; phase = CALLING; unit[u].sure = false; since_ = now; byButton = false; fault = NO_FAULT; faultUnit = 0; faultDetail = 0; note(0, now); }
+  void begin_(uint8_t u, uint8_t a, uint32_t now) { to = u; act = a; order = next_++; if (!next_) next_ = 1; phase = CALLING; unit[u].sure = false; since_ = now; byButton = false; fault = NO_FAULT; faultUnit = 0; faultDetail = 0; note(0, now); }
   void finish(uint32_t now) { note(1, now); since_ = now; if (fromPage) phase = WAITING; else { out.mfin = in.go; phase = ANSWERED; } }
   void fail(uint8_t f, uint32_t now, uint8_t kind) { fault = f; faultUnit = to; note(kind, now, f); phase = FAILED; since_ = now; beep = true; }
 };

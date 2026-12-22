@@ -8,6 +8,7 @@
 #include <map>
 #include "../drive/device.h"
 #include "../drive/box.h"
+static int KEYED = (linkKey().key("a key for testing", "radio"), 0);
 static double rnd() { return rand() / (RAND_MAX + 1.0); }
 static uint64_t T_us = 0;                                                        // the world's clock
 struct Load { float J = .20f, gear = 1.0f, drag = 1.0f, contact = 0, stiff = 440, lead = .15f, stick = 1.35f, closedEnd = 9, openEnd = -60, boost = 1, pin = .16f; };   // the vise screw moves the jaw 1/8 in a turn. pin : turns before the jaw face meets the part where the clamp sensor trips, 0.02 in   // turns, Nm, Nm per turn
@@ -47,6 +48,7 @@ struct Rig : Board { virtual ~Rig() {}
   int sensor = 0; bool chip = false;                                              // sensor 0 = works, 1 = stuck on, -1 = cable cut. chip : the screw gets tight on a chip, not on the part
   bool clampSensor() override { bool x = sensor ? sensor > 0 : !chip && j.L.contact < 10 && j.th > j.L.contact-j.L.pin; return spikes > 0 && j.on && rnd() < spikes ? !x : x; }
   void store(const Saved &s) override { flash = s; hasFlash = true; stores++; }
+  uint32_t random() override { return (uint32_t)rand() << 16 ^ (uint32_t)rand(); }
   void boot(uint32_t ms) { d = Device(); j.setPower(false); d.begin(this, hasFlash ? &flash : nullptr, unit, 1, ms); asleep = false; }
   bool ears(uint32_t ms) const { return powered && !frozen && (!asleep || (int32_t)(earsUntil-ms) > 0); }
 };
@@ -55,8 +57,11 @@ struct World {
   Box box; std::vector<Rig*> rigs; std::deque<Air> air; double loss = 0; bool jam = false, boxOn = true; MachineInputs in = {false, false, false, true, false}; double beat = 60; int dup = 0; std::vector<std::string> ev; int lastLog = 0; bool pageOpen = false;
   uint32_t ms() const { return (uint32_t)(T_us/1000); }
   Rig *add(uint8_t unit) { Rig *r = new Rig; r->unit = unit; if (unit == GRIPPER) { r->j.small = true; r->j.vmax = 30; r->j.tmax = 10; r->j.L.J = .0022f; r->j.L.gear = .05f; r->j.L.drag = .05f; r->j.L.stiff = 4.0f; r->j.L.contact = -1.91f; r->j.L.closedEnd = 0; r->j.L.openEnd = -6.95f; r->j.L.lead = .25f; } r->boot(ms()); rigs.push_back(r); return r; }
-  void start(bool needOk = false) { uint8_t u = 0; for (auto r : rigs) u |= 1 << r->unit; box = Box(); box.begin(u, 1, needOk, (uint16_t)rand(), ms()); lastLog = 0; }
-  void send(bool toBox, uint8_t unit, const void *p, int n) { if (jam || rnd() < loss) return; int k = 1+(dup && rnd() < .3 ? 1 : 0); while (k--) { Air a; a.at = T_us+800+(uint32_t)(rnd()*2500); a.toBox = toBox; a.unit = unit; a.b.assign((const uint8_t*)p, (const uint8_t*)p+n); air.push_back(a); } }
+  void start(bool needOk = false) { uint8_t u = 0; for (auto r : rigs) u |= 1 << r->unit; box = Box(); box.begin(u, 1, needOk, (uint32_t)rand() << 16 ^ (uint32_t)rand(), ms()); lastLog = 0; }
+  std::vector<Air> *tape = nullptr;                                              // somebody with a recorder
+  void play(const Air &a) { Air b = a; b.at = T_us+300; air.push_back(b); }      // and a transmitter
+  void send(bool toBox, uint8_t unit, const void *p, int n) { if (tape) { Air a; a.at = T_us; a.toBox = toBox; a.unit = unit; a.b.assign((const uint8_t*)p, (const uint8_t*)p+n); tape->push_back(a); } if (jam || rnd() < loss) return; int k = 1+(dup && rnd() < .3 ? 1 : 0); while (k--) { Air a; a.at = T_us+800+(uint32_t)(rnd()*2500); a.toBox = toBox; a.unit = unit; a.b.assign((const uint8_t*)p, (const uint8_t*)p+n); air.push_back(a); } }
+  bool ticks = true; void talk() { Command c; if (box.talk(c, ms())) send(false, c.to, &c, sizeof c); }                              // ticks = false : somebody else runs the box
   void step() {                                                                  // 100 us
     for (auto r : rigs) r->j.step(1e-4);
     if (T_us % 2000 == 0) {
@@ -66,7 +71,7 @@ struct World {
         if (r->asleep) { r->napMs += 2; if ((int32_t)(t-r->napUntil) >= 0) { r->earsUntil = t+30; r->napUntil = t+500; } if (!r->ears(t)) continue; r->d.tick(t); Status s; if (r->d.talk(s, t)) send(true, 0, &s, sizeof s); if (!r->d.mayNap(t)) r->asleep = false; continue; }   // 470 ms of sleep, 30 ms of listening
         r->upMs += 2; r->d.tick(t); Status s; if (r->d.talk(s, t)) send(true, 0, &s, sizeof s); if (r->d.mayNap(t)) { r->asleep = true; r->earsUntil = t; r->napUntil = t+470; }
       }
-      if (boxOn) { if (pageOpen) box.pageSeen = t; box.tick(t, in); Command c; if (box.talk(c, t)) send(false, c.to, &c, sizeof c); }
+      if (boxOn && ticks) { if (pageOpen) box.pageSeen = t; box.tick(t, in); talk(); }
     }
     T_us += 100;
   }
