@@ -1,12 +1,13 @@
 """Runs the Haas programs in ../gcode/with_macros on a simulated VF-4SS with the modelled cell on its table, from nine starting points.
 Checks the orders and every pick and place. check_clearance.py looks at the room round the gripper along the same path.   python3 cellsim.py"""
-import sys, os, json, math, numpy as np
+import sys, os, re, json, math, numpy as np
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); GC = REPO+'/gcode/'
 from cell import *
 from haas import Haas, Err
 GAUGE_TIP, PAD_UP = 318.2, 14.0                                 # gauge line to fingertip, fingertip to pad axis
 TIME = {1: 5.3, 2: 4.6, 3: 7.7, 4: 4.7, 5: 2.8, 6: 2.4, 7: 2.2, 0: 1.6}   # seconds per order, from firmware/test/times.cpp
 DIAL = .62                                                      # of which sending the number
+EYE = {0: 2.6, 1: 6.4, 2: 5.6, 3: 6.6, 4: 5.6, 5: 3.6, 6: 2.6, 7: 2.8}     # the same with the camera box, from firmware/test/camera.cpp
 OPENING = lambda t: 90.5+5.818*t
 JAWX = {'closed': -10.25+2.909*.3, 'open': -10.25+2.909*3.6, 'hold': (BX-111.0)/2}
 V_OPEN = .25*25.4                                               # the vises open a quarter inch
@@ -69,6 +70,7 @@ class Cell:
                 s.follow(); s.take(g)
             s.frame(); return
         if s.press > .01: s.fail('moves sideways while pressing down')
+        if s.tool == 20 and s.eyes and s.jaw != 'closed' and not s.square and abs(A[0]-B_[0])+abs(A[1]-B_[1]) > 1: s.fail('travels without M19 after an M00')
         if s.held and s.support(s.held) is not None and abs(B_[2]-A[2]) < 1e-6 and not s.in_shoe and s.nose[2]-GAUGE_TIP < 130 and abs(A[0]) > 60: s.fail('drags the part')
         s.glide(pts, T, g); s.shoe(A, B_)
     def tipz(s): return s.nose[2]-GAUGE_TIP
@@ -137,9 +139,13 @@ class Cell:
             if p not in s.lines: s.fail('relay P%s' % p)
             v = int(m == 59); 
             if s.lines[p] != v: s.lines[p] = v; s.ear.append((s.t, s.lines[115], s.lines[112]))
-        elif m == 29: p == 114 or s.fail('M29 P%s' % p); s.order(s.decode())
+        elif m == 29: s.eyes and s.fail('relays in the camera version'); p == 114 or s.fail('M29 P%s' % p); s.order(s.decode())
+        elif m == 19: s.square = True; s.t += .5 if s.eyes else 0
         elif m == 5: s.spin = 0; s.t += .8; s.ev.append((s.t, 'spin', 0)); s.frame()
-        elif m == 0: s.ev.append((s.t, 'stop', text)); s.log.append((s.t, 'M00 '+text)); s.on_stop(text)
+        elif m == 130: s.screen = text; s.eyes = True; s.waited = False
+        elif m == 0 and s.eyes and s.screen != 'READY.png': n = int(re.fullmatch(r'C([0-7])\.png', s.screen).group(1)); s.waited and s.fail('stops twice with the same picture'); s.waited = True; s.square = False; s.order(n)       # the camera box reads the picture, does the order and presses CYCLE START
+        elif m == 0: s.square = False; s.ev.append((s.t, 'stop', text)); s.log.append((s.t, 'M00 '+text)); s.on_stop(text)
+    screen = None; eyes = waited = False; square = False                              # what the Haas shows, for the camera box. square : the spindle is held square to the vises. M00 may let it go, M19 brings it back
     def on_stop(s, text):
         if 'OP 1' in text: s.cutting(1)
         elif 'OP 2' in text: s.cutting(2)
@@ -163,7 +169,7 @@ class Cell:
         while i < len(st): (a, b) = st[i]; (a+b == 1 and st[i+1] == (0, 0)) or s.fail('bad pulse'); n = n*2+b; k += 1; i += 2
         k == 3 or s.fail('%d pulses' % k); return n
     def order(s, c):
-        s.orders.append(c); T = TIME[c]-DIAL; s.frame(); t0 = s.t; s.ev.append((s.t, 'order', c)); P = s.pads()
+        s.orders.append(c); T = EYE[c] if s.eyes else TIME[c]-DIAL; s.frame(); t0 = s.t; s.ev.append((s.t, 'order', c)); P = s.pads()
         if c in (5, 6, 7) and s.tool != 20: s.fail('gripper order without the gripper')
         if c == 5:
             s.jaw == 'open' or s.fail('grips with the jaws '+s.jaw); c_ = [o for o in s.objs if abs(o.p[0]-P[0]) < 2.6 and abs(o.p[1]-P[1]) < 3 and o.p[2]+(3.2 if o.kind == 'cap' else 0) <= P[2]-12.4+.2 and P[2]+12.4 <= o.p[2]+o.h+.01]

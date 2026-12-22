@@ -45,7 +45,7 @@ class Haas:
         s.prog = {}; s.off = offsets; s.len = lengths; s.out = out; s.common = dict(variables or {}); s.pos = [0.0, 0.0, 0.0]; s.tool = 0; s.modal = dict(g='G00', plane='G17', wcs=None, h=0, f=None, look=0); s.loc = [{}]; s.lines = 0; s.where = ('', 0); s.depth = 0; s.reads = set()
         for f in sorted(glob.glob(folder+'/*.nc')):
             t = open(f, newline='').read(); assert '\r\n' in t and t.count('\n') == t.count('\r\n'), f+' line ends'; L = t.split('\r\n'); assert L[0] == '%' and L[-2] == '%' and L[-1] == '', f; m = re.match(r'O(\d{5})\b', L[1]); assert m and m.group(0) == os.path.basename(f)[:-3], f
-            assert t.upper() == t and all(len(l) <= 120 for l in L), f; assert all(c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,:-+*/=#[]()%\r\n'" for c in t), (f, set(t))
+            u = re.sub(r'(?m)^M130 \(\w+\.png\)', '', t); assert u.upper() == u and all(len(l) <= 120 for l in L), f; assert all(c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,:-+*/=#[]()%\r\n'" for c in u), (f, set(u))
             s.prog[int(m.group(1))] = L[1:-2]
     def var(s, n):
         if n == 0: return 0.0
@@ -154,6 +154,7 @@ class Haas:
             elif m in (29, 59, 69): s.out('m', m=m, p=int(V.pop('P')))
             elif m == 3: assert sp, 'S?'; s.out('spin', rpm=sp); sp = None
             elif m in (5, 9, 19, 0): s.out('m', m=m, p=None, text=(re.search(r'\((.*)\)', raw) or [0, ''])[1])
+            elif m == 130: s.out('m', m=130, p=None, text=re.fullmatch(r'M130 \((\w+\.png)\)', raw).group(1))
             elif m == 30: s.out('m', m=30, p=None); raise StopIteration
             else: raise Err('M%d?' % m)
         assert not V and sp is None and tl is None, ('left over', V, sp, tl); return None

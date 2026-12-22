@@ -28,19 +28,20 @@ class Rec(Haas):
             elif L == 'H': o.append('H%d' % round(x))
             else: o.append(L+num(x))
         REC.append(' '.join(o)+c); return r
-def build(out=cs.GC+'no_macros'):
+def build(out=cs.GC+'no_macros', src=cs.GC+'with_macros', orders=None):
     haas_old = cs.Haas; cs.Haas = Rec; REC.clear()
-    c, h = cs.play(cs.GC+'with_macros', blanks=12, probe=False); cs.Haas = haas_old; assert c.gone == 12
-    i = next(k for k, l in enumerate(REC) if l.startswith('(SWAP')); body = REC[:i]; L = ['%', 'O08150 (VISE CELL WITHOUT MACROS. 12 BLANKS, %s X %s X %s IN)' % tuple('%g' % (v/25.4) for v in (cs.BX, cs.BY, cs.BZ)), '(START WITH BOTH VISES EMPTY, RIGHT TRAY FULL, LEFT TRAY EMPTY, ALL CAPS ON)', '(IT CANNOT REMEMBER WHERE IT WAS. AFTER A STOP, FINISH BY HAND AND START OVER)', 'M00 (CHECK: VISES EMPTY, RIGHT TRAY FULL, LEFT TRAY EMPTY, CAPS ON)']; n = 0
+    c, h = cs.play(src, blanks=12, probe=False); cs.Haas = haas_old; assert c.gone == 12
+    i = next(k for k, l in enumerate(REC) if l.startswith('(SWAP')); body = [l for l in REC[:i] if not l.startswith('M130') and 'START YOURSELF' not in l]; L = ['%', 'O08150 (VISE CELL WITHOUT MACROS. 12 BLANKS, %s X %s X %s IN)' % tuple('%g' % (v/25.4) for v in (cs.BX, cs.BY, cs.BZ)), '(START WITH BOTH VISES EMPTY, RIGHT TRAY FULL, LEFT TRAY EMPTY, ALL CAPS ON)', '(IT CANNOT REMEMBER WHERE IT WAS. AFTER A STOP, FINISH BY HAND AND START OVER)', 'M00 (CHECK: VISES EMPTY, RIGHT TRAY FULL, LEFT TRAY EMPTY, CAPS ON)']; n = 0
     for l in body:
         if l == 'T20 M06': n += 1; L.append('N%d (ROUND %d)' % (n*10, n))
         L.append(l)
     L += ['G53 G00 Z0', 'M30 (DONE. SWAP THE TRAYS)', '%']; shutil.rmtree(out, ignore_errors=True); os.makedirs(out); wr = lambda k, t: open('%s/%s.nc' % (out, k), 'w', newline='').write('\r\n'.join(t)+'\r\n'); wr('O08150', L)
     for c_ in range(8):
+        if orders: wr('O0813%d' % c_, orders(c_)); continue
         b = [c_ >> k & 1 for k in (2, 1, 0)]; off = ['M69 P115', 'M69 P112', 'G04 P0.06']; t = ['%', 'O0813%d (%s)' % (c_, ORD[c_])]+off+['M59 P115', 'G04 P0.06', 'M59 P112', 'G04 P0.06']+off
         for x in b: t += ['M59 P%d' % (112 if x else 115), 'G04 P0.06']+off
         wr('O0813%d' % c_, t+['M29 P114 (GO, AND WAIT FOR THE FINISH SIGNAL)', 'M99', '%'])
-    for k in ('O08001', 'O08002'): shutil.copy(cs.GC+'with_macros/%s.nc' % k, out)
+    for k in ('O08001', 'O08002'): shutil.copy(src+'/%s.nc' % k, out)
     return L
 if __name__ == '__main__':
     L = build(); print(len(L), 'lines,', sum(len(l)+2 for l in L), 'bytes'); print('\n'.join(L[:74]))
