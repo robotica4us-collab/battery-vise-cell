@@ -6,7 +6,7 @@ Drawn in millimeters. Threads are drawn at the tap drill. Sizes below are in inc
 
 ## fit_gauge
 
-Print `DX6_fit_gauge.stl` before you cut any metal: 203 x 88 x 40 mm, front face down. It is the mounting side of the vise drive, standing at the height the drive will sit. How to use it is step 1 of [Mount the vises](../docs/manual.md#4-mount-the-vises-and-their-drives).
+Print `DX6_fit_gauge.stl` before you cut any metal: 204 x 88 x 40 mm, front face down. It is the mounting side of the vise drive, standing at the height the drive will sit. How to use it is step 1 of [Mount the vises](../docs/manual.md#4-mount-the-vises-and-their-drives).
 
 ## vise_drive
 

@@ -23,7 +23,7 @@ export const ITEMS = [
   { g: 'Output', n: 'Hub screws', ids: [...R('hs', 6), ...R('hd', 3)], fin: id => id[1] === 's' ? 'black' : 'ground', q: 6, whole: true, spec: 'M4 x 10 cap head, and 3 dowels Ø4 x 10', w: 15.2, buy: 'about $3', ex: id => to(0, id[1] === 's' ? 40 : 110, 0) },
   { g: 'Output', n: 'Shaft seal', ids: ['seal'], fin: 'seal', q: 1, spec: 'Buna-N, 40 x 52 x 7, McMaster 1199N324', shop: 'Spring side faces the vise, to keep coolant out. Buna-N is fine with water-based coolant.', w: 9.2, buy: '$8', ex: () => to(0, -48, 0) },
 
-  { g: 'Housing', n: 'Housing', ids: ['body'], fin: 'alu', q: 1, spec: '6061-T6, one block', shop: 'The battery bay and the two clamp arms are part of it. The arms clear the sides of the vise by 0.008 in each. Joint bore Ø61.3, seal bore Ø52 H8. Two dowel holes set the joint on center.', w: 1975.3, ex: () => [] },
+  { g: 'Housing', n: 'Housing', ids: ['body'], fin: 'alu', q: 1, spec: '6061-T6, one block', shop: 'The battery bay and the two clamp arms are part of it. The arms clear the sides of the vise by 0.008 in each. Joint bore Ø61.3, seal bore Ø52 H8. Two dowel holes set the joint on center.', w: 2014.4, ex: () => [] },
   { g: 'Housing', n: 'Cover', ids: ['cover'], fin: 'alu', q: 1, spec: '6061, one piece', shop: 'Bore Ø77.2, 42 deep. Port hole Ø28.2. The bump over the port side makes room for the joint’s plug, the other two for the wires.', w: 347.0, ex: () => to(0, 255, 0) },
   { g: 'Housing', n: 'Cover seal', ids: ['oring'], fin: 'rubber', q: 1, spec: 'O-ring, 125 x 2 mm, in a 1.5 mm groove', w: 1.7, buy: '$4', ex: () => to(0, 232, 0) },
   { g: 'Housing', n: 'Cover screws', ids: R('ls', 5), fin: 'black', q: 5, whole: true, spec: 'M4 x 16, flat head', w: 9.1, ex: () => to(0, 292, 0) },
@@ -67,7 +67,7 @@ export const ITEMS = [
 ];
 
 export const D = {
-  file: 'joint.json', bytes: 710260, size: '9.57 x 4.48 x 3.46 in, 8.7 lb', peak: 'of joint peak', front: 'cover', tabs: ['clamp', 'explode', 'section', 'parts', 'measure', 'checks'],
+  file: 'joint.json', bytes: 708951, size: '9.57 x 4.48 x 3.46 in, 8.8 lb', peak: 'of joint peak', front: 'cover', tabs: ['clamp', 'explode', 'section', 'parts', 'measure', 'checks'],
   shell: ['body', 'cover', 'oring', ...R('ls', 5), 'bdoor', 'bdring', 'bfoam', 'b9foam', ...R('ds', 6)],
   home: { az: 1.02, el: 0.50 }, open: { az: 0.62, el: 0.34 }, homeTall: { az: 1.10, el: 0.62 }, openTall: { az: 1.22, el: 0.80 },
   viseFit: [[-94, -8, -37], [94, -8, -37], [-76, -188, 80], [76, -188, 80]],

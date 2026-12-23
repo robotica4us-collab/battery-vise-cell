@@ -69,6 +69,34 @@ def overlap(a, b):
     la, ha = a.box(); lb, hb = b.box()
     if (la >= hb).any() or (lb >= ha).any(): return 0.0
     q = _op(a, b, 2, 0); return abs(volume(q.V, q.T)) if len(q.T) else 0.0
+def clean(s, eps=4e-4):
+    """takes out what is left where two shapes shared a face : flats that carry on become one face, edges and slivers thinner than eps mm close up"""
+    from stepwrite import merge
+    v0 = s.vol(); s = merge(s); V = s.V.copy(); T = [tuple(t) for t in s.T.tolist()]; F = s.F.tolist()
+    for _ in range(40):
+        T_ = np.array(T); E = np.sort(np.concatenate([T_[:, [0,1]], T_[:, [1,2]], T_[:, [2,0]]]), axis=1); E = np.unique(E, axis=0); short = E[np.linalg.norm(V[E[:,0]]-V[E[:,1]], axis=1) < eps]; done = True
+        if len(short):                                          # edges with no length : both ends become one point
+            up = np.arange(len(V))
+            def top(i):
+                while up[i] != i: up[i] = up[up[i]]; i = up[i]
+                return i
+            for a, b in short: a, b = top(a), top(b); up[max(a, b)] = min(a, b)
+            mp = np.array([top(i) for i in range(len(V))]); K = [(tuple(int(mp[i]) for i in t), f) for t, f in zip(T, F)]; K = [(t, f) for t, f in K if len(set(t)) == 3]; pair = {}
+            for i, (t, f) in enumerate(K): pair.setdefault(tuple(sorted(t)), []).append(i)
+            gone = {i for q in pair.values() if len(q) == 2 for i in q}; T = [t for i, (t, f) in enumerate(K) if i not in gone]; F = [f for i, (t, f) in enumerate(K) if i not in gone]; done = False
+        own = {(t[k], t[(k+1) % 3]): i for i, t in enumerate(T) for k in range(3)}; used = set()
+        for i, t in enumerate(T):                               # triangles with no height : turn the long side over, so the point in its middle sits in the neighbor's edge
+            p = V[list(t)]; l = [np.linalg.norm(p[(k+1) % 3]-p[k]) for k in range(3)]; k = int(np.argmax(l))
+            if np.linalg.norm(np.cross(p[1]-p[0], p[2]-p[0]))/l[k] >= eps: continue
+            a, b, c = t[k], t[(k+1) % 3], t[(k+2) % 3]; j = own.get((b, a))
+            if j is None or i in used or j in used: continue
+            d = [q for q in T[j] if q not in (a, b)][0]
+            if d == c: continue
+            T[i], T[j] = (a, d, c), (d, b, c); F[i] = F[j]; used |= {i, j}; done = False
+        if done: break
+    u, inv = np.unique(np.array(T), return_inverse=True); r = Sol(V[u], inv.reshape(-1, 3).astype(np.int32), np.array(F, np.int32), s.S); use = np.unique(r.F); mp = np.zeros(use.max()+1, np.int32); mp[use] = np.arange(len(use)); r.F = mp[r.F]; r.S = [s.S[i] for i in use]
+    if r.open() or abs(r.vol()/v0-1) > 1e-6: raise RuntimeError('clean : open %s, volume %.8f' % (r.open(), r.vol()/v0-1))
+    return r
 # ---------------------------------------------------------------- to the viewer's records
 def regions(s):
     """split every face into connected patches. returns region id per triangle and the face of each region"""

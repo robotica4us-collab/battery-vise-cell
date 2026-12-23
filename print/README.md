@@ -21,7 +21,7 @@ Weight is PETG with three walls and 15% inside.
 
 | No. | Part | Print | Size, in | Each, g | Good for real use? |
 |---|---|---:|---|---:|---|
-| B1 | Housing | 2 | 9.0 x 3.9 x 3.5 | 375 | fit check only |
+| B1 | Housing | 2 | 9.0 x 3.9 x 3.5 | 379 | fit check only |
 | B2 | Cover | 2 | 5.8 x 1.8 x 3.5 | 89 | fit check only |
 | B3 | Hub | 2 | 1.6 x 1.6 x 1.6 | 23 | fit check only |
 | B6 | Clip holder | 1 | 2.5 x 2.2 x 1.3 | 34 | yes |
@@ -52,10 +52,10 @@ Weight is PETG with three walls and 15% inside.
 | C8 | End stop (also cut in 2) | 2 | 13.1 x 0.94 x 0.35 | 38 | fit check only |
 | C9 | Latch pin | 2 | 0.71 x 0.71 x 2.0 | 4 | fit check only |
 | C10 | Splash wall (also cut in 2) | 2 | 14.2 x 5.9 x 0.08 | 137 | buy 2 mm sheet |
+| C14 | Left front runner (also cut in 2) | 1 | 13.0 x 4.7 x 1.0 | 160 | fit check only |
 | C11 | Flip base | 1 | 4.7 x 3.9 x 2.8 | 74 | fit check only |
 | C12 | Flip shoe | 1 | 2.2 x 2.0 x 1.5 | 32 | fit check only |
 | C13 | Flip shaft | 1 | 3.5 x 0.39 x 0.39 | 4 | buy 10 mm steel rod |
-| C14 | Left front runner (also cut in 2) | 1 | 13.0 x 4.7 x 1.0 | 160 | fit check only |
 
 ## Dummies
 

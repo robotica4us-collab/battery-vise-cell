@@ -85,13 +85,14 @@ The same notes light up the faces they talk about on the [web page](../web).
 - Takes care: Both bays, controller and battery, have the same R 0.260 corners. One 1/2 in end mill cuts them, with 2.5 in of reach. The battery bay is 2.12 in deep, the other 2.45 in.
 - Takes care: Only 0.046 in of metal is left between the joint bore and the eight M4 screw holes. The robot joint sets that spacing.
 - Takes care: Both O-ring grooves are 0.110 in wide and 0.059 in deep. A 3/32 in end mill fits.
-- Takes care: The small wire pocket beside the joint is 1.12 in deep, and the notches into the controller bay are shallower. All have R 0.126 corners, for a 1/4 in end mill.
-- Takes care: A 10.2 mm hole goes in 3.57 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay.
+- Takes care: The wire slot beside the joint is 0.252 in wide and 1.16 in deep. The two notches into the controller bay are 0.56 in deep. A 1/4 in end mill does all three.
+- Takes care: A 3/8 in hole goes in 3.57 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay.
 - Has to fit: The two clamp arms are part of it now, 6.016 in apart inside. That leaves 0.008 in a side on a 6 in vise. Measure yours first.
 - Has to fit: Put 16 mm steel thread inserts in the two M8 holes. Shorter ones leave the screw too little thread. You loosen these screws every time the drive comes off, and bare aluminum threads wear out. Drill for the insert, 8.4 mm, not for the thread.
 - Has to fit: Seal bore 52 mm H8, which is 2.0472 in, +0.0018, -0. Joint bore 61.3 mm. Two 4 mm dowel holes, 34.00 mm each side of center.
-- Has to fit: Seat for an Amass XT60E-M plug, 0.65 x 0.34 in, with two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill.
+- Has to fit: Pocket for an Amass XT60E-M plug, 0.65 x 0.34 in with R 0.094 corners, and two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill.
 - Has to fit: Tap the outer wall 3/8 NPT for the plug. The wall is only 0.256 in thick, so stop the tap about two turns short. The plug has to get tight with its end flush inside. Any deeper and it touches the battery.
+- Could be easier: The arms are flush with the top of the housing, and the one at the controller end is flush with that end too. Square up the block first, and those faces are done.
 - Could be easier: It finishes 3.465 in wide. A 3-1/2 in bar would leave only 0.017 in a side. Trim the part to 3.44 in and 3-1/2 bar works.
 
 **B2 Cover**

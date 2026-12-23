@@ -14,12 +14,12 @@ T = 8.0                                                         # plate thicknes
 SIDE = 0.2                                                      # extra room at each arm
 HOLE = 12.5                                                     # round hole over the vise's 3/4 hex, 22 mm across the corners
 def gauge():
-    g = slab((0,BY0+T,0), mY, X, K['OUTLINE'], T)               # same outline as the housing : square on the battery side
-    g = cut(g, bx(-74, 74, BY0-1, REL, -60, 60))                # the housing's back is relieved between the arms
+    g = slab((0,BY0+T,0), mY, X, K['rr4'](-K['BX'], -K['BZ'], K['AX1'], K['BZ'], 6, 2, 0, 6), T)      # the housing's outline, cut off where the left arm ends
+    lx = K['LIP'][0]; g = cut(g, bx(-lx, lx, BY0-1, REL, -60, 60))         # the housing's back is relieved between the ledges
     g = cut(g, cyl((0,-5,0), Y, HOLE, 30), bxy(26, 66, -5, 30, -32, 32, 6), bxy(-66, -26, -5, 30, -32, 32, 6))   # look through at the casting
-    g = cut(g, slab((0,30,0), mY, X, poly([(87,46),(97,46),(92,37)]), 40))   # the notch goes to your left, on the battery side
+    g = cut(g, slab((0,30,0), mY, X, poly([(94,-16),(104,-22),(104,-10)]), 40))   # the notch goes to your left, on the battery side
     for s in (1, -1): g = K['arm_b'](g, s, SIDE); g = fuse(g, cyl((s*K['HX'],-5.75,BED), Z, 4.0, K['AZ1']-1-BED))       # pads at the bed, where the height screws will stand
-    return g
+    return clean(g)
 def write_stl(path, s):
     V = np.c_[s.V[:,0], s.V[:,2], BY0+T-s.V[:,1]]; V -= V.min(0)      # front face down, arms up
     with open(path, 'wb') as f:

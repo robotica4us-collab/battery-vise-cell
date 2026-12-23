@@ -31,7 +31,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | Handling time | about 3.6 minutes a part with the probe check, 2.8 without it, plus cutting | simulated |
 | Order to clamped | about 5 seconds | simulated |
 | Clamps on one pack | about 1,280 at 15 ft-lb | estimated |
-| Vise drive | 9.6 x 4.5 x 3.5 in, 8.7 lb, with its battery | drawing |
+| Vise drive | 9.6 x 4.5 x 3.5 in, 8.8 lb, with its battery | drawing |
 | Grip | 106 lb a side | calculated |
 | Gripper with its holder | 12.5 in below the gage line, 8.8 lb | drawing |
 | Things to buy | about $2,550, plus metal and the Haas kits | shop prices and estimates, December 2026 |

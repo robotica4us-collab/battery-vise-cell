@@ -7,9 +7,9 @@
 99.8,
 88.0
 ],
-"vol": 731.566,
-"use": 245.068,
-"sup": 335.2,
+"vol": 746.055,
+"use": 248.111,
+"sup": 333.0,
 "id": "B1"
 },
 {
@@ -571,45 +571,6 @@
 "piece": 2
 },
 {
-"file": "4_trays_and_flip/C11_flip_base_x1.stl",
-"q": 1,
-"size": [
-120.0,
-100.0,
-71.0
-],
-"vol": 166.289,
-"use": 58.607,
-"sup": 0.0,
-"id": "C11"
-},
-{
-"file": "4_trays_and_flip/C12_flip_shoe_x1.stl",
-"q": 1,
-"size": [
-55.7,
-50.0,
-37.0
-],
-"vol": 61.325,
-"use": 25.022,
-"sup": 0.0,
-"id": "C12"
-},
-{
-"file": "4_trays_and_flip/C13_flip_shaft_x1.stl",
-"q": 1,
-"size": [
-89.5,
-10.0,
-10.0
-],
-"vol": 6.8,
-"use": 3.43,
-"sup": 0.0,
-"id": "C13"
-},
-{
 "file": "4_trays_and_flip/C14_left_front_runner_x1.stl",
 "q": 1,
 "size": [
@@ -651,6 +612,45 @@
 "piece": 2
 },
 {
+"file": "4_trays_and_flip/C11_flip_base_x1.stl",
+"q": 1,
+"size": [
+120.0,
+100.0,
+71.0
+],
+"vol": 166.289,
+"use": 58.607,
+"sup": 0.0,
+"id": "C11"
+},
+{
+"file": "4_trays_and_flip/C12_flip_shoe_x1.stl",
+"q": 1,
+"size": [
+55.7,
+50.0,
+37.0
+],
+"vol": 61.325,
+"use": 25.022,
+"sup": 0.0,
+"id": "C12"
+},
+{
+"file": "4_trays_and_flip/C13_flip_shaft_x1.stl",
+"q": 1,
+"size": [
+89.5,
+10.0,
+10.0
+],
+"vol": 6.8,
+"use": 3.43,
+"sup": 0.0,
+"id": "C13"
+},
+{
 "file": "6_dummies_of_bought_parts/dummy_robot_joint_DM-J6248P_x2.stl",
 "q": 2,
 "size": [
@@ -659,7 +659,7 @@
 62.5
 ],
 "vol": 218.55,
-"use": 61.656,
+"use": 61.654,
 "sup": 1.9,
 "id": "dummy"
 },

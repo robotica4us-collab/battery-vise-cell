@@ -75,13 +75,19 @@ def plastic(V, T, walls=1.26, caps=1.0, fill=.15):
     d = V.max(0)-V.min(0); h = max(.32, float((d.prod()/9e6)**(1/3))); o, lo, n = vox(V, T, h, 2); o = o > 0; full = o.sum()*h**3/1000
     side = nd.distance_transform_edt(o, sampling=(1e3, h, h))-h/2; up = nd.distance_transform_edt(o, sampling=(h, 1e3, 1e3))-h/2; core = (side > walls) & (up > caps); inside = core.sum()*h**3/1000
     return full, full-inside*(1-fill)
+def together(a, *L):
+    """stand-ins are only for looks : if the numbers fall on an awkward spot, try again with the pieces a thousandth of a millimeter over"""
+    for k in range(12):
+        try: return fuse(a, *[q.moved(np.array((1.1,.7,.9))*k*1e-3) for q in L])
+        except RuntimeError: pass
+    raise RuntimeError('the dummy does not come together')
 def dummies():
     """stand-ins for the bought parts that fill the housings, so a printed drive or gripper can be put together without them"""
     from model2 import make_b, make_g
     P, K = make_b(); w = lambda s: s if isinstance(s, Sol) else s.weld(); JY = K['JY']; fill = K['turn']((0,JY,0), K['Y'], [(5.15,7.5),(20.5,7.5),(20.5,9.6),(5.15,9.6)])
-    yield 'robot_joint_DM-J6248P', 2, K['fuse'](w(P['jbody']), fill, w(P['jstar']), w(P['jring']))
+    yield 'robot_joint_DM-J6248P', 2, together(w(P['jbody']), fill, w(P['jstar']), w(P['jring']))
     yield 'drive_battery_pack', 2, w(P['pack'])
-    yield 'controller_ATOM_on_CAN_base', 3, K['fuse'](w(P['canb']), K['bx'](-81.9, -58.1, 15.0, 24.6, -23.9, -.1, 1.5), K['bx'](-80, -60, 15.0, 22.6, 6, 22, .6))
+    yield 'controller_ATOM_on_CAN_base', 3, together(w(P['canb']), K['bx'](-81.9, -58.1, 15.0, 24.6, -23.9, -.1, 1.5), K['bx'](-80, -60, 15.0, 22.6, 6, 22, .6))
     P, K = make_g(); yield 'gripper_joint', 1, w(P['gmot']); yield 'gripper_battery_pack', 1, w(P['gpack'])
 def slug(t): return ''.join(c if c.isalnum() else '_' for c in t).strip('_').lower().replace('__', '_')
 def grams(r): return (r['use']+.15*r['sup'])*PETG

@@ -5,14 +5,14 @@ Drive  : DAMIAO DM-J6248P-2EC joint (48:1 planetary, motor, driver, encoders) bo
 Joint sizes are from the maker's installation drawing.  a = distance back from its front-most output face.
 """
 BX, BZ, BY0, BY1 = 102.0, 44.0, 0.5, 68.25                     # housing half width, half height, back face, front face = joint mounting plane
-REL = 2.5                                                       # back is relieved to here between the arms
+REL, CH = 2.5, 1.0                                              # the back is relieved to here in the middle, between the two ledges, and the chamfer along its edges
 JY = BY1-21.75; HY0 = 5.5                                                  # joint output face, a = 0
 FL = 8.0; YF = BY1+FL; YE = BY1+46.0                            # cover flange thickness, flange front face, end of the can
 R_CAN, R_BORE = 43.6, 38.6
 PXB, PZB = -69.5, 0.0                                           # magnetic port
 HLD = 33.5                                                      # length of the robot's clip holder
 BTNB, VENTB = (PXB, 27.5), (PXB, -27.5)
-AY, AX0, AX1, AZ0, AZ1 = -31.5, 76.4, 100.5, 11.5, 42.5         # the two clamp arms, part of the housing : how far back they reach, inside and outside faces (x), bottom and top (z)
+AY, AX0, AX1, AZ0, AZ1 = -31.5, 76.4, BX, 9.0, BZ               # the two clamp arms, part of the housing : how far back they reach, inside and outside faces (x), bottom and top (z). flush with the top of the housing, and with its end on the controller side
 LIP = (60.0, -12.0, 37.3); HX = 67.0                            # ledge over the vise bed for the height screw (x, y, underside), and that screw
 ZPAD = 14+DZ                                                    # height of the side clamps
 pol = lambda r, a: (r*math.cos(math.radians(a)), r*math.sin(math.radians(a)))
@@ -27,9 +27,10 @@ XQ0, XP0, XQ1, XH1 = 53.5, 72.5, 120.1, 126.6                   # bay left edge,
 YQ0, ZQ, RQ, GO = 14.5, 30.0, 6.6, 3.0                          # bay floor, half height, corner radius (the same everywhere, and the same as the controller bay), groove center outside the bay
 YL, ZL, YC0, YCF = 57.5, -.5, 91.0, 95.0                        # ledge the plug stands on, its lower side, inside and outside of the battery cover's front wall
 SOCK = (63.6, 14.95)                                            # XT60E-M on the ledge (x, z), long side up and down, screws 20.4 apart
-PASS = (45.0, 21.5)                                             # wire hole to the controller's side (y, z), drilled from the battery end
+PASS, RW = (45.0, 22.5), 4.7625                                 # wire hole to the controller's side (y, z), drilled 3/8 in from the battery end
 LEAD = (56.4, 22.3)                                             # hole for the 9 V leads (x, z)
-WELL = (32.5, 39.2, 18.0, 30.9)                                 # corner beside the joint where the wires go up : x, x, z, z
+WELL, YW = (32.8, 39.2, 17.5, 30.9), 38.8                       # corner beside the joint where the wires go up : x, x, z, z. a slot as wide as its cutter. and how deep it and the plug's pocket go, a little past the wire hole
+NOTCH = [(39.0, -9.0, 9.0), (WELL[0], 17.5, 27.4)]              # two notches from there into the controller bay (x, z, z), one depth
 DS = [(x, s*38.5) for x in (52.5, 87.0, 121.0) for s in (1,-1)]  # 6 x M4, battery cover (x, z)
 def rr4(x0, y0, x1, y1, ra, rb, rc, rd):
     """rounded rectangle with its own radius at each corner, counter-clockwise from (x0, y0). 0 = sharp"""
@@ -46,30 +47,34 @@ OUTLINE = rr4(-BX, -BZ, XC, BZ, 6, 2, 2, 6)                      # main cover se
 HOUSE = rr4(-BX, -BZ, XH1, BZ, 6, 6, 6, 6)                      # housing
 BCOV = rr4(XC+.5, -BZ, XH1, BZ, 2, 6, 6, 2)                     # battery cover, 0.5 mm beside the main one
 def bay_path(d): return rrect(XQ0-GO-d, -ZQ-GO-d, XQ1+GO+d, ZQ+GO+d, RQ+GO+d)
+def slot(x0, x1, y0, y1, z0, z1):
+    """a slot with round ends, up and down, cut from the front. as wide as its cutter"""
+    r = (x1-x0)/2; m = (x0+x1)/2; return slab((0,y1,0), mY, X, [('a',(x1,z1-r),(x0,z1-r),(m,z1-r),True),('l',(x0,z1-r),(x0,z0+r)),('a',(x0,z0+r),(x1,z0+r),(m,z0+r),True),('l',(x1,z0+r),(x1,z1-r))], y1-y0)
 def housing_b():
     """one 6061 block : front (three bays, joint seat, both O-ring grooves), back (hub cavity, seal bore, screws), one hole from the battery end, one from the top"""
     b = slab((0,BY1,0), mY, X, HOUSE, BY1-BY0, (), 0, 1.0)
-    # back
-    b = cut(b, bx(-74, 74, BY0-5, REL, -60, 60)); b = cut(b, cyl((0,-5,0), Y, 38.0, 41.5)); b = cut(b, bx(-7, 7, -5, 14, -60, -30))
+    # back : one flat face, with a shallow relief between the two ledges. the chamfer follows it
+    lx, u, v = LIP[0], REL+CH+6, BZ+6; b = cut(b, slab((-lx,0,0), X, Y, poly([(-5,-v),(u,-v),(REL,CH-BZ),(REL,BZ-CH),(u,v),(-5,v)]), 2*lx))
+    b = cut(b, cyl((0,-5,0), Y, 38.0, 41.5)); b = cut(b, bx(-7, 7, -5, 14, -60, -30))
     b = cut(b, turn((0,36,0), Y, [(0,0),(26,0),(26,9.0),(22,9.0),(22,12),(0,12)]))
     b = cut(b, [cyl((x,36,z), Y, 3.9, 8.25) for x, z in J34])
     for s in (1, -1): b = arm_b(b, s)
     # front
     b = cut(b, cyl((0,47.5,0), Y, 30.65, 30)); b = cut(b, [cyl((x,40,z), Y, 2.2, 40) for x, z in J34]); b = cut(b, [cyl((x,BY1-6.2,z), Y, 2.0, 10) for x, z in D34])
-    b = cut(b, bxy(-88, -44, 6, BY1+5, -37, 37, 6.6)); b = cut(b, bxy(-50, -39.0, 58, BY1+5, -9, 9, 3.2), bxy(-50, -WELL[0], 54, BY1+5, WELL[2], WELL[3], 3.2))      # controller bay, and two notches into it for the wires
+    b = cut(b, bxy(-88, -44, 6, BY1+5, -37, 37, 6.6)); b = cut(b, [bxy(-50, -x, 54, BY1+5, z0, z1, 3.2) for x, z0, z1 in NOTCH])      # controller bay, and two notches into it for the wires
     b = cut(b, cut(slab((0,BY1+3,0), mY, X, oring_path(1.4), 4.5), slab((0,BY1+4,0), mY, X, oring_path(-1.4), 6.5)))
     b = cut(b, [cyl((x,BY1-11,z), Y, 1.65, 15) for x, z in CS_B])
     # battery bay : one pocket with one corner radius, and a ledge left standing in a corner for the plug
     r = RQ; L = [('l',(XQ0+r,-ZQ),(XQ1-r,-ZQ)),('a',(XQ1-r,-ZQ),(XQ1,-ZQ+r),(XQ1-r,-ZQ+r),True),('l',(XQ1,-ZQ+r),(XQ1,ZQ-r)),('a',(XQ1,ZQ-r),(XQ1-r,ZQ),(XQ1-r,ZQ-r),True),('l',(XQ1-r,ZQ),(XP0+r,ZQ)),('a',(XP0+r,ZQ),(XP0,ZQ-r),(XP0+r,ZQ-r),True),
         ('l',(XP0,ZQ-r),(XP0,ZL)),('l',(XP0,ZL),(XQ0+r,ZL)),('a',(XQ0+r,ZL),(XQ0,ZL-r),(XQ0+r,ZL-r),True),('l',(XQ0,ZL-r),(XQ0,-ZQ+r)),('a',(XQ0,-ZQ+r),(XQ0+r,-ZQ),(XQ0+r,-ZQ+r),True)]
-    b = cut(b, slab((0,YL+1,0), mY, X, L, YL+1-YQ0)); e = .01; b = cut(b, bxy(XQ0-e, XQ1+e, YL, BY1+5, -ZQ-e, ZQ+e, RQ))
-    x0, z0 = SOCK; b = cut(b, bxy(x0-4.1, x0+4.1, 39.5, YL-7, z0-8.0, z0+8.0, 4.0)); b = cut(b, bxy(x0-4.3, x0+4.3, YL-8.4, YL+1, z0-8.2, z0+8.2, 1.5))   # deep enough to break into the wire hole cleanly
+    b = cut(b, bxy(XQ0, XQ1, YL, BY1+5, -ZQ, ZQ, RQ)); b = cut(b, slab((0,YL+1,0), mY, X, L, YL+1-YQ0))
+    x0, z0 = SOCK; b = cut(b, bxy(x0-4.3, x0+4.3, YW, YL+1, z0-8.2, z0+8.2, 2.4))   # the plug sits in the top of it, its wires go down into the wire hole
     b = cut(b, [cyl((x0,YL-6.5,z0+s*10.2), Y, 1.025, 7.5) for s in (1,-1)]); b = cut(b, cyl((LEAD[0],PASS[0],LEAD[1]), Y, 1.75, YL+1-PASS[0]))   # M2.5 for the plug, hole for the 9 V leads
-    b = cut(b, bxy(WELL[0], WELL[1], 39.8, BY1+5, WELL[2], WELL[3], 3.2)); b = cut(b, cyl((36.0,*PASS), X, 5.1, 60.0)); b = cut(b, cyl((112.0,*PASS), X, 7.34, XH1+1-112.0))      # well beside the joint, wire hole, 3/8 NPT where it leaves the housing
+    b = cut(b, slot(WELL[0], WELL[1], YW, BY1+5, WELL[2], WELL[3])); b = cut(b, cyl((36.0,*PASS), X, RW, 60.0)); b = cut(b, cyl((112.0,*PASS), X, 7.34, XH1+1-112.0))      # well beside the joint, wire hole, 3/8 NPT where it leaves the housing
     b = cut(b, cut(slab((0,BY1+3,0), mY, X, bay_path(1.4), 4.5), slab((0,BY1+4,0), mY, X, bay_path(-1.4), 6.5)))
-    return cut(b, [cyl((x,BY1-10,z), Y, 1.65, 11) for x, z in DS])
+    return clean(cut(b, [cyl((x,BY1-10,z), Y, 1.65, 11) for x, z in DS]))
 def cover_b():
-    c = slab((0,YF,0), mY, X, OUTLINE, FL, (), 1.0, 0); c = fuse(c, turn((0,BY1+2,0), Y, [(0,0),(R_CAN,0),(R_CAN,42),(R_CAN-2,44),(0,44)])); x0, x1, z0, z1 = WELL; c = fuse(c, bxy(-48.5, -20, BY1+3, YE-2.2, -13, 13, 5)); lug = lambda o: slab((0,YE-3.2,0), mY, X, o, YE-3.2-BY1-3); c = fuse(c, lug(rr4(16, -14, x1+4.7, z1+3.9, 0, 0, 10, 0)), lug(rr4(-x1-4.7, 5, -16, z1+3.9, 0, 0, 0, 10)))      # room for the joint's plug, and for the wires on both sides
+    c = slab((0,YF,0), mY, X, OUTLINE, FL, (), 1.0, 0); c = fuse(c, turn((0,BY1+2,0), Y, [(0,0),(R_CAN,0),(R_CAN,42),(R_CAN-2,44),(0,44)])); x1, z0, z1 = WELL[1], 18.0, WELL[3]; c = fuse(c, bxy(-48.5, -20, BY1+3, YE-2.2, -13, 13, 5)); lug = lambda o: slab((0,YE-3.2,0), mY, X, o, YE-3.2-BY1-3); c = fuse(c, lug(rr4(16, -14, x1+4.7, z1+3.9, 0, 0, 10, 0)), lug(rr4(-x1-4.7, 5, -16, z1+3.9, 0, 0, 0, 10)))      # room for the joint's plug, and for the wires on both sides
     c = cut(c, cyl((0,BY1-2,0), Y, R_BORE, 44.0)); c = cut(c, bxy(-45, -18, BY1-3, YE-5.6, -9.5, 9.5, 4)); c = cut(c, bxy(18, x1, BY1-3, YE-6.1, z0, z1, 3.2), bxy(-x1, -18, BY1-3, YE-6.1, z0, z1, 3.2))
     c = cut(c, cyl((PXB,BY1-5,PZB), Y, 14.1, 30), [cyl((x,BY1-5,z), Y, 6.0, 30) for x, z in (BTNB, VENTB)])
     c = cut(c, [cyl((x,BY1-5,z), Y, 2.2, 30) for x, z in CS_B]); return cut(c, [turn((x,YF+.01,z), mY, [(0,0),(4.4,0),(2.19,2.21),(0,2.21)]) for x, z in CS_B])
@@ -87,10 +92,11 @@ def hub_b():
     h = turn((0,HY0,0), Y, [(0,0),(18.6,0),(20,2.4),(20,JY-HY0-.8),(19.2,JY-HY0),(0,JY-HY0)]); h = cut(h, hexbar((0,0,0), Y, X, HEX+.20, 38.1)); h = cut(h, cone((0,HY0-.1,0), Y, 12.6, 10.6, 2.0))
     h = cut(h, [cyl((x,0,z), Y, 3.6, 42.3) for x, z in H25]); h = cut(h, [cyl((x,30,z), Y, 2.25, 30) for x, z in H25]); return cut(h, [cyl((x,42.3,z), Y, 2.0, 10) for x, z in H24])
 def arm_b(b, s, room=0.0):
-    """one clamp arm on the back of the housing b. s : +1 battery side, -1 controller side. everything in it is cut from the back, the end or the top. room : inside face further out, for the fit gauge"""
-    AX0 = globals()['AX0']+room; q = lambda x0, x1: tuple(sorted((s*x0, s*x1))); lx, ly, lz = LIP
-    a = slab((0,6.0,0), mY, X, poly([(s*x,z) for x, z in [(lx,lz),(AX0,lz),(AX0,AZ0),(AX1,AZ0),(AX1,AZ1),(lx,AZ1)]]), 6.0-AY); a = cut(a, bx(*q(lx-5, AX0+.6), AY-5, ly, lz-.8, AZ1+5)); b = fuse(b, a)
-    b = cut(b, cyl((s*(AX0-1.8),AY-1,lz-1.3), Y, 3.2, BY0+2-AY))                    # room for the corner of the vise bed, one pass with a 1/4 in end mill
+    """one clamp arm on the back of the housing b. s : +1 battery side, -1 controller side. its top, and on the controller side its outside, are the housing's own faces carried on. room : inside face further out, for the fit gauge"""
+    x0 = AX0+room; q = lambda x0, x1: tuple(sorted((s*x0, s*x1))); lx, ly, lz = LIP; r = 6
+    O = poly([(x0,AZ0),(AX1,AZ0),(AX1,AZ1),(x0,AZ1)]) if s > 0 else [('l',(-x0,AZ1),(r-AX1,AZ1)),('a',(r-AX1,AZ1),(-AX1,AZ1-r),(r-AX1,AZ1-r),True),('l',(-AX1,AZ1-r),(-AX1,AZ0)),('l',(-AX1,AZ0),(-x0,AZ0)),('l',(-x0,AZ0),(-x0,AZ1))]
+    b = fuse(b, slab((0,4.0,0), mY, X, O, 4.0-AY, (), 0, CH)); x1, x2 = q(lx, x0+3); b = fuse(b, slab((0,4.0,0), mY, X, poly([(x1,lz),(x2,lz),(x2,AZ1),(x1,AZ1)]), 4.0-ly, (), 0, CH))      # the arm, and the ledge
+    b = cut(b, cyl((s*(x0-1.8),AY-1,lz-1.3), Y, 3.2, BY0+1-AY))                     # room for the corner of the vise bed, one pass with a 1/4 in end mill down to the back face
     b = cut(b, bxy(*q(70, 83), AY-1, -13.7, ZPAD-8.3, ZPAD+8.3, 3.2))                # slot for the brass pad, open at the back
     return cut(b, cyl((s*80,-22,ZPAD), (s,0,0), 3.4, 30), cyl((s*HX,-5.75,lz-5), Z, 2.5, 20))      # M8 for the side clamp, M6 for the height screw
 def joint():
