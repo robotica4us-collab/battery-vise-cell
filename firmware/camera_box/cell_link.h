@@ -28,7 +28,7 @@ enum Fault : uint8_t {
   F_NO_ANSWER, F_BAD_CODE, F_NOT_OK, F_SWAPPED,
   F_NO_SENSE, F_SENSE_ON, F_LET_GO, F_PACK_OUT,
   F_BOX_STOP, F_HAAS_STOPPED, F_WENT_ON, F_NO_START, F_FINGER, F_LIGHT,        // only from the camera box
-  F_BUTTON,
+  F_BUTTON, F_TOO_WIDE,
   FAULTS
 };
 
@@ -66,6 +66,7 @@ inline const char *faultText(uint8_t f) {
     case F_FINGER:       return "The finger does not answer. Check its cable.";
     case F_LIGHT:        return "The sensor for the light on the Haas does not answer. Check its cable.";
     case F_BUTTON:       return "Somebody pressed the button on the drive while the jaws were closing, so they opened again.";
+    case F_TOO_WIDE:     return "The jaws met something wider than the largest part: a chip, a part that sits crooked, or another size.";
   }
   return "Unknown fault.";
 }
@@ -80,7 +81,7 @@ enum Key : uint8_t {
   KEY_NONE = 0,
   KEY_TORQUE,     // Nm at the screw
   KEY_OPEN,       // vise: turns to back off.  gripper: turns from fully closed to "open"
-  KEY_WINDOW,     // vise: turns either side of the learned place that still count as the part, 0 = do not check
+  KEY_WINDOW,     // vise: turns either side of the learned place that still count as the part.  gripper: meeting something further than this many turns from closed is not the part.  0 = do not check
   KEY_END,        // gripper: closer than this many turns from closed means it missed the part
   KEY_PARK,       // gripper: turns from fully closed when parked
   KEY_SCALE,      // real torque / torque the joint thinks it makes

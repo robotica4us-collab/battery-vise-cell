@@ -89,7 +89,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 1. **Square the jaws.** Before you cut the flat on the shank, put it in its end mill holder with the set screw just snug. Run M19. Turn the gripper until the jaws open left and right, indicate a finger along X, and mark the shank at the set screw. Cut the flat there.
 2. **Tool table.** Tool 20, GRIPPER. Mark it Large and Heavy, and leave the pockets on both sides empty.
 3. **Find zero.** With nothing in the jaws, press Find zero on your phone. The jaws close until they meet the stop ring, then park 3.60 in apart.
-4. **Widths.** For a 4 in blank: Finger tooth 0, Opens to 4.4 in, Smallest part 3.85 in.
+4. **Widths.** For a 4 in blank: Finger tooth 0, Opens to 4.4 in, Smallest part 3.85 in, Largest part 4.15 in. Then grip a blank you have measured. The opening on your phone should match it to about 0.02 in.
 5. **Another part width.** With the gripper out of the machine, pick the tooth: 3.9 in minus the part's width, times 8. A 3 in part goes on tooth 7, and anything from 3.9 to 4.7 in on tooth 0. Wider doesn't fit. Take both M5 screws out of each finger, brush the teeth, line the finger up with its number and put the screws back in the two holes you see through the slot, 3 ft-lb. Both fingers go on the same tooth. Then type the tooth number and the new widths in on your phone. Tooth 28 is the last one.
 6. **Length offset.** Touch off on the fingertips with the jaws closed.
 7. **Charge it.** Unscrew the cap on top and plug the charger cord in, 25.2 V and 3 A or less. Put the cap back on before the gripper goes into the machine.
@@ -143,7 +143,7 @@ Each drive runs on a pack in a sealed bay in the left end of its housing, behind
 
 1. **When.** When your phone shows a drive at about 20%, or the lamp in the relay box turns yellow. Swap with the program stopped and the vise at rest: at a side-window stop, at an M00, or after the last part.
 2. **Battery cover off.** It's the small cover on the left. The big one stays on. Wipe the chips off, loosen the six M4 screws with a 3 mm key and pull the cover toward you. The screws stay in it.
-3. **Pack out.** Pull the plug by its body, not the wires, and slide the pack out by its tab. Your phone now says Battery out, running on the 9 V backup.
+3. **Pack out.** Pull the plug off by its strap, not by the wires, and slide the pack out by its tab. Your phone now says Battery out, running on the 9 V backup.
 4. **Pack in.** Slide a charged pack in, tab toward you, plug it in and tuck the lead in beside the pack. Your phone shows the new voltage within a few seconds.
 5. **Cover on.** Wipe the face and the O-ring in the housing, and check that it sits in its groove all the way round. Tighten the screws in a cross pattern, snug, about 2 ft-lb.
 6. **Charge the other one.** On the bench, with the charger lead, 25.2 V and 3 A or less. Every pack has its own protection board, so it can charge on its own.
@@ -158,7 +158,8 @@ The box beeps, and your phone shows the reason in words.
 | Tight, but the clamp sensor does not feel a part | Open the vise, clean the jaw and the steps, clamp again. If it comes back, check the pin and its cable. |
 | The clamp sensor is on when it should be off | A chip or a burr holds the pin in. Clean it and push it in and out a few times. |
 | The clamp sensor let go while the vise was clamped | The part moved. Look at it before you cut another chip. The Haas finishes the cutting program first. Then the probe check stops it before the gripper reaches in. For a warning during the cut, wire relay 5 to a light or a horn. |
-| No part found, or stopped early | Wrong size, or a chip behind the part. After changing parts, teach it again with Learn part. |
+| No part found, or stopped early | Wrong size, or a chip behind the part. After changing parts, teach it again with Learn part. On the gripper, look at Smallest part. |
+| The jaws met something wider than the largest part | Only the gripper says this. A chip on the part or a pad, a part that sits crooked, or the wrong blank. It stopped before it squeezed hard. |
 | It does not know where the jaws are | Learn part for a vise, Find zero for the gripper. |
 | Battery out, running on the 9 V backup | A pack is unplugged or flat. Put a charged one in and send the order again. |
 | Somebody pressed the button on the drive while the jaws were closing | They opened again, and the Haas is still waiting. Press RESET, look at the part, and follow the steps below. |

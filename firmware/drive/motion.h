@@ -16,7 +16,7 @@ const float TURN = 6.2831853f, FTLB = 1.3558179f, RPM = 0.10471976f;
 struct Saved {                   // survives a dead battery
   uint32_t layout;
   float turns, rest;             // where the screw is, and the joint's own angle there (rad, inside one turn)
-  float clampAt, partAt;         // where it last got tight, and the learned place of the part
+  float clampAt, partAt;         // where it last got tight, and the learned place of the part. A gripper keeps the place where its pads met the part there
   float stiff;                   // Nm per rad while tightening, measured on the last clamps. 0 = not known yet
   float lead;                    // turns from where the clamp sensor trips to where the jaw meets the part, measured on the last clamps
   float idle;                    // Nm it takes just to turn the screw, measured when the part was learned
@@ -50,7 +50,7 @@ inline SetRange settingRange(bool grip, uint8_t key) {
   switch (key) {
     case KEY_TORQUE:    return grip ? SetRange{0.3f, 2.0f, 1.2f} : PRINTED_DRIVE ? SetRange{1.69f, 8.14f, 6.78f} : SetRange{1.69f, 41.0f, 13.56f};   // 15 in-lb to 30 ft-lb. A vise starts at 10 ft-lb, the gripper at about 106 lb a side. A printed drive goes to 6 and starts at 5, so there is enough left to open it again
     case KEY_OPEN:      return grip ? SetRange{0.5f, 6.7f, 3.6f} : SetRange{0.1f, 10.0f, 2.0f};    // 2 turns is 1/4 in, what the pick-and-place G-code needs. The DX6's screw is 1"-8, so the jaw moves 1/8 in a turn. The gripper's 3.6 turns is 4.39 in, enough for a 4 in part
-    case KEY_WINDOW:    return SetRange{0.0f, 2.0f, grip ? 0.0f : 0.4f};                                // 0.05 in
+    case KEY_WINDOW:    return grip ? SetRange{0.0f, 6.7f, 2.56f} : SetRange{0.0f, 2.0f, 0.4f};         // a vise 0.05 in either way, the gripper 4.15 in
     case KEY_END:       return SetRange{0.0f, 6.5f, 1.2f};                                          // 3.84 in
     case KEY_PARK:      return SetRange{0.1f, 6.5f, 0.15f};
     case KEY_SCALE:     return SetRange{0.5f, 1.5f, 1.0f};
@@ -121,6 +121,7 @@ public:
   void rest(uint32_t now) { if (warm && phase == REST && since(now, warmAt, 12000)) { warm = false; cooling = true; go(SHUT, now); } }      // nothing more to do : power off
   void look() { if (phase == REST) volts = b->battery(); }            // the battery, between moves
   bool isWarm() const { return warm; }
+  float at() const { return grip && s.state == IS_CLAMPED ? s.partAt : turns; }      // what the phone page shows : where the jaws are, and while the gripper holds a part, how wide that is
   void stop(uint8_t why, uint32_t now) { if (working()) end(why, now); }
 
   // ---- the push button on a vise : one press clamps, the next unclamps
@@ -160,6 +161,7 @@ public:
         push(seek(), goal(), true); sum += pull; n++;
         if (since(now, t0, 50)) {
           float p = sum / n, d = (turns - lowAt) * TURN; reached = toReal(p); heldAt = turns;
+          metAt = met(lowAt) - (sawIdle && p > lowPull + 0.05f && lowPull > idle ? (lowPull - idle) * (turns - lowAt) / (p - lowPull) : 0);   // back along the slope to where there was no push yet
           if (d > 1e-4f && p > lowPull) { float k = (p - lowPull) / d, top = 2 * lim.hard, least = 0.05f * lim.hard; k = k > top ? top : k < least ? least : k; s.stiff = s.stiff > 0 ? 0.7f * s.stiff + 0.3f * k : k; }
           go(RELAX, now);
         }
@@ -168,6 +170,7 @@ public:
         float k = 1 - (now - t0) / 40.0f; if (k > 0) push(seek(), goal() * k, true); else b->canSend(joint.push(0, lim.dampTop * 0.1f, 0));
         if (since(now, t0, 120)) {
           if (heldAt - turns > lim.rebound) { end(F_SLIPPED, now); break; }
+          if (missed(metAt)) { end(F_NO_PART, now); break; } if (tooWide(metAt)) { end(F_TOO_WIDE, now); break; } if (grip) s.partAt = metAt;
           s.clampAt = turns; if (fitted() && !felt) { end(F_NO_SENSE, now); break; }                  // tight, but not on a part
           if (act == DO_LEARN || !s.learned) { s.partAt = turns; s.learned = 1; } s.place = 1; s.state = IS_CLAMPED; s.cycles++; wentIn = false; done = true; go(LETGO, now);
         }
@@ -202,11 +205,11 @@ public:
 private:
   enum Phase : uint8_t { REST, WAKE, READY, ENABLE, APPROACH, BACKOFF, SQUEEZE, HOLD, RELAX, BREAK, RUN, SETTLE, LETGO, SHUT };
   Board *b = nullptr; Joint joint; Phase phase = REST; uint8_t act = 0, before = 0, step = 0, tries = 0, askedReg = 0; JointNews news;
-  bool warm = false, cooling = false; uint32_t warmAt = 0; bool tripped = false, sawOff = false, sawIdle = false, crawling = false, pinWas = false; uint8_t pinFor = 0; float pinAt = 0; float calm = 0, swift = 0, hold = 0, idle = 0, tripAt = 0, touchPull = 0, steadyFor = 0;
+  bool warm = false, cooling = false; uint32_t warmAt = 0; bool tripped = false, sawOff = false, sawIdle = false, crawling = false, pinWas = false; uint8_t pinFor = 0; float pinAt = 0; float calm = 0, swift = 0, hold = 0, idle = 0, tripAt = 0, touchPull = 0, steadyFor = 0, pace = 1;
   bool wentIn = false; float inFrom = 0;                                              // wentIn : the last move closed the jaws, or tried to, and did not end in a clamp. inFrom : where they came from
   bool feltRaw = false; uint32_t feltAt = 0; bool moved = false, gentle = false, haveAngle = false, asking = false, answered = false, fresh = false, pMaxAsked = false; Frame answer;
   uint32_t restAt = 0, fullAt = 0, t0 = 0, begun = 0, lastTick = 0, lastNews = 0, asked = 0, n = 0;
-  float dt = 0, lastAngle = 0, unrolled = 0, firstAngle = 0, base = 0, ramp = 0, sum = 0, heldAt = 0, touchAt = 0, lowAt = 0, lowPull = 0, from = 0, want = 0, slowFor = 0, slowSpeed = 0, looseFor = 0, stillFor = 0, sagFor = 0, wildFor = 0, edgeFor = 0, capNow = 0;
+  float metAt = 0, dt = 0, lastAngle = 0, unrolled = 0, firstAngle = 0, base = 0, ramp = 0, sum = 0, heldAt = 0, touchAt = 0, lowAt = 0, lowPull = 0, from = 0, want = 0, slowFor = 0, slowSpeed = 0, looseFor = 0, stillFor = 0, sagFor = 0, wildFor = 0, edgeFor = 0, capNow = 0;
 
   static float wrap(float a) { a = fmodf(a, TURN); return a > TURN / 2 ? a - TURN : a < -TURN / 2 ? a + TURN : a; }
   float dir() const { return s.set[KEY_DIRECTION] < 0 ? -1.0f : 1.0f; }
@@ -223,9 +226,13 @@ private:
   float window() const { return s.set[KEY_WINDOW]; }
   bool jogs() const { return act == DO_JOG_CLOSE || act == DO_JOG_OPEN; }
   bool checks() const { return !grip && act == DO_CLAMP && window() > 0 && s.learned && s.place; }
+  // a gripper : where the pads met something, without the give of the fingers. Between the smallest and the largest part it counts as the part
+  float met(float at) const { return before == IS_CLAMPED && !sawIdle ? at + s.partAt - s.clampAt : at; }             // it was holding something already : count from there
+  bool missed(float at) const { return grip && act == DO_CLAMP && at > -s.set[KEY_END]; }
+  bool tooWide(float at) const { return grip && act == DO_CLAMP && window() > 0 && at < -window(); }
   // how far the button's 'unclamp' goes : the set opening, and after a clamp that came to nothing at least back to where the jaws started. Never inward
   float wayOut() const { float x = s.place ? fminf(turns, s.clampAt - s.set[KEY_OPEN]) : turns - s.set[KEY_OPEN]; return wentIn ? fminf(x, inFrom) : x; }
-  float farthest() const { return act == DO_HOME ? 1e9f : grip ? -s.set[KEY_END] : checks() ? s.partAt + window() : from + lim.farSeek; }
+  float farthest() const { return act == DO_HOME ? 1e9f : grip ? 1 - s.set[KEY_END] : checks() ? s.partAt + window() : from + lim.farSeek; }
 
   void go(Phase p, uint32_t now) { phase = p; t0 = now; step = 0; restAt = 0; slowFor = looseFor = stillFor = 0; if (p == SQUEEZE || p == BREAK || p == BACKOFF) ramp = 0; if (p == HOLD) { sum = 0; n = 0; } }
   void end(uint8_t why, uint32_t now) { fault = why; go(moved ? LETGO : SHUT, now); }
@@ -287,7 +294,7 @@ private:
   }
 
   void launch(uint32_t now) {
-    from = turns; lastNews = now; gentle = false; tripped = sawOff = sawIdle = crawling = pinWas = false; pinFor = 0; steadyFor = 0; idle = s.idle > 0 ? s.idle : s.set[KEY_DRAG] + 0.5f; hold = 0.7f * idle; calm = swift = 0;
+    from = lowAt = turns; lowPull = 0; lastNews = now; gentle = false; tripped = sawOff = sawIdle = crawling = pinWas = false; pinFor = 0; steadyFor = 0; idle = s.idle > 0 ? s.idle : s.set[KEY_DRAG] + 0.5f; hold = 0.7f * idle; calm = swift = 0;
     if ((act == DO_OPEN || act == DO_PARK || act == DO_CLAMP && (grip || s.set[KEY_WINDOW] > 0)) && !s.place) { end(F_LOST_PLACE, now); return; }
     if (act == DO_CLAMP || act == DO_LEARN || act == DO_JOG_CLOSE) { inFrom = wentIn ? fminf(inFrom, turns) : turns; wentIn = true; }
     switch (act) {
@@ -337,11 +344,16 @@ private:
     if (fitted()) { feel(now); return; }
     float most = fminf(0.9f * goal(), lim.runTorque), slow = fminf(lim.brake, 0.4f * most / lim.mass);       // a light clamp cannot brake as hard either
     float sk = seek(), v = sk; if (checks() && !gentle) { float left = s.partAt - lim.slowZone - turns; if (left > 0) v = fminf(fast(), sqrtf(sk * sk + 2 * slow * left * TURN)); }
-    push(v, most, false); if (pull < 0.3f * goal()) { lowAt = turns; lowPull = pull > 0 ? pull : 0; }
-    if (turns > farthest()) { end(F_NO_PART, now); return; }
-    if (since(now, t0, 120) && speed < 0.35f * v) {                                  // slow, and not just because it is still speeding up
+    push(v, most, false);
+    if (grip) {                    // what it takes just to turn, measured while the speed doesn't change
+      calm += (speed - calm) * fminf(1, dt / 0.05f); steadyFor = since(now, t0, 120) && speed > (sawIdle ? 0.9f * pace : 0.12f) * v && fabsf(speed - calm) < 0.04f * v ? steadyFor + dt : 0;
+      if (steadyFor > 0.04f) { idle = sawIdle ? idle + (pull - idle) * fminf(1, dt / 0.06f) : pull; pace = speed / v; sawIdle = true; }
+    }
+    if (pull < (grip && sawIdle ? idle + 0.2f * (goal() - idle) : 0.3f * goal())) { lowAt = turns; lowPull = pull > 0 ? pull : 0; }
+    if (turns > farthest() || missed(met(lowAt))) { end(F_NO_PART, now); return; }
+    if (since(now, t0, 120) && speed < 0.35f * v && (!grip || pull > 0.85f * most || speed < 0.12f * v)) {      // slow, and not just because it is still speeding up. A light grip may only creep, that's no touch yet
       if (slowFor == 0 || speed > slowSpeed + 0.04f * v) { slowFor = 0; slowSpeed = speed; } slowFor += dt;
-      if (slowFor > 0.035f) { touchAt = turns; if (checks() && turns < s.partAt - window()) end(F_BLOCKED, now); else go(!gentle && (v > 1.3f * sk || before == IS_UNKNOWN && act != DO_HOME) ? BACKOFF : SQUEEZE, now); }   // after an interrupted move nobody knows how tight it is, so loosen first
+      if (slowFor > 0.035f) { touchAt = turns; if (checks() && turns < s.partAt - window()) end(F_BLOCKED, now); else if (tooWide(met(lowAt))) end(F_TOO_WIDE, now); else go(!gentle && (v > 1.3f * sk || before == IS_UNKNOWN && act != DO_HOME) ? BACKOFF : SQUEEZE, now); }   // after an interrupted move nobody knows how tight it is, so loosen first
     } else slowFor = 0;
     if (since(now, t0, PRINTED_DRIVE ? 120000 : act == DO_LEARN || act == DO_HOME ? 90000 : 22000)) end(F_SLOW, now);   // learning a light clamp is slow on purpose
   }

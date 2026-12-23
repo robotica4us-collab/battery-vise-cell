@@ -68,6 +68,8 @@ export const D = {
 
 // ---------------------------------------------------------------- notes
 export const NOTES = [
+  { t: 'How does it know it has a part?', vise: true, p: ['By the motor’s torque and by where the jaws are. It reports done when the motor has reached its torque, the jaws stand still, and the pads met something between Smallest part and Largest part. For a 4 in blank that is 3.85 to 4.15 in.', 'If the jaws close past that, nothing was there. If they meet something sooner, it’s a chip, a crooked part or the wrong size. Either way the Haas gets no finish signal and your phone shows why.', 'While it holds a part, your phone shows the width it measured. If a part slips out on the way to a vise, that vise closes on nothing and reports it.'],
+    look: { az: -1.2, el: .3, at: [0, 0, -96], r: 84 }, marks: [{ k: 'dim', a: [-50.8, 0, -84], b: [50.8, 0, -84], t: '3.85 to 4.15 in', o: [0, -58] }] },
   { t: 'How hard does it hold?', vise: true, p: ['About 106 lb on each side of the part. That holds roughly 42 lb of smooth, wet steel, so a 10 lb part has four times the grip it needs.', 'The number is worked out, not measured. Check it once between the jaws with a small load cell and type the correction in on your phone.'],
     look: { az: -1.4, el: .2, at: [0, 0, -90], r: 80 }, marks: [{ k: 'tag', c: [-56, -10, -104], t: '106 lb', o: [-34, 74] }, { k: 'tag', c: [56, -10, -104], t: '106 lb', o: [34, 74] }] },
   { t: 'Can it drop the part?', vise: true, p: ['Not from losing power. The screw moves the jaws 2 mm a turn, too fine for the part to push it back, so the jaws stay shut with the battery out.', 'It opens only on an order from the Haas or from your phone. RESET doesn’t open it.'],

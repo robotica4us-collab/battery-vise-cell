@@ -96,7 +96,7 @@ void typed(uint32_t now) {
     if (w == "learn") unit.bench(DO_LEARN, now); else if (w == "clamp") unit.bench(DO_CLAMP, now); else if (w == "open") unit.bench(DO_OPEN, now); else if (w == "home") unit.bench(DO_HOME, now); else if (w == "park") unit.bench(DO_PARK, now);
     else if (w == "in") unit.bench(DO_JOG_CLOSE, now); else if (w == "out") unit.bench(DO_JOG_OPEN, now); else if (w == "stop") unit.benchStop(now);
     else if (w == "torque") { key = KEY_TORQUE; x *= FTLB; } else if (w == "inlb") { key = KEY_TORQUE; x *= FTLB / 12; } else if (w == "turns") key = KEY_OPEN; else if (w == "window") key = KEY_WINDOW; else if (w == "scale") key = KEY_SCALE; else if (w == "drag") key = KEY_DRAG; else if (w == "direction") key = KEY_DIRECTION; else if (w == "speed") key = KEY_FAST; else if (w == "miss") key = KEY_END; else if (w == "parkat") key = KEY_PARK; else if (w == "base") key = KEY_BASE; else if (w == "sensor") key = KEY_SENSOR;
-    else if (w != "status") Serial.println("Words: status learn clamp open in out stop home park, or torque 10, inlb 60, turns 2.5, window 0.5, scale 1, drag 0, direction 1, speed 46, sensor 1. Gripper: miss 1.2, parkat 0.15, base 90.5");
+    else if (w != "status") Serial.println("Words: status learn clamp open in out stop home park, or torque 10, inlb 60, turns 2.5, window 0.5, scale 1, drag 0, direction 1, speed 46, sensor 1. Gripper: miss 1.2, window 2.56, parkat 0.15, base 90.5");
     if (key && got == 2 && !unit.m.change(key, x)) Serial.println("Not now, it is moving."); say(now);
   }
 }

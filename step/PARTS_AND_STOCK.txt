@@ -10,7 +10,7 @@ B1   Housing                    2  6061-T6 aluminum             4 x 3-5/8 x 9-1/
 B2   Cover                      2  6061-T6 aluminum             2 x 3-5/8 x 6 in                  5.846 x 3.465 x 1.811
 B3   Hub                        2  17-4 PH stainless            1-5/8 in round x 1-3/4 in         1.575 round x 1.614
 B6   Clip holder                1  6061-T6 aluminum             2-1/2 in round x 1-1/2 in         2.185 x 2.480 x 1.319
-B7   Battery cover              2  6061-T6 aluminum             1-1/8 x 3-5/8 x 3-1/4 in          3.134 x 3.465 x 1.053
+B7   Battery cover              2  6061-T6 aluminum             5/8 x 3-5/8 x 3-1/4 in            3.134 x 3.465 x 0.485
 
 JAWS AND CLAMP SENSOR
 No.  Part                    Make  Material                     Min stock                         Finished
@@ -45,7 +45,7 @@ C6   Front runner               2  6061-T6 aluminum             1-1/4 x 1-3/4 x 
 C7   Back runner                1  6061-T6 aluminum             1-1/4 x 1-3/4 x 13-1/4 in         13.045 x 1.598 x 1.024
 C8   End stop                   2  6061-T6 aluminum             3/8 x 1 x 13-1/4 in               13.110 x 0.945 x 0.354
 C9   Latch pin                  2  12L14 steel                  3/4 in round x 2-1/4 in           0.709 round x 2.028
-C10  Splash wall                2  304 stainless sheet          14 gauge sheet, 6 x 14-1/4 in     14.173 x 5.906 x 0.079
+C10  Splash wall                2  304 stainless sheet          14 gauge sheet, 6 x 13-3/4 in     13.642 x 5.906 x 0.079
 C14  Left front runner          1  6061-T6 aluminum             1-1/4 x 5 x 13-1/4 in             13.045 x 4.748 x 1.024
 
 FLIP STATION

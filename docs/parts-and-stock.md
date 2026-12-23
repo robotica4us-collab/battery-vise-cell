@@ -14,7 +14,7 @@ Two sets, one for each vise.
 | B2 | Cover | 2 | 6061-T6 aluminum | 2 x 3-5/8 x 6 in | 5.846 x 3.465 x 1.811 in | Mill, from the top, bottom |
 | B3 | Hub | 2 | 17-4 PH stainless | 1-5/8 in round x 1-3/4 in | 1.575 in round x 1.614 in | Lathe, then mill, from the top, bottom |
 | B6 | Clip holder | 1 | 6061-T6 aluminum | 2-1/2 in round x 1-1/2 in | 2.185 x 2.480 x 1.319 in | Lathe, then mill, from the top, right, left, back |
-| B7 | Battery cover | 2 | 6061-T6 aluminum | 1-1/8 x 3-5/8 x 3-1/4 in | 3.134 x 3.465 x 1.053 in | Mill, from the top, bottom |
+| B7 | Battery cover | 2 | 6061-T6 aluminum | 5/8 x 3-5/8 x 3-1/4 in | 3.134 x 3.465 x 0.485 in | Mill, from the top, bottom |
 
 ## Jaws and clamp sensor
 
@@ -61,7 +61,7 @@ One tray for rough stock and one for finished parts.
 | C7 | Back runner | 1 | 6061-T6 aluminum | 1-1/4 x 1-3/4 x 13-1/4 in | 13.045 x 1.598 x 1.024 in | Mill, from the top, left |
 | C8 | End stop | 2 | 6061-T6 aluminum | 3/8 x 1 x 13-1/4 in | 13.110 x 0.945 x 0.354 in | Saw, drill, tap, from the top |
 | C9 | Latch pin | 2 | 12L14 steel | 3/4 in round x 2-1/4 in | 0.709 in round x 2.028 in | Lathe, from the front |
-| C10 | Splash wall | 2 | 304 stainless sheet | 14 gauge sheet, 6 x 14-1/4 in | 14.173 x 5.906 x 0.079 in | Shear and drill, from the top |
+| C10 | Splash wall | 2 | 304 stainless sheet | 14 gauge sheet, 6 x 13-3/4 in | 13.642 x 5.906 x 0.079 in | Shear and drill, from the top |
 | C14 | Left front runner | 1 | 6061-T6 aluminum | 1-1/4 x 5 x 13-1/4 in | 13.045 x 4.748 x 1.024 in | Mill, from the top, right |
 
 ## Flip station
@@ -80,17 +80,19 @@ The same notes light up the faces they talk about on the [web page](../web).
 
 **B1 Housing**
 
-- Takes care: The arms stand 1.26 in off the back, so the block has to be 4 in thick and 66% of it turns into chips. Clear out between them from the back with a big cutter first.
+- Takes care: The arms stand 1.26 in off the back, so the block has to be 4 in thick and 67% of it turns into chips. Clear out between them from the back with a big cutter first.
 - Takes care: Each arm has a slot for its brass pad, 0.65 in wide and open at the back, and a groove that makes room for the corner of the vise bed. One 1/4 in end mill does both, with 1.3 in of reach.
-- Takes care: Both bays, controller and battery, have the same R 0.260 corners. One 1/2 in end mill cuts them, with 2.5 in of reach. The battery bay is 2.12 in deep, the other 2.45 in.
+- Takes care: Both bays, controller and battery, have the same R 0.260 corners. One 1/2 in end mill cuts them, with 2.6 in of reach. The battery bay is 2.54 in deep, the other 2.45 in.
+- Takes care: Only 0.125 in of metal is left behind the battery, over 2.6 x 2.4 in. Put something under that wall when you finish it from the second side, or it pushes away from the cutter.
 - Takes care: Only 0.046 in of metal is left between the joint bore and the eight M4 screw holes. The robot joint sets that spacing.
 - Takes care: Both O-ring grooves are 0.110 in wide and 0.059 in deep. A 3/32 in end mill fits.
-- Takes care: The wire slot beside the joint is 0.252 in wide and 1.16 in deep. The two notches into the controller bay are 0.56 in deep. A 1/4 in end mill does all three.
-- Takes care: A 3/8 in hole goes in 3.57 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay.
+- Takes care: The wires come up beside the joint through a 5/16 in hole, 1.62 in deep. It passes the hub’s cavity with 0.07 in of metal between them, so start it with a spot drill.
+- Takes care: The two notches into the controller bay are 0.56 in deep. A 1/4 in end mill fits.
+- Takes care: A 3/8 in hole goes in 3.59 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay.
 - Has to fit: The two clamp arms are part of it now, 6.016 in apart inside. That leaves 0.008 in a side on a 6 in vise. Measure yours first.
 - Has to fit: Put 16 mm steel thread inserts in the two M8 holes. Shorter ones leave the screw too little thread. You loosen these screws every time the drive comes off, and bare aluminum threads wear out. Drill for the insert, 8.4 mm, not for the thread.
 - Has to fit: Seal bore 52 mm H8, which is 2.0472 in, +0.0018, -0. Joint bore 61.3 mm. Two 4 mm dowel holes, 34.00 mm each side of center.
-- Has to fit: Pocket for an Amass XT60E-M plug, 0.65 x 0.34 in with R 0.094 corners, and two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill.
+- Has to fit: Pocket for an Amass XT60E-M plug, 0.65 x 0.34 in with R 0.094 corners, and two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill. The bottom of the pocket is 1.69 in below the front, so a 3/16 in end mill has to reach that far.
 - Has to fit: Tap the outer wall 3/8 NPT for the plug. The wall is only 0.256 in thick, so stop the tap about two turns short. The plug has to get tight with its end flush inside. Any deeper and it touches the battery.
 - Could be easier: The arms are flush with the top of the housing, and the one at the controller end is flush with that end too. Square up the block first, and those faces are done.
 - Could be easier: It finishes 3.465 in wide. A 3-1/2 in bar would leave only 0.017 in a side. Trim the part to 3.44 in and 3-1/2 bar works.
@@ -117,7 +119,7 @@ The same notes light up the faces they talk about on the [web page](../web).
 
 **B7 Battery cover**
 
-- Takes care: The pocket is 0.90 in deep with the same R 0.260 corners as the bay. A 1/2 in end mill fits.
+- Takes care: The pocket is 0.36 in deep with the same R 0.260 corners as the bay, and leaves the front 0.125 in thick. A 1/2 in end mill fits.
 - Has to fit: The back face seals on the O-ring in the housing. Keep it flat.
 - Has to fit: Six M4 clearance holes, counterbored 0.295 in across and 0.173 in deep. Drill them from the same layout as the tapped holes in the housing.
 

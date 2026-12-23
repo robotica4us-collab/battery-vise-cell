@@ -34,16 +34,17 @@ def over(y, R, z0, z1):
 def wires_b():
     x0, z0 = SOCK; yp, zp = PASS
     # ---- the swap pack : 14 AWG from its protection board to the XT60 plug in the bay
-    wire('wp1', 14, 'red', [(x0,YL+25.7,z0+3.6), (x0,88.6,z0+3.6), (76.0,88.6,z0+3.6), (76.0,70.0,z0+3.6)], 'Pack board P+', 'XT60 plug +', 4.5)
-    wire('wp2', 14, 'black', [(x0,YL+25.7,z0-3.6), (x0,88.6,z0-3.6), (76.0,88.6,z0-3.6), (76.0,70.0,z0-3.6)], 'Pack board P-', 'XT60 plug -', 4.5)
+    wire('wp1', 14, 'red', [(x0,YL+25.7,z0+3.6), (x0,YC0-2.4,z0+3.6), (76.0,YC0-2.4,z0+3.6), (76.0,YP+54.5,z0+3.6)], 'Pack board P+', 'XT60 plug +', 4.5)
+    wire('wp2', 14, 'black', [(x0,YL+25.7,z0-3.6), (x0,YC0-2.4,z0-3.6), (76.0,YC0-2.4,z0-3.6), (76.0,YP+54.5,z0-3.6)], 'Pack board P-', 'XT60 plug -', 4.5)
     # ---- the 9 V backup : snap leads beside the plug, into the wire hole
-    wire('w9a', 26, 'red', [(60.0,68.2,-3.9), (60.0,68.2,-1.0), (55.7,68.2,2.0), (55.7,68.2,LEAD[1]), (55.7,47.4,LEAD[1]), (52.5,47.0,24.2), (49.0,43.6,25.2)], '9 V snap +', 'Backup wire, in the wire hole', 1.6)
-    wire('w9b', 26, 'black', [(62.5,68.2,-3.9), (62.5,68.2,0.0), (57.1,68.2,3.5), (57.1,68.2,LEAD[1]), (57.1,yp-1.3,LEAD[1]), (54.5,yp-1.3,LEAD[1])], '9 V snap -', 'Plug socket -', 1.6)
+    y9 = YQ0+53.7; wire('w9a', 26, 'red', [(60.0,y9,-3.9), (60.0,y9,-1.0), (55.7,y9,2.0), (55.7,y9,LEAD[1]), (55.7,yp+2.9,LEAD[1]), (49.0,yp+2.9,zp+1.4)], '9 V snap +', 'Backup wire, in the wire hole', 1.6)
+    wire('w9b', 26, 'black', [(62.5,y9,-3.9), (62.5,y9,0.0), (57.1,y9,3.5), (57.1,y9,LEAD[1]), (57.1,yp-1.3,LEAD[1]), (54.5,yp-1.3,LEAD[1])], '9 V snap -', 'Plug socket -', 1.6)
     # ---- across : up beside the joint, over the top behind it, down on the controller's side
-    def across(y, x, z, R=36.0): return [(x,y,z)]+over(y, R, 26.0, 26.0)+[(-x,y,z)]
-    wire('wb1', 16, 'red', [(x0,YL-9.5,z0+3.6), (x0,yp+.9,zp-2.55), (36.8,yp+.9,zp-2.55), (36.8,yp+3.0,21.2)]+across(101.0, 36.8, 21.2)+[(-36.8,60.5,21.2), (-53.0,60.5,21.2), (-53.0,30.0,21.2), (-53.0,30.0,7.4), (-47.6,30.0,7.4)], 'Plug socket +', 'Switch VIN, with the 15 A fuse right behind the plug', 3.4)
-    wire('wb2', 16, 'black', [(x0,YL-9.5,z0-3.6), (x0,yp-2.6,z0-3.6), (x0,yp-2.6,zp), (35.1,yp-2.6,zp), (35.1,yp-2.6,25.0)]+across(104.4, 35.1, 25.0)+[(-35.1,57.0,25.0), (-57.5,57.0,25.0), (-57.5,28.5,25.0), (-57.5,28.5,-7.4), (-47.6,28.5,-7.4)], 'Plug socket -', 'Switch GND', 2.6)
-    wire('wf1', 26, 'red', [(49.0,43.6,25.2), (37.8,43.6,25.2)]+across(107.2, 37.8, 25.2)+[(-37.8,62.5,25.2), (-48.0,62.5,25.2), (-54.0,62.5,28.5), (-54.0,47.6,28.5), (-63.0,47.6,28.5), (-67.0,47.6,25.0), (-84.4,47.6,25.0), (-84.4,45.6,23.6), (-86.0,45.6,23.6)], 'Backup wire, in the wire hole', 'Converter IN, through the 1N4001', 1.6)
+    u1, u2, u3 = UPS
+    def across(y, a, b, R=36.0): return [(a[0],y,a[1])]+over(y, R, 26.0, 26.0)+[(-b[0],y,b[1])]
+    wire('wb1', 16, 'red', [(x0,YL-9.45,z0+3.6), (x0,yp+.9,zp-2.55), (43.6,yp+.9,zp-2.55), (u1[0],yp+.6,u1[1])]+across(101.0, u1, (36.8, 21.2))+[(-36.8,60.5,21.2), (-53.0,60.5,21.2), (-53.0,30.0,21.2), (-53.0,30.0,7.4), (-47.6,30.0,7.4)], 'Plug socket +', 'Switch VIN, with the 15 A fuse right behind the plug', 3.4)
+    wire('wb2', 16, 'black', [(x0,YL-9.5,z0-3.6), (x0,yp-2.6,z0-3.6), (x0,yp-2.6,zp), (44.0,yp-2.6,zp), (39.5,yp-2.6,zp+1.1), (36.8,yp-2.2,zp+2.3), (u2[0],yp+2.2,u2[1])]+across(104.4, u2, (35.1, 25.0))+[(-35.1,57.0,25.0), (-57.5,57.0,25.0), (-57.5,28.5,25.0), (-57.5,28.5,-7.4), (-47.6,28.5,-7.4)], 'Plug socket -', 'Switch GND', 2.6)
+    wire('wf1', 26, 'red', [(49.0,yp+2.9,zp+1.4), (43.0,yp+2.6,zp+1.7), (39.8,yp+1.1,u3[1]-1.0), (u3[0],yp+1.4,u3[1])]+across(107.2, u3, (37.8, 25.2))+[(-37.8,62.5,25.2), (-48.0,62.5,25.2), (-54.0,62.5,28.5), (-54.0,47.6,28.5), (-63.0,47.6,28.5), (-67.0,47.6,25.0), (-84.4,47.6,25.0), (-84.4,45.6,23.6), (-86.0,45.6,23.6)], 'Backup wire, in the wire hole', 'Converter IN, through the 1N4001', 1.6)
     put('fuse', cyl((44.0,yp+.9,zp-2.55), X, 1.85, 12.5))                         # in the wire hole, as close to the battery as it gets, so the whole run to the switch is behind it
     # ---- switch -> joint, and the joint's CAN lines
     wire('wb3', 16, 'red', [(-47.6,49.5,7.0), (-51.0,49.5,7.0), (-51.0,56.0,7.0), (-43.3,62.0,6.0), (-43.3,104.3,6.0), (-43.3,104.3,2.5), (-41.5,104.3,2.5)], 'Switch VOUT', 'Joint plug +', 2.6)

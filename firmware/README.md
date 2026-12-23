@@ -1,6 +1,6 @@
 # Programs for the vise drives, the gripper, the relay box and the camera box
 
-Version 5.0, December 22, 2026.
+Version 5.1, December 23, 2026.
 
 | Folder | Goes in | Board |
 |---|---|---|
@@ -16,6 +16,7 @@ Load the same version on every board. Boards with different versions ignore each
 
 What changed:
 
+- **5.1:** the gripper checks the width of what it holds. It only reports done when the motor has reached its torque, the jaws stand still, and the pads met something between Smallest part and the new setting Largest part. The fingers bend a little under a full grip, so it works out where the pads first met the part instead of using where the jaws end up. In simulation that is within 0.01 in, and your phone shows it as the opening. Something too wide, such as a chip or a crooked part, is a fault before it squeezes hard. If your gripper already ran an older version, type Largest part in yourself. It stays off until you do.
 - **5.0:** the push button on a vise drive clamps and unclamps, and does nothing else. See [The button](#the-button). And there is a switch for a vise drive out of a 3D printer, `PRINTED_DRIVE` in `drive.ino`: 6 ft-lb at most, slow, and never harder than 10 ft-lb. The radio messages have changed, so load it on every board. Two things that came out of the tests: a short press was missed when the drive was asleep, and the page only showed that a battery was out after the next move. Both are mended.
 - **4.0:** every radio message is signed and counted, and the camera box is new. **Don't use an older version.** Up to 3.4 a receiver took any message that looked right, also one from a stranger. In simulation a made-up order opened a clamped vise. If you have loaded 3.4 or older on any board, replace it on all of them.
 - **3.4:** six fixes for the vise drives. The first five came out of simulation.
@@ -91,8 +92,9 @@ Same board, same program, with `THIS_UNIT` set to `GRIPPER`.
 
 1. With nothing in the jaws, press Find zero. The jaws close until both nuts meet the stop ring, then park. Do this once, and again whenever the page says it doesn't know where the jaws are.
 2. Put both fingers on the same tooth and type its number, 0 to 28, into "Finger tooth". That sets "Fully closed": 3.563 in on tooth 0, 1/8 in less for each tooth in. The other widths on the page depend on it, so set them after it.
-3. Opens to: the part's width plus about 0.4 in. Smallest part: the width minus about 0.15 in.
-4. A grip of 106 lb a side is worked out, not measured. Check it once between the jaws with a small load cell or a spring scale, and correct it with Torque correction.
+3. Opens to: the part's width plus about 0.4 in. Smallest part: the width minus about 0.15 in. Largest part: the width plus about 0.15 in.
+4. Grip a blank you have measured and compare it with the opening on your phone. If they differ by more than about 0.02 in, look at the finger tooth first, then press Find zero again.
+5. A grip of 106 lb a side is worked out, not measured. Check it once between the jaws with a small load cell or a spring scale, and correct it with Torque correction.
 
 It stays shut without power. It only lets go when the Haas or the phone page tells it to.
 

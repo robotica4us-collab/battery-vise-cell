@@ -18,13 +18,15 @@ dict(k='B1', n='Housing', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar
   ('cut', 'The arms stand 1.26 in off the back, so the block has to be 4 in thick and {chips}% of it turns into chips. Clear out between them from the back with a big cutter first.', any_(flat(1, -31.5), flat(1, 2.5)), 'B'),
   ('cut', 'Each arm has a slot for its brass pad, 0.65 in wide and open at the back, and a groove that makes room for the corner of the vise bed. One 1/4 in end mill does both, with 1.3 in of reach.', any_(lambda q: q.k == 'cyl' and abs(q.R-3.2) < .01 and q.lo[1] < -13, flat(1, -13.7)), 'B'),
   ('fit', 'Put 16 mm steel thread inserts in the two M8 holes. Shorter ones leave the screw too little thread. You loosen these screws every time the drive comes off, and bare aluminum threads wear out. Drill for the insert, 8.4 mm, not for the thread.', hole(6.8), 'R'),
-  ('cut', 'Both bays, controller and battery, have the same R 0.260 corners. One 1/2 in end mill cuts them, with 2.5 in of reach. The battery bay is 2.12 in deep, the other 2.45 in.', cyl(6.6), 'T'),
+  ('cut', 'Both bays, controller and battery, have the same R 0.260 corners. One 1/2 in end mill cuts them, with 2.6 in of reach. The battery bay is 2.54 in deep, the other 2.45 in.', cyl(6.6), 'T'),
+  ('cut', 'Only 0.125 in of metal is left behind the battery, over 2.6 x 2.4 in. Put something under that wall when you finish it from the second side, or it pushes away from the cutter.', flat(1, 3.675), 'T'),
   ('cut', 'Only 0.046 in of metal is left between the joint bore and the eight M4 screw holes. The robot joint sets that spacing.', any_(hole(4.4), cyl(30.65)), 'T'),
   ('cut', 'Both O-ring grooves are 0.110 in wide and 0.059 in deep. A 3/32 in end mill fits.', flat(1, 66.75), 'T'),
   ('fit', 'Seal bore 52 mm H8, which is 2.0472 in, +0.0018, -0. Joint bore 61.3 mm. Two 4 mm dowel holes, 34.00 mm each side of center.', any_(cyl(26), cyl(30.65), hole(4.0)), 'B'),
-  ('cut', 'The wire slot beside the joint is 0.252 in wide and 1.16 in deep. The two notches into the controller bay are 0.56 in deep. A 1/4 in end mill does all three.', lambda q: q.k == 'cyl' and abs(q.R-3.2) < .01 and q.lo[1] > 30, 'T'),
-  ('fit', 'Pocket for an Amass XT60E-M plug, 0.65 x 0.34 in with R 0.094 corners, and two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill.', any_(cyl(2.4), hole(2.05)), 'T'),
-  ('cut', 'A 3/8 in hole goes in 3.57 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay.', hole(9.525), 'L'),
+  ('cut', 'The wires come up beside the joint through a 5/16 in hole, 1.62 in deep. It passes the hub’s cavity with 0.07 in of metal between them, so start it with a spot drill.', hole(7.94), 'T'),
+  ('cut', 'The two notches into the controller bay are 0.56 in deep. A 1/4 in end mill fits.', lambda q: q.k == 'cyl' and abs(q.R-3.2) < .01 and q.lo[1] > 30, 'T'),
+  ('fit', 'Pocket for an Amass XT60E-M plug, 0.65 x 0.34 in with R 0.094 corners, and two M2.5 holes 20.4 mm apart. Check that spacing on your plug before you drill. The bottom of the pocket is 1.69 in below the front, so a 3/16 in end mill has to reach that far.', any_(cyl(2.4), hole(2.05)), 'T'),
+  ('cut', 'A 3/8 in hole goes in 3.59 in from the battery end, for the wires. Drill it before you cut the battery bay, or the drill has to cross the open bay.', hole(9.525), 'L'),
   ('fit', 'Tap the outer wall 3/8 NPT for the plug. The wall is only 0.256 in thick, so stop the tap about two turns short. The plug has to get tight with its end flush inside. Any deeper and it touches the battery.', hole(14.68), 'L'),
   ('save', 'The arms are flush with the top of the housing, and the one at the controller end is flush with that end too. Square up the block first, and those faces are done.', any_(flat(2, 44), flat(0, -102)), 'B'),
   ('save', 'It finishes 3.465 in wide. A 3-1/2 in bar would leave only 0.017 in a side. Trim the part to 3.44 in and 3-1/2 bar works.', any_(flat(2, 44), flat(2, -44)), 'F')]),
@@ -42,9 +44,9 @@ dict(k='B3', n='Hub', g=DRIVE, q=2, mat=SS.replace(' stainless', ' stainless'), 
 dict(k='B6', n='Clip holder', g=DRIVE, q=1, mat=AL, up='-Y', right='+X', stock=('round', 2.5, 1.5), keep='outside', cuts='TRLK', how='Lathe, then mill', notes=[
   ('fit', 'Only for charging from a robot. Measure your power clip first: 37 mm for its outside is a guess.', cyl(18.8), 'T'),
   ('cut', 'The two M4 set screws sit a quarter turn apart, so each one is its own setup.', hole(3.3), 'K')]),
-dict(k='B7', n='Battery cover', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', 1.125, 3.625, 3.25), cuts='TB', how='Mill', notes=[
+dict(k='B7', n='Battery cover', g=DRIVE, q=2, mat=AL, up='+Y', right='-X', stock=('bar', .625, 3.625, 3.25), cuts='TB', how='Mill', notes=[
   ('fit', 'The back face seals on the O-ring in the housing. Keep it flat.', flat(1, 68.25), 'B'),
-  ('cut', 'The pocket is 0.90 in deep with the same R 0.260 corners as the bay. A 1/2 in end mill fits.', cyl(6.6), 'B'),
+  ('cut', 'The pocket is 0.36 in deep with the same R 0.260 corners as the bay, and leaves the front 0.125 in thick. A 1/2 in end mill fits.', cyl(6.6), 'B'),
   ('fit', 'Six M4 clearance holes, counterbored 0.295 in across and 0.173 in deep. Drill them from the same layout as the tapped holes in the housing.', hole(4.5), 'T')]),
 dict(k='S1', n='Moving jaw with sensor', g=JAWS, q=2, mat=AL, alt='or steel', up='+Y', right='-X', stock=('bar', 1, 2, 6.125), cuts='TB', how='Mill', notes=[
   ('fit', 'Pin hole 8.06 mm. A 0.317 in reamer does it.', hole(8.06), 'B'),
@@ -121,7 +123,7 @@ dict(k='C8', n='End stop', g=TRAY, q=2, mat=AL, up='-X', right='+Y', stock=('bar
   ('save', 'Leave the 3/8 in thickness as the bar comes. It’s drawn 0.354.', any_(flat(0, 284.8), flat(0, 293.8)), 'T')]),
 dict(k='C9', n='Latch pin', g=TRAY, q=2, mat='12L14 steel', up='+X', right='+Z', stock=('round', .75, 2.25), cuts='F', how='Lathe', notes=[
   ('fit', 'The end is 9.96 mm, so it drops into the 10.06 mm holes.', cyl(4.98, hole=False), 'F')]),
-dict(k='C10', n='Splash wall', g=TRAY, q=2, mat='304 stainless sheet', up='+X', right='+Y', stock=('sheet', '14 gauge', .0781, 6, 14.25), keep='thickness', cuts='T', how='Shear and drill', notes=[
+dict(k='C10', n='Splash wall', g=TRAY, q=2, mat='304 stainless sheet', up='+X', right='+Y', stock=('sheet', '14 gauge', .0781, 6, 13.75), keep='thickness', cuts='T', how='Shear and drill', notes=[
   ('fit', 'Three 5.5 mm holes for M5 screws.', hole(5.5), 'T')]),
 dict(k='C14', n='Left front runner', g=TRAY, q=1, mat=AL, up='+Z', right='+X', stock=('bar', 1.25, 5, 13.25), cuts='TR', how='Mill', notes=[
   ('fit', 'The rail hangs over the front edge of the table, because the left tray sits 3.15 in closer to the door. The three feet bolt to the first T-slot.', hole(10.3), 'T'),

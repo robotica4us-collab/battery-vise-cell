@@ -67,7 +67,7 @@ public:
     reply = false; sent = now; wasDone = m.done; wasFault = m.fault; wasBusy = m.busy();
     memset(&r, 0, sizeof r); r.cell = cell; r.from = me; r.state = m.s.state; r.fault = m.fault; r.detail = m.detail; r.order = order;
     r.flags = (m.busy() ? T_BUSY : 0) | (m.done && !alone ? T_DONE : 0) | (m.volts < m.lim.low ? T_LOW : 0) | (m.s.place ? T_PLACE : 0) | (m.s.learned ? T_LEARNED : 0) | (m.switchStuck ? T_SWITCH : 0) | (m.felt ? T_FELT : 0); r.button = pressed ? m.other() : 0;
-    r.torque = (int16_t)(m.reached * 100); float t = m.turns * 100; r.turns = (int16_t)(t > 32000 ? 32000 : t < -32000 ? -32000 : t); r.battery = (uint16_t)(m.volts * 1000); r.heat = m.heat > 127 ? 127 : m.heat;
+    r.torque = (int16_t)(m.reached * 100); float t = m.at() * 100; r.turns = (int16_t)(t > 32000 ? 32000 : t < -32000 ? -32000 : t); r.battery = (uint16_t)(m.volts * 1000); r.heat = m.heat > 127 ? 127 : m.heat;
     r.key = shown; r.value = m.setting(shown); r.cycles = m.s.cycles; r.ticket = ticket; r.count = count; seal(r); return true;
   }
   bool asks() const { return pressed; }                                              // a press of the button that nobody has acted on yet

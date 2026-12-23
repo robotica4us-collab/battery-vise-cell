@@ -51,7 +51,7 @@ On the phone page, before the first part:
 
 - **Both vises:** Opens by 0.25 in. The gripper leaves 0.1 in at the fixed jaw when it sets a part down.
 - **Torque:** Op 1 is usually 5 to 20 ft-lb. Op 2 can be in inch-pounds.
-- **Gripper:** Opens to 4.4 in and Smallest part 3.85 in, for a 4 in blank.
+- **Gripper:** Opens to 4.4 in, Smallest part 3.85 in and Largest part 4.15 in, for a 4 in blank.
 
 ## Probe check
 

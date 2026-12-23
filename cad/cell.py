@@ -108,8 +108,8 @@ def tray():
     h = slab((0,0,z+2), Z, X, poly([(x1+.1,135-TY0),(x1+40,135-TY0),(x1+40,322-TY0),(x1+.1,322-TY0),(x1+.1,308-TY0),(x1+26,308-TY0),(x1+26,149-TY0),(x1+.1,149-TY0)]), 12, (), 1, 1); o['handle'] = cut(h, [cyl((x1-.5,y,z+8), X, 2.1, 13) for y in HY]); return o
 def rod(): return cut(turn((0,0,17), Z, [(0,0),(4,0),(4,ROD_H-17-2.5),(2,ROD_H-17),(0,ROD_H-17)]), cyl((0,0,16), Z, 1.65, 12))
 def wall(side):
-    """2 mm sheet between a vise and its tray, as long as the tray is deep. the left one ends just short of the plug in the end of the drive"""
-    w = cut(bx(WALL_X, WALL_X+2, 48.6, 408.6, 0, WALL_H), [cyl((WALL_X-1,y,16), X, 2.75, 5) for y in (100, 228.6, 357)]); return w if side > 0 else left(w)
+    """2 mm sheet between a vise and its tray, half an inch shorter than the tray is deep. the left one ends 4 mm short of the plug in the end of the drive"""
+    w = cut(bx(WALL_X, WALL_X+2, 48.6, 395.1, 0, WALL_H), [cyl((WALL_X-1,y,16), X, 2.75, 5) for y in (100, 228.6, 357)]); return w if side > 0 else left(w)
 def nose():
     """front end of the spindle. origin = gauge line"""
     return turn((0,0,0), Z, [(35.5,-4),(58,-4),(64,2),(64,34),(82,34),(82,78),(24,78),(22.5,2.5),(35.5,2.5)])

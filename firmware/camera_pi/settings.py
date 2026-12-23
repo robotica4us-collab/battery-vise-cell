@@ -19,6 +19,7 @@ GRIPPER = [
     (1, 'Grip', 'lb', 20, 180, 0, lambda v, b: max(0, (v - .1) * LBN), lambda v, b: v / LBN + .1),
     (2, 'Opens to', 'in', .1, 5.2, 3, _wide, _turns),
     (4, 'Smallest part', 'in', 0, 5.2, 3, _wide, _turns),
+    (3, 'Largest part', 'in', 0, 5.2, 3, lambda v, b: _wide(v, b) if v > 0 else 0, lambda v, b: max(.01, _turns(v, b)) if v > 0 else 0),      # 0 = do not check
     (5, 'Parked at', 'in', 0, 5.2, 3, _wide, _turns),
     (9, 'Speed in the open', 'rpm', 20, 180, 0, _same, _same),
     (6, 'Grip correction', 'x', .5, 1.5, 3, _same, _same),

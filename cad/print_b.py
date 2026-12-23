@@ -9,7 +9,9 @@ Same outside size and the same bought parts in the same places as the metal driv
   a hub in two halves, so the hex keeps its corners and gets thick walls. no seals and no O-rings : it stays dry
 """
 YB = 2.0                                                        # flat back of the housing. the arms are bolted on here
-WELL, PASS = (32.5, 39.2, 18.0, 30.9), (45.0, 21.5)             # corner where the wires go up, and their way there, as in the first prints. in the metal housing both moved by a hair
+WELL, PASS = (32.5, 39.2, 18.0, 30.9), (45.0, 21.5)             # corner where the wires go up, and their way there, as in the first prints. the metal housing has drilled holes instead
+YQ0, YL, YC0, YCF, YP = 14.5, 57.5, 91.0, 95.0, 15.5            # battery bay as in the first prints : floor, ledge, inside and outside of the cover, back of the pack. in metal the wall behind the pack is thin. here the arms' screws need it
+SOCK, LEAD, UPS = (63.6, 14.95), (56.4, 22.3), ((36.8, 21.2), (35.1, 25.0), (37.8, 25.2))     # the plug, the 9 V leads, and the three wires where they go up (x, z)
 RI, RC, RS = 2.8, 2.25, 4.7                                     # hole for an M4 heat-set insert 5.6 mm, M4 clearance, sunk hole for an M4 flat head
 PAX, PZ0, PZ1, PLY = 76.8, 0.0, 56.0, -14.5                     # arms : inside face, bottom, top, how far the ledge reaches back
 ARM = [(87.5, 11.0), (87.5, 33.3), (95.9, 5.6), (95.9, 38.5)]     # M4 x 30 from the back of the arms into the housing (x, z). an arm comes off without opening anything. the longest screw of the drive, so that none that comes with it can reach the battery
