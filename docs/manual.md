@@ -6,7 +6,7 @@ How to put the relay box, the vise drives, the gripper and the trays on a Haas V
 
 ## Check these first
 
-Eight things decide whether this works on your machine as drawn. Look inside the cabinet only with the power off, as in step 1.
+Ten things decide whether this works on your machine as drawn. Look inside the cabinet only with the power off, as in step 1.
 
 | What | Where to look | If it isn't there |
 |---|---|---|
@@ -16,6 +16,8 @@ Eight things decide whether this works on your machine as drawn. Look inside the
 | Macros | In MDI, run `#500=1.` An alarm means the option is missing. | Use the [no_macros](../gcode/no_macros) folder of the G-code. |
 | Room at the front | The vise drives stick out 4.5 in past the front of the vises, which is 3 in past the tip of the hex. Bring the table all the way forward and measure from that tip to the inside of the door. With 6.5 in there, 3.4 in is left. | Don't cut the housings until it clears. |
 | Room beside each drive | Each drive is 9.6 in wide with the plug in its end. It reaches 5.6 in to your left of the vise screw and 4.0 in to your right. Between the two drives that leaves 4.5 in. Batteries come out at the front, so nothing has to fit in there. | Move the vises apart a little, and the offsets with them. |
+| Room in front of the left tray | The left tray station hangs 1.6 in over the front edge of the table, at its left end. Bring the table all the way forward and through its whole left and right travel, and keep 2 in free there. | Without a tool setter in the back left corner, the left station can stand on the first and last T-slot like the right one. Then make a second C7 instead of C14, and put `Y-10.` back into O04336. |
+| Tool setter on the table | The drawing keeps the back left corner free for one, in the middle of the last T-slot. It may reach 1.9 in toward the door from there. The one I drew is 2.5 in across and 5 in tall. | Anywhere else on the table a tray, a vise or the part being turned over needs the room. Then the layout has to change first. |
 | Side windows | A loaded tray needs an opening 14.5 in wide, measured front to back, and 8 in high above the table. | Leave the trays in and load them through the front door. |
 | Three tool pockets in a row | The gripper is a large tool. It needs an empty pocket on each side. | Move your other tools. |
 
@@ -97,12 +99,12 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 
 ## 6. Set up the trays and the flip shoe
 
-![Plan of the table seen from above, to scale. From left to right: finished tray, vise 2, flip shoe, vise 1, rough tray. Dots mark the five work offsets.](img/table-plan.svg)
+![Plan of the table seen from above, to scale. From left to right: finished tray, vise 2, flip shoe, vise 1, rough tray. A tool setter stands in the back left corner. Dots mark the five work offsets.](img/table-plan.svg)
 
 *The table from above, to scale. The dots are the five work offsets.*
 
-1. **Runners.** Bolt the front and back runner to the first and last T-slot with 3/8-16 screws and T-nuts, and the end stop between them. The end stop goes toward the vise.
-2. **Trays.** Slide each tray in until it meets the stop, and drop the pin in. It should go in without a hammer.
+1. **Runners.** On the right, bolt the front and back runner to the first and last T-slot with 3/8-16 screws and T-nuts, and the end stop between them. The end stop goes toward the vise. On the left, the wide runner goes on the first T-slot with its rail over the edge of the table, and the second front runner, turned round, on the fourth. The left end stop stands 12.46 in from the middle of the table, the right one 11.21 in.
+2. **Trays.** Slide each tray in until it meets the stop, and drop the pin in at the front. It should go in without a hammer. Slide the left one out once and watch that it passes the tool setter.
 3. **Splash walls.** They screw to the end stops, between the vises and the trays.
 4. **Flip shoe.** Bolt its base to the second and third T-slot, in the middle between the vises. The shoe has to swing half a turn freely and come back by itself.
 5. **Touch off.** Set these five offsets.
@@ -113,7 +115,7 @@ Relay 2 closes while vise 1 is clamped, relay 3 while vise 2 is clamped, and rel
 | G154 P22, vise 1 | Middle of the jaws, face of the fixed jaw | Top of the jaw steps | X 7.05, Y 13.77, 3.87 in up |
 | G154 P23, flip shoe | Middle of the shoe, center of its shaft | Center of its shaft | X 0, Y 8.46, 2.36 in up |
 | G154 P24, vise 2 | Middle of the jaws, face of the fixed jaw | Top of the jaw steps | X -7.05, Y 13.77, 3.87 in up |
-| G154 P25, left tray | Middle of the front stack nearest the vise | Top of the bars | X -14.60, Y 5.75, 1.42 in up |
+| G154 P25, left tray | Middle of the front stack nearest the vise | Top of the bars | X -15.85, Y 2.60, 1.42 in up |
 
 ## 7. Run the first parts
 
@@ -122,7 +124,7 @@ These steps are for the macro version. Without macros, send the orders with `M98
 1. **Settings.** Open O04323 and put in your part size. It is set for 4 x 6 x 1.5 in blanks. Trays, caps and the flip shoe are drawn for that size, and a 1.5 in thick part longer than 6.4 in can't be turned over. Put your probe's tool number in `#10027`, or 0 for no probe check.
 2. **Orders, one at a time.** Door closed, gripper high above the table. In MDI: `G65 P4326 C6.` opens the jaws, `C5.` grips, `C7.` closes them for the carousel. `C1.` and `C2.` clamp and open vise 1, `C3.` and `C4.` vise 2.
 3. **Look at every offset.** With the gripper in the spindle, run `G65 P4323`, then `G154 P21`, then `G65 P4327 X0 Y0`. It stops high above the first stack. Jog down and look. Repeat for P22 to P25.
-4. **A full tray without cutting.** Run O04321 in single block with rapids at 5% and your hand on FEED HOLD. Nothing is counted yet, so it starts with the tray swap. Put a cap on every stack. The cutting programs are still empty and only stop with M00. Set `#10027` to 0 for this one, because uncut parts are too tall for the probe check.
+4. **A full tray without cutting.** Run O04321 in single block with rapids at 5% and your hand on FEED HOLD. Nothing is counted yet, so it starts with the tray swap. If a tray doesn't line up with its window, change X and Y in O04336. Put a cap on every stack. The cutting programs are still empty and only stop with M00. Set `#10027` to 0 for this one, because uncut parts are too tall for the probe check.
 5. **Watch these spots.** The cap settles on the stack. The part lands flat on the jaw steps. Its edge goes into the flip shoe without lifting it.
 6. **Add your cutting.** Op 1 goes in O04324, Op 2 in O04325. End each one with the spindle and coolant off and M99.
 7. **Turn the probe check on.** After the chip fan and before the gripper reaches in, the probe touches the left and right side of each part and two spots on top. A part more than 0.02 in off the middle, or 0.005 in off in height, stops the cell with the vise still clamped. Pick flat, finished spots with `#10030` and `#10031`. The probe has to be calibrated, with 2 in of bare stylus. To try it, let one part be cut, then set `#10004` 0.02 in too big. It has to stop.

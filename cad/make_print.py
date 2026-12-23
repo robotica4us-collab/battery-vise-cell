@@ -57,7 +57,8 @@ def split(S, u, at, thru, tabs, wide=12.0, deep=7.0, flare=2.0):
     return common(S, region(0.0)), cut(S, region(GAP))
 def pieces(k, S):
     if k == 'C2': a, b = split(S, 0, 440.65, 2, [90, 145, 175, 285, 340], 11, 6.5); return [q for h in (a, b) for q in split(h, 1, 240.9, 2, [320, 400] if h is a else [480, 560], 14, 5.5, 1.5)]
-    if k in ('C6', 'C7'): lo, hi = S.box(); return split(S, 0, 440.0, 2, [(lo[1]+hi[1])/2+(8 if k == 'C6' else -8)], 12, 9)
+    if k in ('C6', 'C7'): lo, hi = S.box(); return split(S, 0, 400.0, 2, [(lo[1]+hi[1])/2+(8 if k == 'C6' else -8)], 12, 9)
+    if k == 'C14': return split(S, 0, -424.0, 2, [-15.0], 12, 9)
     if k == 'C8': return split(S, 1, 200.0, 0, [12.0], 9, 8)
     if k == 'C10': return split(S, 1, 212.0, 0, [30, 75, 120], 14, 9, 2.5)
 
@@ -100,7 +101,7 @@ Every part of the build as an STL file, %(n)d parts and %(p)d pieces, and the ca
 |---|---|
 | `0_print_this_first` | the fit gauge for the vise drive. Try it on the vise before you order anything else |
 | `1_vise_drive` to `4_trays_and_flip` | the parts, whole |
-| `5_long_parts_cut_to_fit_a_10_inch_printer` | the five parts longer than 10 in, cut in two or four with jigsaw tabs. Print these instead of the whole ones, and glue them |
+| `5_long_parts_cut_to_fit_a_10_inch_printer` | the six parts longer than 10 in, cut in two or four with jigsaw tabs. Print these instead of the whole ones, and glue them |
 | `6_dummies_of_bought_parts` | stand-ins for the motors, batteries and controllers, so a printed drive goes together without buying them |
 | `7_camera_box` | the camera box on top of the Haas's control, %(en)d pieces. A first draft: check the sizes of your control before you print it |
 | [`8_vise_drive_for_a_10_inch_printer`](8_vise_drive_for_a_10_inch_printer) | the vise drive drawn again for filament: no supports, inserts instead of threads, up to 6 ft-lb. This one is for trying it out with a motor in it |

@@ -1,17 +1,17 @@
 // The whole cell on the table of a VF-4SS, played back from a run of the real G-code on a simulated machine.
 // Geometry lives in cell.json, the run in run.json. mm: X right, Y back, Z up, table top = 0, middle of the table X = 0, front edge Y = 0.
 import { FIN } from './common.js';
-const IN = 25.4, VX = { 1: 179, 2: -179 }, VZ = 36.779, TX = 370.8, TY = 146.05, YM = 457.2, TIP = 318.2, PADUP = 14, FLIP = [0, 215, 60], WIN = 830, OUT = 800;
+const IN = 25.4, VX = { 1: 179, 2: -179 }, VZ = 36.779, TX = 370.8, TY = 146.05, YM = 457.2, TIP = 318.2, PADUP = 14, FLIP = [0, 215, 60], WIN = 830, OUT = 800, TXL = TX + 31.75, SL = 80; // the left tray sits 1.25 in further out and 3.15 in closer to the door
 
 // ---------------------------------------------------------------- what stands where: id, mesh, finish, half turn about Z, place
-const inst = []; const I = (id, mesh, fin, c = 1, t = [0, 0, 0]) => { inst.push({ id, mesh, fin, c, t }); return id; };
+const PIN2 = -1155 - (TXL - TX), inst = []; const I = (id, mesh, fin, c = 1, t = [0, 0, 0]) => { inst.push({ id, mesh, fin, c, t }); return id; };
 const vise = i => [['v_iron', 'iron'], ['v_ways', 'ways'], ['v_mov', 'iron'], ['v_jawF', 'alu'], ['v_jawM', 'alu'], ['v_pin', 'ss'], ['v_screw', 'ground']].map(([m, f]) => I(m + i, m, f, -1, [VX[i], 0, VZ]));
 const drive = i => [['d_alu', 'alu'], ['d_black', 'black'], ['d_port', 'acetal'], ['d_ss', 'ss'], ['d_cable', 'rubber']].map(([m, f]) => I(m + i, m, f, -1, [VX[i], 0, VZ]));
-const V1 = vise(1), V2 = vise(2), DR = [...drive(1), ...drive(2)], TR1 = [I('t_alu1', 't_alu', 'alu', 1, [TX, TY, 0]), I('t_rods1', 't_rods', 'steel', 1, [TX, TY, 0])], TR2 = [I('t_alu2', 't_alu', 'alu', -1, [-TX, YM - TY, 0]), I('t_rods2', 't_rods', 'steel', -1, [-TX, YM - TY, 0])];
-const ST = [I('r_alu1', 'r_alu', 'alu2'), I('r_black1', 'r_black', 'black'), I('r_pin1', 'r_pin', 'ss'), I('r_alu2', 'r_alu', 'alu2', -1, [0, YM, 0]), I('r_black2', 'r_black', 'black', -1, [0, YM, 0]), I('r_pin2', 'r_pin', 'ss', 1, [-1155, 0, 0])], WA = [I('wall1', 'wall', 'ss'), I('wall2', 'wall', 'ss', -1, [0, YM, 0])];
+const V1 = vise(1), V2 = vise(2), DR = [...drive(1), ...drive(2)], TR1 = [I('t_alu1', 't_alu', 'alu', 1, [TX, TY, 0]), I('t_rods1', 't_rods', 'steel', 1, [TX, TY, 0])], TR2 = [I('t_alu2', 't_alu', 'alu', -1, [-TXL, YM - SL - TY, 0]), I('t_rods2', 't_rods', 'steel', -1, [-TXL, YM - SL - TY, 0])];
+const ST = [I('r_alu1', 'r_alu', 'alu2'), I('r_black1', 'r_black', 'black'), I('r_pin1', 'r_pin', 'ss'), I('r_alu2', 'l_alu', 'alu2'), I('r_black2', 'l_black', 'black'), I('r_pin2', 'r_pin', 'ss', 1, [PIN2, -SL, 0])], WA = [I('wall1', 'wall', 'ss'), I('wall2', 'wall', 'ss', -1, [TX - TXL, YM - SL, 0])], TS = I('setter', 'setter', 'tool');
 const SH = [I('s_base', 's_base', 'alu'), I('s_black', 's_black', 'black'), I('s_steel', 's_steel', 'ground'), I('s_stop', 's_stop', 'rubber'), I('s_spring', 's_spring', 'steel'), I('s_shoe', 's_shoe', 'acetal')];
 const GR = [I('g_alu', 'g_alu', 'alu'), I('g_win', 'g_win', 'smoke'), I('g_steel', 'g_steel', 'tool'), I('j_aluA', 'j_alu', 'alu2'), I('j_steelA', 'j_steel', 'ground'), I('j_padA', 'j_pad', 'tool'), I('j_aluB', 'j_alu', 'alu2', -1), I('j_steelB', 'j_steel', 'ground', -1), I('j_padB', 'j_pad', 'tool', -1)], HO = I('g_hold', 'g_hold', 'tool'), FA = [I('f_hub', 'f_hub', 'fanblue'), I('f_blade', 'f_blade', 'white')], MI = [I('m_body', 'm_body', 'black'), I('m_tip', 'm_tip', 'tip')];
-const NO = I('nose', 'nose', 'iron'), TA = I('table', 'table', 'bed'), CH = [I('chips1', 'chips', 'chip2', -1, [VX[1], 273.6, 0]), I('chips2', 'chips', 'chip2', -1, [VX[2], 273.6, 0])], WD = [I('win1', 'window', 'iron', 1, [WIN, 228.6, 14]), I('win2', 'window', 'iron', -1, [-WIN, 228.6, 14])];
+const NO = I('nose', 'nose', 'iron'), TA = I('table', 'table', 'bed'), CH = [I('chips1', 'chips', 'chip2', -1, [VX[1], 273.6, 0]), I('chips2', 'chips', 'chip2', -1, [VX[2], 273.6, 0])], WD = [I('win1', 'window', 'iron', 1, [WIN, 228.6, 14]), I('win2', 'window', 'iron', -1, [-WIN, 228.6 - SL, 14])];
 const CAPS = Array.from({ length: 8 }, (_, i) => I('cap' + i, 'cap', 'print')), PARTS = Array.from({ length: 24 }, (_, i) => I('part' + i, 'blank', 'stock'));
 export { inst };
 
@@ -22,7 +22,7 @@ export const ITEMS = [
   { g: 'On the table', n: 'Vise drives', ids: DR, q: 2, spec: 'Battery, radio, clamp sensor', shop: 'See the Vise drive view.', buy: 'about $530 each', ex: none },
   { g: 'On the table', n: 'Trays', ids: [...TR1, ...TR2], q: 2, spec: '6061 pan, 22 steel rods', shop: '14.1 in front to back, 11.6 in across, plus 1.6 in of handle. Twelve blanks of 4 x 6 x 1.5 in, three high.', ex: none },
   { g: 'On the table', n: 'Stack caps', ids: CAPS, q: 8, spec: '3D printed, or cut from 6061', shop: 'The top is the size of a blank, so the gripper can hold it like a part.', ex: none },
-  { g: 'On the table', n: 'Tray stations', ids: ST, q: 2, spec: 'Two runners, an end stop, a latch pin', shop: 'They bolt to the first and last T-slots. The tray slides in from the side window against the stop.', ex: none },
+  { g: 'On the table', n: 'Tray stations', ids: ST, q: 2, spec: 'Two runners, an end stop, a latch pin', shop: 'The right one bolts to the first and last T-slots. The left one sits one slot closer to the door, so its front runner hangs 1.6 in over the edge of the table. The trays slide in from the side windows against their stops.', ex: none },
   { g: 'On the table', n: 'Splash walls', ids: WA, q: 2, spec: '2 mm sheet, 6 in high', shop: 'Between the vises and the trays.', ex: none },
   { g: 'On the table', n: 'Flip shoe', ids: SH, q: 1, spec: 'Acetal shoe on a 10 mm shaft', shop: 'Swings half a turn with the part. A light spring brings it back.', ex: none },
   { g: 'On the table', n: 'Blanks and parts', ids: PARTS, q: 12, spec: '4 x 6 x 1.5 in, my assumption', shop: 'Tell me your size and I’ll redraw the trays and caps for it.', ex: none },
@@ -33,6 +33,7 @@ export const ITEMS = [
   { g: 'In the spindle', n: 'Face mill', ids: MI, q: 1, spec: 'An example. Your cutting goes here', ex: none },
   { g: 'Machine', n: 'Spindle', ids: [NO], q: 1, spec: 'Shown moving over a table that stands still', ex: none },
   { g: 'Machine', n: 'Table', ids: [TA], q: 1, spec: 'VF-4SS, 52 x 18 in', ex: none },
+  { g: 'Machine', n: 'Tool setter', ids: [TS], q: 1, spec: 'An example, 2.5 in across and 5 in tall', shop: 'The left tray leaves the back left corner of the table free for it.', ex: none },
   { g: 'Machine', n: 'Side windows', ids: WD, q: 2, spec: 'Where the trays go in and out', ex: none },
 ];
 
@@ -74,7 +75,7 @@ export function pose(run, byId, meshes, t, now, on) {
   if (tool === 21) { let on_ = 0, at = 0; for (const [a, rpm] of run.spin) { if (a > t) break; on_ = rpm > 0; at = a; } const k = on_ ? ease(0, 90, t - at) : at ? 1 - ease(0, 70, t - at) : 0; spin('f_hub', on_ ? now * .02 : 0); spin('f_blade', on_ ? now * .02 : 0, .25 + .75 * k); }
   if (tool === 99) { const a = now * .03; spin('m_body', a); spin('m_tip', a); }
   for (const i of [1, 2]) { const o = run.open(i, t) * 6.35; for (const m of ['v_mov', 'v_jawM']) T(m + i, VX[i], -o, VZ); T('v_pin' + i, VX[i], -o + Math.min(1.2, o), VZ); }
-  const sl = { 1: run.slide(1, t), [-1]: run.slide(-1, t) }, lift = side => Math.min(60, Math.abs(sl[side]) * 3); for (const m of ['t_alu', 't_rods']) { T(m + 1, TX + sl[1], TY, 0); T(m + 2, -TX + sl[-1], YM - TY, 0); } T('r_pin1', 0, 0, lift(1)); T('r_pin2', -1155, 0, lift(-1)); show(['win1'], run.near(1, t)); show(['win2'], run.near(-1, t));
+  const sl = { 1: run.slide(1, t), [-1]: run.slide(-1, t) }, lift = side => Math.min(60, Math.abs(sl[side]) * 3); for (const m of ['t_alu', 't_rods']) { T(m + 1, TX + sl[1], TY, 0); T(m + 2, -TXL + sl[-1], YM - SL - TY, 0); } T('r_pin1', 0, 0, lift(1)); T('r_pin2', PIN2, -SL, lift(-1)); show(['win1'], run.near(1, t)); show(['win2'], run.near(-1, t));
   // the flip shoe turns with the part and springs back
   let sa = 0; for (const [a, b, c] of run.flip) { if (t < a) break; sa = t < b ? s.a - run.stateA(a) : t < c + 15 ? Math.PI : Math.PI * (1 - ease(c + 15, c + 85, t)); } { const C = Math.cos(sa), S = Math.sin(sa); byId.s_shoe.mtx.set([1, 0, 0, 0, 0, C, S, 0, 0, -S, C, 0, ...FLIP, 1]); }
   // caps and parts
@@ -91,7 +92,7 @@ export function pose(run, byId, meshes, t, now, on) {
 Run.prototype.stateA = function (t) { const i = this.i, a = this.state(t).a; this.i = i; return a; };
 
 export const D = {
-  file: 'cell.json', bytes: 854652, run: 'run.json', size: 'Two vises, two trays, one gripper', front: 'table', tabs: ['run', 'parts', 'checks'],
+  file: 'cell.json', bytes: 896395, run: 'run.json', size: 'Two vises, two trays, one gripper', front: 'table', tabs: ['run', 'parts', 'checks'],
   shell: [], home: { az: -1.22, el: .62 }, open: { az: -1.22, el: .62 }, homeTall: { az: -1.16, el: .74 }, openTall: { az: -1.16, el: .74 },
   views: { top: [-Math.PI / 2, Math.PI / 2], front: [-Math.PI / 2, 0.02], side: [0, 0.02], under: [-Math.PI / 2, -Math.PI / 2] },
   fitPts: [[-660, -115, -40], [660, -115, -40], [-660, 457, 0], [660, 457, 0], [-560, 60, 190], [560, 60, 190], [-560, 400, 190], [560, 400, 190], [0, 228, 330]], viseFit: [],

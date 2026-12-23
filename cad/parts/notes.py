@@ -110,16 +110,21 @@ dict(k='C4', n='Tray rod', g=TRAY, q=44, mat='8 mm cold drawn steel rod', up='+X
   ('cut', 'M4 thread in one end, a long lead on the other. All 44 take 16-1/2 ft of rod.', any_(hole(3.3), lambda q: q.k == 'cone'), 'L')]),
 dict(k='C5', n='Tray handle', g=TRAY, q=2, mat=AL, up='+Z', right='+Y', stock=('bar', .5, 1.75, 7.5), keep='1/2 in thickness', cuts='TK', how='Mill', notes=[
   ('save', 'The two inside corners are drawn square. Leave your cutter’s radius.', lambda q: q.k == 'plane' and abs(q.n[2]) < .1 and near(q.lo[0], 613.4, .2) and near(q.hi[0], 613.4, .2), 'K')]),
-dict(k='C6', n='Front runner', g=TRAY, q=2, mat=AL, up='+Z', right='+X', stock=('bar', 1.25, 1.75, 14.5), cuts='TL', how='Mill', notes=[
+dict(k='C6', n='Front runner', g=TRAY, q=2, mat=AL, up='+Z', right='+X', stock=('bar', 1.25, 1.75, 13.25), cuts='TL', how='Mill', notes=[
+  ('fit', 'Two alike: the front one of the right tray, and turned round the back one of the left tray.', hole(10.3), 'T'),
   ('save', 'Make it 1.000 x 1.500 in and it’s standard bar with only the step to mill. It’s drawn 1.024 x 1.598.', any_(flat(2, 26), flat(2, 14)), 'T')]),
-dict(k='C7', n='Back runner', g=TRAY, q=2, mat=AL, up='+Z', right='+X', stock=('bar', 1.25, 1.75, 14.5), cuts='TL', how='Mill', notes=[
+dict(k='C7', n='Back runner', g=TRAY, q=1, mat=AL, up='+Z', right='+X', stock=('bar', 1.25, 1.75, 13.25), cuts='TL', how='Mill', notes=[
+  ('fit', 'Only for the right tray. The left tray has its own front runner, C14.', hole(10.3), 'T'),
   ('save', 'Same trim as the front runner.', any_(flat(2, 26), flat(2, 14)), 'T')]),
 dict(k='C8', n='End stop', g=TRAY, q=2, mat=AL, up='-X', right='+Y', stock=('bar', .375, 1, 13.25), keep='3/8 in thickness', cuts='T', how='Saw, drill, tap', notes=[
   ('save', 'Leave the 3/8 in thickness as the bar comes. It’s drawn 0.354.', any_(flat(0, 284.8), flat(0, 293.8)), 'T')]),
 dict(k='C9', n='Latch pin', g=TRAY, q=2, mat='12L14 steel', up='+X', right='+Z', stock=('round', .75, 2.25), cuts='F', how='Lathe', notes=[
   ('fit', 'The end is 9.96 mm, so it drops into the 10.06 mm holes.', cyl(4.98, hole=False), 'F')]),
-dict(k='C10', n='Splash wall', g=TRAY, q=2, mat='304 stainless sheet', up='+X', right='+Y', stock=('sheet', '14 gauge', .0781, 6, 17.25), keep='thickness', cuts='T', how='Shear and drill', notes=[
+dict(k='C10', n='Splash wall', g=TRAY, q=2, mat='304 stainless sheet', up='+X', right='+Y', stock=('sheet', '14 gauge', .0781, 6, 14.25), keep='thickness', cuts='T', how='Shear and drill', notes=[
   ('fit', 'Three 5.5 mm holes for M5 screws.', hole(5.5), 'T')]),
+dict(k='C14', n='Left front runner', g=TRAY, q=1, mat=AL, up='+Z', right='+X', stock=('bar', 1.25, 5, 13.25), cuts='TR', how='Mill', notes=[
+  ('fit', 'The rail hangs over the front edge of the table, because the left tray sits 3.15 in closer to the door. The three feet bolt to the first T-slot.', hole(10.3), 'T'),
+  ('save', '{chips}% of the bar turns into chips. Easier in two pieces: a 5/8 in plate, with a 3/8 x 1 in strip screwed to its front edge for the rail.', any_(flat(2, 26), flat(2, 14)), 'T')]),
 dict(k='C11', n='Flip base', g=FLIP, q=1, mat=AL, up='+Z', right='+X', stock=('bar', 3, 4, 4.875), cuts='TR', how='Mill', notes=[
   ('cut', 'The uprights are 0.394 in thick and 2.3 in tall, and {chips}% of the block turns into chips.', lambda q: q.k == 'plane' and abs(q.n[0]) > .9 and q.lo[2] > 11 and q.hi[2] > 40, 'R'),
   ('save', 'Easier in three pieces: a 1/2 in plate with two uprights screwed on from below.', flat(2, 12), 'T'),

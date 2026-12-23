@@ -14,6 +14,10 @@ CAP = dict(h=1.5*IN, wall=3.0, gap=2.7, skirt=14.0)
 XI = TX-BX/2-26.1                                               # inner ends of the runners. the end stop is bolted to them and the tray is pushed against it
 WALL_X, WALL_H = XI-11.2, 150.0
 PINX, PINY = 577.5, 62.0                                        # latch pin. the tray and the runners have this hole at the front and at the back
+SL, OL = 80.0, 31.75                                            # the left station stands one T-slot nearer the door than the right one and 1.25 in further out : the back left corner stays free for a tool setter, and the station clears the battery end of the left drive
+TXL, TYL = TX+OL, TY0-SL                                        # first stack of the left tray, front row
+SETTER = (-610.0, 388.6, 31.25, 127.0)                          # such a tool setter in the middle of the last T-slot : x, y, radius, height. An example, 2.5 in across and 5 in tall
+RX = 657.0-OL                                                   # outer ends of the runners. the left ones end 657 from the middle, 3 short of the end of the table
 X, Y, Z = (1.0,0,0), (0,1.0,0), (0,0,1.0)
 _K = _ns('vise.py', 'wires_b.py'); bx, bxy, bxx, tube_ = _K['bx'], _K['bxy'], _K['bxx'], _K['tube_']
 def rods():
@@ -60,10 +64,14 @@ def flip_spring():
     """1 mm wire, 8 turns round the end of the shaft : one leg in the upright, one through the shaft. drawn only, not a solid for STEP"""
     x0, y0, z0 = FLIP; m = 8*20; h = [(39.2+8.0*k/m, y0+6.2*math.sin(TAU*k/20+math.pi), z0+6.2*math.cos(TAU*k/20+math.pi)) for k in range(m+1)]; return tube_(np.array([(34.0,y0,z0-18), (38.6,y0,z0-18), (39.1,y0,z0-12)]+h+[(48.0,y0,z0-5.0), (48.0,y0,z0+6.5)]), 1.0, 7)
 mZ = (0,0,-1.0)
-RB = (XI+30, 480.0, 630.0)                                      # bolts of the runners
+RB = (XI+30, 460.0, 598.25)                                     # bolts of the runners
+def left(s):
+    """a thing of the right station, turned half round and moved to where the left station stands"""
+    q = np.array([-1.0,-1.0,1.0]); t = np.array([-OL,457.2-SL,0]); return Sol(s.V*q+t, s.T, s.F, [(Surf(u.k, Frame(u.f.o*q+t, u.f.z*q, u.f.x*q), u.R, u.r, u.a), k) for u, k in s.S])
 def frame(side):
-    """fixed part of one tray station : two runners on the outer T-slots and an end stop between them. side +1 = right"""
-    o = {}; xo = 657.0; a, b = (XI, xo) if side > 0 else (-xo, -XI)
+    """fixed part of one tray station : two runners on the T-slots and an end stop between them. side +1 = right, on the first and the last slot. -1 = left, on the first and the fourth"""
+    if side < 0: return frame_left()
+    o = {}; a, b = XI, RX
     for k, y in enumerate((68.6, 388.6)):
         L = [(40.0,0),(80.6,0),(80.6,14),(49.0,14),(49.0,26),(40.0,26)]; L = L if k == 0 else [(457.2-u, v) for u, v in L][::-1]; r = slab((a,0,0), X, Y, poly(L), b-a)
         r = cut(r, [cyl((side*x, y, -1), Z, 5.15, 20) for x in RB], [cyl((side*x, y, 4.2), Z, 7.95, 12) for x in RB]); r = cut(r, cyl((a-1 if side > 0 else b-16, 71.3 if k == 0 else 385.9, 7), X, 2.5, 17))
@@ -73,6 +81,22 @@ def frame(side):
     e0, e1 = sorted((side*(XI-9.1), side*(XI-.1))); e = bx(e0, e1, 62, 395, 0, 24); e = cut(e, [cyl((e0-1,y,7), X, 3.3, 12) for y in (71.3, 385.9)]); e = cut(e, [cyl((e0-1 if side > 0 else e0+2.6,y,7), X, 5.5, 7.4) for y in (71.3, 385.9)]); e = cut(e, [cyl((e0-1,y,16), X, 2.1, 12) for y in (100, 228.6, 357)]); o['endstop'] = e
     for j, y in enumerate((71.3, 385.9)): o['ebolt%d' % j] = screw('cap', (side*(XI-2.7), y, 7), (side,0,0), 6, 16, 10, 6, 5, 3)
     o['pin'] = turn((side*PINX, PINY, .5), Z, [(0,0),(4.4,0),(4.98,.8),(4.98,17),(6.5,17),(6.5,22),(5,23.5),(5,40),(9,43),(9,50),(8,51.5),(0,51.5)]); return o
+FEET = ((-RX-OL, -RB[2]-OL+20), (-RB[1]-OL-20, -RB[1]-OL+20), (-RB[0]-OL-20.35, -XI-OL))     # the three feet of the left front runner, from x to x
+def left_front():
+    """front runner of the left station, where it stands. the tray runs 1.6 in in front of the table there, so the rail hangs over the edge and three feet reach back to the first T-slot"""
+    a, b = -RX-OL, -XI-OL; r = slab((a,0,0), X, Y, poly([(-40.0,0),(80.6,0),(80.6,14),(-31.0,14),(-31.0,26),(-40.0,26)]), b-a)
+    r = cut(r, [bxy_(p[1], q[0], .6, 120, -1, 20, 8) for p, q in zip(FEET, FEET[1:])]); r = cut(r, [cyl((-x-OL, 68.6, -1), Z, 5.15, 20) for x in RB], [cyl((-x-OL, 68.6, 4.2), Z, 7.95, 12) for x in RB])
+    return cut(r, cyl((b-16, 457.2-SL-385.9, 7), X, 2.5, 17), cyl((-PINX-OL, PINY-SL, -1), Z, 5.03, 20))
+def frame_left():
+    """the left station, where it stands. its back runner is a second front runner of the right side, its end stop and pin are the same parts too"""
+    f = frame(1); o = {'run0': left(f['run0']), 'run1': left_front(), 'endstop': left(f['endstop']), 'pin': f['pin'].moved((-2*PINX-OL, -SL, 0))}
+    for k in f:
+        if k[:6] == 'rbolt0' or k[:5] == 'ebolt': o[k] = left(f[k])
+    for j, x in enumerate(RB): o['rbolt1%d' % j] = screw('cap', (-x-OL, 68.6, 4.2), mZ, 9.5, 20, 14.3, 9.5, 7.9, 4.5)
+    return o
+def setter():
+    """a table tool setter in the back left corner. stands for the user's own, only for checking the room"""
+    x, y, r, h = SETTER; return turn((x,y,0), Z, [(0,0),(r,0),(r,h-34.5),(4,h-34.5),(4,h-8),(6.35,h-8),(6.35,h),(0,h)])
 BARS = [(c*PX, r*PY+q*55) for c in (0,1) for r in (0,1) for q in (1,-1)]
 TXA, TXB = -BX/2-26, PX+BX/2+26                                 # tray edges, measured from the first stack
 def tray():
@@ -84,7 +108,8 @@ def tray():
     h = slab((0,0,z+2), Z, X, poly([(x1+.1,135-TY0),(x1+40,135-TY0),(x1+40,322-TY0),(x1+.1,322-TY0),(x1+.1,308-TY0),(x1+26,308-TY0),(x1+26,149-TY0),(x1+.1,149-TY0)]), 12, (), 1, 1); o['handle'] = cut(h, [cyl((x1-.5,y,z+8), X, 2.1, 13) for y in HY]); return o
 def rod(): return cut(turn((0,0,17), Z, [(0,0),(4,0),(4,ROD_H-17-2.5),(2,ROD_H-17),(0,ROD_H-17)]), cyl((0,0,16), Z, 1.65, 12))
 def wall(side):
-    x = side*WALL_X; a, b = sorted((x, x+side*2)); w = bx(a, b, 12, 445, 0, WALL_H); return cut(w, [cyl((a-1,y,16), X, 2.75, 5) for y in (100, 228.6, 357)])
+    """2 mm sheet between a vise and its tray, as long as the tray is deep. the left one ends just short of the plug in the end of the drive"""
+    w = cut(bx(WALL_X, WALL_X+2, 48.6, 408.6, 0, WALL_H), [cyl((WALL_X-1,y,16), X, 2.75, 5) for y in (100, 228.6, 357)]); return w if side > 0 else left(w)
 def nose():
     """front end of the spindle. origin = gauge line"""
     return turn((0,0,0), Z, [(35.5,-4),(58,-4),(64,2),(64,34),(82,34),(82,78),(24,78),(22.5,2.5),(35.5,2.5)])

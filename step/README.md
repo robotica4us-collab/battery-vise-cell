@@ -1,6 +1,6 @@
 # STEP files
 
-The 34 parts to make, one file each in the `machined` folders, and an assembly for each group. Material, smallest stock and finished size of every part are in [PARTS_AND_STOCK.txt](PARTS_AND_STOCK.txt), and with notes for machining in [docs/parts-and-stock.md](../docs/parts-and-stock.md).
+The 35 parts to make, one file each in the `machined` folders, and an assembly for each group. Material, smallest stock and finished size of every part are in [PARTS_AND_STOCK.txt](PARTS_AND_STOCK.txt), and with notes for machining in [docs/parts-and-stock.md](../docs/parts-and-stock.md).
 
 Drawn in millimeters. Threads are drawn at the tap drill. Sizes below are in inches unless they say mm. Wires, springs, the cable and the gears are left out of the assemblies. Nothing has been cut yet.
 
@@ -48,14 +48,15 @@ One set.
 
 ## trays_and_flip
 
-The right tray and the flip station are in the assembly. The left tray is the same parts turned half round.
+The right tray and the flip station are in the assembly. The left tray is the same parts turned half round, except for its front runner, C14. That one is drawn where it stands: the left station sits 3.15 in closer to the door and 1.25 in further out than the right one, so a tool setter keeps the back left corner.
 
 | Part | Notes |
 |---|---|
 | C1 | Stack cap, make 8, or 4 if only the blanks get caps. 3D print it in ABS, ASA or PETG. The web in the middle takes the gripper's squeeze. |
 | C2, C3, C4 | Tray pan, the bars the blanks sit on (make 16), the rods round them (make 44). M4 flat screws from below hold the bars and rods. |
 | C5, C9 | Handle, and the pin that locks the tray. |
-| C6, C7, C8 | Front runner, back runner, end stop. Make 2 of each. |
+| C6, C7, C8 | Front runner, make 2: the second one is the back runner of the left tray. Back runner, make 1. End stop, make 2. |
+| C14 | Left front runner, make 1. Its rail hangs over the front edge of the table, and three feet reach back to the first T-slot. |
 | C10 | Splash wall, 2 mm sheet, make 2. |
 | C11, C12, C13 | Flip base, the shoe the part turns in, its shaft. The shoe is pinned to the shaft and a light torsion spring turns it back. |
 

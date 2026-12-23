@@ -41,6 +41,6 @@ def thin(V, T, n=4000, top=5, seed=2):
         if len(out) >= top: break
     return out
 if __name__ == '__main__':
-    RR = dict(B1=1.4, B2=2, B3=2, B4=4, B5=4, B6=4, S1=2.3, S2=.6, S3=3, S4=4, G1=2, G2=2, G3=4, G4=4, G5=2, G6=4, G7=.6, G8=4, C1=1.5, C2=2, C3=4, C5=4, C6=5, C7=5, C8=5, C11=6.35, C12=1.5, C13=2, C4=2, C9=1, C10=4, G9=3, G10=3, G11=2, G12=4)
+    RR = dict(B1=1.4, B2=2, B3=2, B4=4, B5=4, B6=4, S1=2.3, S2=.6, S3=3, S4=4, G1=2, G2=2, G3=4, G4=4, G5=2, G6=4, G7=.6, G8=4, C1=1.5, C2=2, C3=4, C5=4, C6=5, C7=5, C14=6.35, C8=5, C11=6.35, C12=1.5, C13=2, C4=2, C9=1, C10=4, G9=3, G10=3, G11=2, G12=4)
     for k in sys.argv[1:] or ORDER:
         full, best, A, S = ways(k, RR[k]); _, V, N, T = load(k); w = thin(V, T); print('%-4s R%-4g left %.1f  holes hidden %s  fewest sides %d : %s' % (k, RR[k], full[0], full[1] or '-', best[0][0], ' | '.join('+'.join(b[1]).replace('++', '+').replace('+-', ' -') for b in best[:6])), '  walls', ', '.join('%.2f @(%.0f %.0f %.0f)' % (q[0], *q[1]) for q in w[:4]))

@@ -20,9 +20,10 @@ def scene():
     for i in (1, 2):
         f = np.array([-1.0,-1.0,1.0]); t = np.array([XV[i], 0, ZT])
         for k in ('vbase','vways','vsup','vfix','vjawF','body','cover','port','button','vent','sgl','scab','clampL','clampR','heightL','heightR'): o.append(('vise %d %s' % (i, k), P[k].V*f+t, P[k].T))
-    F = flip_parts(); o += [('flip '+k, *tri(v)) for k, v in F.items()]; fr = frame(1); tr = tray(); rd = rod(); R = rods(); f = np.array([-1.0,-1.0,1.0]); t = np.array([0, 457.2, 0])
-    right = [('right '+k, *tri(v)) for k, v in fr.items()]+[('right tray '+k, v.V+np.array([TX, TY0, 0]), v.T) for k, v in tr.items()]+[('right rod', rd.V+np.array([TX+x, TY0+y, 0]), rd.T) for x, y in R]+[('right wall', *tri(wall(1)))]
-    return o+right+[(n.replace('right', 'left'), V*f+t, T) for n, V, T in right]
+    F = flip_parts(); o += [('flip '+k, *tri(v)) for k, v in F.items()]; tr = tray(); rd = rod()
+    for nm, side, put in (('right ', 1, lambda s: s), ('left ', -1, left)):
+        o += [(nm+k, *tri(v)) for k, v in frame(side).items()]+[(nm+'tray '+k, *tri(put(v.moved((TX, TY0, 0))))) for k, v in tr.items()]+[(nm+'rod', *tri(put(rd.moved((TX+x, TY0+y, 0))))) for x, y in rods()]+[(nm+'wall', *tri(wall(side)))]
+    return o+[('tool setter', *tri(setter()))]
 H_, LO = 2.0, np.array([-672.0, -130.0, -8.0]); NN = np.array([672, 300, 176])
 def field():
     import os

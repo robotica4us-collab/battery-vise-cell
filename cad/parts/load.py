@@ -1,4 +1,4 @@
-"""the 34 made parts, read back from the STEP files in ../../step"""
+"""the 35 made parts, read back from the STEP files in ../../step"""
 import sys, os, glob, math, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, os.path.dirname(HERE))
 import brep_setup
@@ -6,7 +6,7 @@ from solidkit import *
 import brep as _br
 ROOT = REPO+'/step/'
 FILES = {os.path.basename(p).split('_')[0]: p for p in glob.glob(ROOT+'*/machined/*.step')}
-ORDER = ['B%d' % i for i in (1,2,3,6,7)]+['S%d' % i for i in range(1,5)]+['G%d' % i for i in range(1,13)]+['C%d' % i for i in range(1,14)]
+ORDER = ['B%d' % i for i in (1,2,3,6,7)]+['S%d' % i for i in range(1,5)]+['G%d' % i for i in range(1,13)]+['C%d' % i for i in (*range(1,11),14,11,12,13)]     # in the order of the parts page
 CAMERA = ['E%d' % i for i in range(1, 13)]                    # the camera box. Not in the parts list of the cell
 def load(k):
     m = _br.StepModel(FILES[k]); nm, col, sols = m.parts()[0]; assert len(m.parts()) == 1 and len(sols) == 1; S = m.solid(sols[0]); V, N, T = _br.mesh_solid(S); assert _br.check_watertight(V, T) == 0, k; return S, V, N, T

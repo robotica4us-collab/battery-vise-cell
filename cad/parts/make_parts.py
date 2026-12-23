@@ -1,4 +1,4 @@
-"""Everything that is said about the 34 made parts, from notes.py and the STEP files :
+"""Everything that is said about the 35 made parts, from notes.py and the STEP files :
   ../../web/made.json, made.js and the list in ../../web/index.html   the parts page
   ../../docs/parts-and-stock.md and ../../step/PARTS_AND_STOCK.txt     material, smallest stock, finished size
 Run it after make_step.py.   python3 make_parts.py"""
@@ -11,7 +11,7 @@ from check import recs
 import meshfile as X_
 DIR = {'+X': (1,0,0), '-X': (-1,0,0), '+Y': (0,1,0), '-Y': (0,-1,0), '+Z': (0,0,1), '-Z': (0,0,-1)}
 # what a drawn diameter means, part by part. T = thread, drawn at the tap drill. everything else is a plain hole
-TAP = dict(B1={3.3: 'M4', 5.0: 'M6', 10.5: 'M12 x 1.5', 14.68: '3/8 NPT', 6.8: 'M8', 2.05: 'M2.5'}, B6={3.3: 'M4'}, S1={2.5: 'M3'}, G1={2.5: 'M3', 2.1: 'M2.5', 4.2: 'M5', 7.5: 'M8 x 0.5'}, G5={4.2: 'M5'}, G6={3.3: 'M4'}, G7={3.3: 'M4'}, G8={2.5: 'M3', 6.2: 'Tr8 x 2'}, C3={3.3: 'M4'}, C4={3.3: 'M4'}, C5={4.2: 'M5'}, C6={5.0: 'M6'}, C7={5.0: 'M6'}, C8={4.2: 'M5'}, C11={4.2: 'M5'})
+TAP = dict(B1={3.3: 'M4', 5.0: 'M6', 10.5: 'M12 x 1.5', 14.68: '3/8 NPT', 6.8: 'M8', 2.05: 'M2.5'}, B6={3.3: 'M4'}, S1={2.5: 'M3'}, G1={2.5: 'M3', 2.1: 'M2.5', 4.2: 'M5', 7.5: 'M8 x 0.5'}, G5={4.2: 'M5'}, G6={3.3: 'M4'}, G7={3.3: 'M4'}, G8={2.5: 'M3', 6.2: 'Tr8 x 2'}, C3={3.3: 'M4'}, C4={3.3: 'M4'}, C5={4.2: 'M5'}, C6={5.0: 'M6'}, C7={5.0: 'M6'}, C14={5.0: 'M6'}, C8={4.2: 'M5'}, C11={4.2: 'M5'})
 NAME = {'T': 'top', 'B': 'bottom', 'F': 'front', 'K': 'back', 'L': 'left', 'R': 'right'}
 fr = lambda x: ('%.3f' % x).rstrip('0').rstrip('.')
 def frac(x):
@@ -125,5 +125,5 @@ if __name__ == '__main__':
         print('%-3s %-22s %s  %s' % (k, d['n'], stock_text(d), ' x '.join('%.2f' % (x/25.4) for x in size)))
         for h in hl: print('       %2d x %s  [%s]' % (h['q'], h['t'], NAME[h['v']]))
     o.write(REPO+'/web/made.json')
-    with open(REPO+'/web/made.js', 'w') as f: f.write('// The 34 made parts: what each is, its material and stock, what to look at and its holes. The solids are in made.json, lying the way they are drawn here.\n// Written by cad/parts/make_parts.py. k: cut = takes care, fit = has to fit, save = could be easier. v: the side to look from. f: numbers of the faces to light up.\nexport const MADE = [\n'+',\n'.join('  '+json.dumps(x, ensure_ascii=False) for x in info)+'\n];\n')
+    with open(REPO+'/web/made.js', 'w') as f: f.write('// The 35 made parts: what each is, its material and stock, what to look at and its holes. The solids are in made.json, lying the way they are drawn here.\n// Written by cad/parts/make_parts.py. k: cut = takes care, fit = has to fit, save = could be easier. v: the side to look from. f: numbers of the faces to light up.\nexport const MADE = [\n'+',\n'.join('  '+json.dumps(x, ensure_ascii=False) for x in info)+'\n];\n')
     page(info); lists(info)

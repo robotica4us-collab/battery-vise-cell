@@ -1,6 +1,6 @@
 # Parts to make
 
-34 parts, 119 pieces. Smallest stock that cleans up, the next standard size up from the finished part. Add what your jaws need.
+35 parts, 119 pieces. Smallest stock that cleans up, the next standard size up from the finished part. Add what your jaws need.
 
 Sizes are in inches. The drawings are in millimeters, in [`step`](../step).
 
@@ -57,11 +57,12 @@ One tray for rough stock and one for finished parts.
 | C3 | Blank bar | 16 | 6061-T6 aluminum | 5/8 x 3/4 x 3-3/4 in | 3.622 x 0.551 x 0.748 in | Saw, drill, tap, from the top, bottom |
 | C4 | Tray rod | 44 | 8 mm cold drawn steel rod | 8 mm round x 4-1/2 in | 0.315 in round x 4.291 in | Lathe |
 | C5 | Tray handle | 2 | 6061-T6 aluminum | 1/2 x 1-3/4 x 7-1/2 in | 7.362 x 1.571 x 0.472 in | Mill, from the top, back |
-| C6 | Front runner | 2 | 6061-T6 aluminum | 1-1/4 x 1-3/4 x 14-1/2 in | 14.295 x 1.598 x 1.024 in | Mill, from the top, left |
-| C7 | Back runner | 2 | 6061-T6 aluminum | 1-1/4 x 1-3/4 x 14-1/2 in | 14.295 x 1.598 x 1.024 in | Mill, from the top, left |
+| C6 | Front runner | 2 | 6061-T6 aluminum | 1-1/4 x 1-3/4 x 13-1/4 in | 13.045 x 1.598 x 1.024 in | Mill, from the top, left |
+| C7 | Back runner | 1 | 6061-T6 aluminum | 1-1/4 x 1-3/4 x 13-1/4 in | 13.045 x 1.598 x 1.024 in | Mill, from the top, left |
 | C8 | End stop | 2 | 6061-T6 aluminum | 3/8 x 1 x 13-1/4 in | 13.110 x 0.945 x 0.354 in | Saw, drill, tap, from the top |
 | C9 | Latch pin | 2 | 12L14 steel | 3/4 in round x 2-1/4 in | 0.709 in round x 2.028 in | Lathe, from the front |
-| C10 | Splash wall | 2 | 304 stainless sheet | 14 gauge sheet, 6 x 17-1/4 in | 17.047 x 5.906 x 0.079 in | Shear and drill, from the top |
+| C10 | Splash wall | 2 | 304 stainless sheet | 14 gauge sheet, 6 x 14-1/4 in | 14.173 x 5.906 x 0.079 in | Shear and drill, from the top |
+| C14 | Left front runner | 1 | 6061-T6 aluminum | 1-1/4 x 5 x 13-1/4 in | 13.045 x 4.748 x 1.024 in | Mill, from the top, right |
 
 ## Flip station
 
@@ -225,10 +226,12 @@ The same notes light up the faces they talk about on the [web page](../web).
 
 **C6 Front runner**
 
+- Has to fit: Two alike: the front one of the right tray, and turned round the back one of the left tray.
 - Could be easier: Make it 1.000 x 1.500 in and it’s standard bar with only the step to mill. It’s drawn 1.024 x 1.598.
 
 **C7 Back runner**
 
+- Has to fit: Only for the right tray. The left tray has its own front runner, C14.
 - Could be easier: Same trim as the front runner.
 
 **C8 End stop**
@@ -242,6 +245,11 @@ The same notes light up the faces they talk about on the [web page](../web).
 **C10 Splash wall**
 
 - Has to fit: Three 5.5 mm holes for M5 screws.
+
+**C14 Left front runner**
+
+- Has to fit: The rail hangs over the front edge of the table, because the left tray sits 3.15 in closer to the door. The three feet bolt to the first T-slot.
+- Could be easier: 73% of the bar turns into chips. Easier in two pieces: a 5/8 in plate, with a 3/8 x 1 in strip screwed to its front edge for the rail.
 
 **C11 Flip base**
 

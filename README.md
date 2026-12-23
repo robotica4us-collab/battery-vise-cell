@@ -6,7 +6,7 @@ Two Kurt DX6 vises that clamp themselves on battery power, a radio gripper that 
 
 **Status: designed and simulated, not built.** No part has been cut, nothing has been wired, and none of the code has run on a real board or a real machine. If you build some of it, please open an issue and say what was wrong.
 
-[Look around in 3D](https://claude.ai/artifact/PVu9YRQqBryYun8jJcrXEu): play back a run, open up the drive and the gripper, turn and section all 34 machined parts.
+[Look around in 3D](https://claude.ai/artifact/PVu9YRQqBryYun8jJcrXEu): play back a run, open up the drive and the gripper, turn and section all 35 machined parts.
 
 ## How it works
 
@@ -41,7 +41,7 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | Folder | What's in it |
 |---|---|
 | [`docs`](docs) | [Install manual](docs/manual.md), [build list](docs/build-list.md), [parts to make with material and stock](docs/parts-and-stock.md) |
-| [`step`](step) | STEP files of the 34 parts to make, the camera box, and an assembly for each group |
+| [`step`](step) | STEP files of the 35 parts to make, the camera box, and an assembly for each group |
 | [`print`](print) | STL files of every part for 3D printing, to check the fit before you cut metal, and a [vise drive made for a 10 in printer](print/8_vise_drive_for_a_10_inch_printer) to try it out |
 | [`gcode`](gcode) | The pick-and-place programs, with macros and without, for the relay box and for the camera box |
 | [`firmware`](firmware) | Programs for the vise drives, the gripper, the relay box and the camera box, with tests that run on a PC |

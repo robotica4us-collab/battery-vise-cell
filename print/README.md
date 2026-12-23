@@ -1,6 +1,6 @@
 # 3D print files
 
-Every part of the build as an STL file, 34 parts and 119 pieces, and the camera box. Millimeters. The number after the x in a file name is how many to print. They stand the way they print with the least support.
+Every part of the build as an STL file, 35 parts and 119 pieces, and the camera box. Millimeters. The number after the x in a file name is how many to print. They stand the way they print with the least support.
 
 **The parts in folders 1 to 5 are for checking fit and for showing.** They are the metal parts as plastic. Don't clamp, lift or cut with them. They break. Never put the printed shank in the spindle.
 
@@ -8,7 +8,7 @@ Every part of the build as an STL file, 34 parts and 119 pieces, and the camera 
 |---|---|
 | `0_print_this_first` | the fit gauge for the vise drive. Try it on the vise before you order anything else |
 | `1_vise_drive` to `4_trays_and_flip` | the parts, whole |
-| `5_long_parts_cut_to_fit_a_10_inch_printer` | the five parts longer than 10 in, cut in two or four with jigsaw tabs. Print these instead of the whole ones, and glue them |
+| `5_long_parts_cut_to_fit_a_10_inch_printer` | the six parts longer than 10 in, cut in two or four with jigsaw tabs. Print these instead of the whole ones, and glue them |
 | `6_dummies_of_bought_parts` | stand-ins for the motors, batteries and controllers, so a printed drive goes together without buying them |
 | `7_camera_box` | the camera box on top of the Haas's control, 13 pieces. A first draft: check the sizes of your control before you print it |
 | [`8_vise_drive_for_a_10_inch_printer`](8_vise_drive_for_a_10_inch_printer) | the vise drive drawn again for filament: no supports, inserts instead of threads, up to 6 ft-lb. This one is for trying it out with a motor in it |
@@ -47,14 +47,15 @@ Weight is PETG with three walls and 15% inside.
 | C3 | Blank bar | 16 | 3.6 x 0.75 x 0.55 | 12 | fit check only |
 | C4 | Tray rod | 44 | 4.3 x 0.31 x 0.31 | 4 | buy 8 mm steel rod |
 | C5 | Tray handle | 2 | 7.4 x 1.6 x 0.47 | 21 | fit check only |
-| C6 | Front runner (also cut in 2) | 2 | 14.3 x 1.6 x 1.0 | 108 | fit check only |
-| C7 | Back runner (also cut in 2) | 2 | 14.3 x 1.6 x 1.0 | 108 | fit check only |
+| C6 | Front runner (also cut in 2) | 2 | 13.0 x 1.6 x 1.0 | 98 | fit check only |
+| C7 | Back runner (also cut in 2) | 1 | 13.0 x 1.6 x 1.0 | 98 | fit check only |
 | C8 | End stop (also cut in 2) | 2 | 13.1 x 0.94 x 0.35 | 38 | fit check only |
 | C9 | Latch pin | 2 | 0.71 x 0.71 x 2.0 | 4 | fit check only |
-| C10 | Splash wall (also cut in 2) | 2 | 17.0 x 5.9 x 0.08 | 165 | buy 2 mm sheet |
+| C10 | Splash wall (also cut in 2) | 2 | 14.2 x 5.9 x 0.08 | 137 | buy 2 mm sheet |
 | C11 | Flip base | 1 | 4.7 x 3.9 x 2.8 | 74 | fit check only |
 | C12 | Flip shoe | 1 | 2.2 x 2.0 x 1.5 | 32 | fit check only |
 | C13 | Flip shaft | 1 | 3.5 x 0.39 x 0.39 | 4 | buy 10 mm steel rod |
+| C14 | Left front runner (also cut in 2) | 1 | 13.0 x 4.7 x 1.0 | 160 | fit check only |
 
 ## Dummies
 

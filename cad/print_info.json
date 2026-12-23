@@ -397,12 +397,12 @@
 "file": "4_trays_and_flip/C6_front_runner_x2.stl",
 "q": 2,
 "size": [
-363.1,
+331.4,
 40.6,
 26.0
 ],
-"vol": 237.318,
-"use": 85.227,
+"vol": 215.842,
+"use": 76.912,
 "sup": 0.0,
 "id": "C6"
 },
@@ -410,12 +410,12 @@
 "file": "5_long_parts_cut_to_fit_a_10_inch_printer/C6_front_runner_piece_1_of_2_x2.stl",
 "q": 2,
 "size": [
-155.1,
+115.1,
 40.6,
 26.0
 ],
-"vol": 97.986,
-"use": 34.206,
+"vol": 70.93,
+"use": 25.46,
 "sup": 0,
 "id": "C6",
 "piece": 1
@@ -424,53 +424,53 @@
 "file": "5_long_parts_cut_to_fit_a_10_inch_printer/C6_front_runner_piece_2_of_2_x2.stl",
 "q": 2,
 "size": [
-216.8,
+225.1,
 40.6,
 26.0
 ],
-"vol": 139.193,
-"use": 48.881,
+"vol": 144.773,
+"use": 50.694,
 "sup": 0,
 "id": "C6",
 "piece": 2
 },
 {
-"file": "4_trays_and_flip/C7_back_runner_x2.stl",
-"q": 2,
+"file": "4_trays_and_flip/C7_back_runner_x1.stl",
+"q": 1,
 "size": [
-363.1,
+331.4,
 40.6,
 26.0
 ],
-"vol": 237.318,
-"use": 85.222,
+"vol": 215.842,
+"use": 76.913,
 "sup": 0.0,
 "id": "C7"
 },
 {
-"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C7_back_runner_piece_1_of_2_x2.stl",
-"q": 2,
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C7_back_runner_piece_1_of_2_x1.stl",
+"q": 1,
 "size": [
-155.1,
+115.1,
 40.6,
 26.0
 ],
-"vol": 97.986,
-"use": 34.209,
+"vol": 70.93,
+"use": 25.462,
 "sup": 0,
 "id": "C7",
 "piece": 1
 },
 {
-"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C7_back_runner_piece_2_of_2_x2.stl",
-"q": 2,
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C7_back_runner_piece_2_of_2_x1.stl",
+"q": 1,
 "size": [
-216.8,
+225.1,
 40.6,
 26.0
 ],
-"vol": 139.193,
-"use": 48.885,
+"vol": 144.773,
+"use": 50.693,
 "sup": 0,
 "id": "C7",
 "piece": 2
@@ -533,12 +533,12 @@
 "file": "4_trays_and_flip/C10_splash_wall_x2.stl",
 "q": 2,
 "size": [
-433.0,
+360.0,
 150.0,
 2.0
 ],
-"vol": 129.758,
-"use": 129.758,
+"vol": 107.858,
+"use": 107.858,
 "sup": 0.0,
 "id": "C10"
 },
@@ -546,12 +546,12 @@
 "file": "5_long_parts_cut_to_fit_a_10_inch_printer/C10_splash_wall_piece_1_of_2_x2.stl",
 "q": 2,
 "size": [
-209.0,
+172.4,
 150.0,
 2.0
 ],
-"vol": 60.844,
-"use": 60.844,
+"vol": 49.864,
+"use": 49.864,
 "sup": 0,
 "id": "C10",
 "piece": 1
@@ -560,12 +560,12 @@
 "file": "5_long_parts_cut_to_fit_a_10_inch_printer/C10_splash_wall_piece_2_of_2_x2.stl",
 "q": 2,
 "size": [
-232.8,
+196.4,
 150.0,
 2.0
 ],
-"vol": 68.853,
-"use": 68.853,
+"vol": 57.933,
+"use": 57.933,
 "sup": 0,
 "id": "C10",
 "piece": 2
@@ -608,6 +608,47 @@
 "use": 3.43,
 "sup": 0.0,
 "id": "C13"
+},
+{
+"file": "4_trays_and_flip/C14_left_front_runner_x1.stl",
+"q": 1,
+"size": [
+331.4,
+120.6,
+26.0
+],
+"vol": 370.451,
+"use": 125.669,
+"sup": 0.0,
+"id": "C14"
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C14_left_front_runner_piece_1_of_2_x1.stl",
+"q": 1,
+"size": [
+242.0,
+120.6,
+26.0
+],
+"vol": 251.705,
+"use": 82.084,
+"sup": 0,
+"id": "C14",
+"piece": 1
+},
+{
+"file": "5_long_parts_cut_to_fit_a_10_inch_printer/C14_left_front_runner_piece_2_of_2_x1.stl",
+"q": 1,
+"size": [
+120.6,
+98.2,
+26.0
+],
+"vol": 118.607,
+"use": 40.283,
+"sup": 0,
+"id": "C14",
+"piece": 2
 },
 {
 "file": "6_dummies_of_bought_parts/dummy_robot_joint_DM-J6248P_x2.stl",

@@ -15,8 +15,8 @@ V_OPEN = .25*25.4                                               # the vises open
 IN = 25.4
 mach = lambda x, y, z: (x/IN-25.0, y/IN-19.0, z/IN-29.2)         # cell mm (z = height over the table) -> machine inches of the spindle nose
 cellp = lambda p: np.array([(p[0]+25)*IN, (p[1]+19)*IN, (p[2]+29.2)*IN])
-OFFS = {21: mach(TX, TY0, ZB), 22: mach(XV[1], YJ, ZP), 23: mach(*FLIP), 24: mach(XV[2], YJ, ZP), 25: mach(-TX, TY0, ZB)}
-WALLX = (WALL_X, -WALL_X)
+OFFS = {21: mach(TX, TY0, ZB), 22: mach(XV[1], YJ, ZP), 23: mach(*FLIP), 24: mach(XV[2], YJ, ZP), 25: mach(-TXL, TYL, ZB)}
+WALLX = (WALL_X, -WALL_X-OL)
 PROBE = 190.0; BALL = 3.0; STYLUS = 50.0; PRB = 31.5              # probe : gauge line to the ball, ball radius, bare stylus above it, body radius
 LEN = {20: GAUGE_TIP/IN, 21: 196.0/IN, 25: PROBE/IN}            # gripper to the fingertips, chip fan, probe
 ACC, RAP = 4500.0, 1400*IN/60                                   # mm/s2, rapid mm/s
@@ -26,7 +26,7 @@ class Obj:
 class Cell:
     def __init__(s, blanks=12, done=0, v1=0, v2=0, caps=2):
         s.t = 0.0; s.nose = cellp((0, 0, 0)); s.tool = 0; s.jaw = 'closed'; s.held = None; s.lines = {112: 0, 114: 0, 115: 0}; s.ear = []; s.objs = []; s.vise = {1: dict(open=v1 == 0, part=None), 2: dict(open=v2 == 0, part=None)}; s.kf = []; s.ev = []; s.press = 0.0; s.spin = 0; s.log = []; s.in_shoe = False; s.orders = []; s.notes = []; s.cut = 0; s.pad = 0.0; s.samples = []; s.swapped = []
-        s.nest = {(d, c, r): (d*(TX+c*PX), TY0+r*PY) for d in (1, -1) for c in (0, 1) for r in (0, 1)}
+        s.nest = {(d, c, r): (d*((TX if d > 0 else TXL)+c*PX), (TY0 if d > 0 else TYL)+r*PY) for d in (1, -1) for c in (0, 1) for r in (0, 1)}
         n = blanks
         for k in range(3, -1, -1):
             c, r = k//2, k % 2; m = min(LAY, n); n -= m
@@ -112,7 +112,7 @@ class Cell:
         def where(p): q = cellp(p); q[2] -= PROBE; return q
         def clear(q, what):
             i = 1 if q[0] > 0 else 2; v = s.vise[i]; X0, Z0 = XV[i], ZP; o = v['part']; e = (s.slip or {}).get(i, (0, 0, 0)); dx, dz = (e[0], e[1]) if e else (0, 0)
-            abs(q[0]-X0) < 110 and abs(q[1]-(YJ-BY/2)) < BY/2 or s.fail(what+' is not over a vise'); wall = min(abs(abs(q[0])-abs(W)) for W in WALLX); wall > PRB or s.fail('%s : probe body %.1f mm from a splash wall' % (what, wall-PRB))
+            abs(q[0]-X0) < 110 and abs(q[1]-(YJ-BY/2)) < BY/2 or s.fail(what+' is not over a vise'); wall = min(abs(q[0]-W) for W in WALLX); wall > PRB or s.fail('%s : probe body %.1f mm from a splash wall' % (what, wall-PRB))
             if e and o and abs(q[0]-X0-dx) < BX/2+PRB and Z0+dz+o.h > q[2]-BALL+STYLUS: s.fail(what+' : probe body hits the part')
             return i, X0, Z0, o, e
         if do == 'move':
@@ -150,9 +150,9 @@ class Cell:
     def on_stop(s, text):
         if 'OP 1' in text: s.cutting(1)
         elif 'OP 2' in text: s.cutting(2)
-        elif 'RIGHT WINDOW' in text: s.nose[0] > 100 and s.fail('table is on the wrong side for the right window'); s.t += 20; any(o.kind == 'part' and o.p[0] > 300 for o in s.objs) and s.fail('asks for a new right tray while there are blanks left'); s.swapped.append('right')
+        elif 'RIGHT WINDOW' in text: s.nose[0] > 100 and s.fail('table is on the wrong side for the right window'); s.at_window(TY0+PY/2); s.t += 20; any(o.kind == 'part' and o.p[0] > 300 for o in s.objs) and s.fail('asks for a new right tray while there are blanks left'); s.swapped.append('right')
         elif 'LEFT WINDOW' in text:
-            s.nose[0] < 600 and s.fail('table is on the wrong side for the left window'); s.t += 20; s.swapped.append('left'); L = [o for o in s.objs if o.kind == 'part' and o.p[0] < -300]; s.gone += len(L); any(o.stage != 2 for o in L) and s.fail('unfinished parts leave the machine'); s.objs = [o for o in s.objs if o not in L]
+            s.nose[0] < 600 and s.fail('table is on the wrong side for the left window'); s.at_window(TYL+PY/2); s.t += 20; s.swapped.append('left'); L = [o for o in s.objs if o.kind == 'part' and o.p[0] < -300]; s.gone += len(L); any(o.stage != 2 for o in L) and s.fail('unfinished parts leave the machine'); s.objs = [o for o in s.objs if o not in L]
             for o in s.objs:
                 if o.kind == 'cap' and o.p[0] < -300: o.p[2] = ZB
             if 'right' in s.swapped: raise StopIteration
@@ -161,6 +161,7 @@ class Cell:
         open_ = [q for q in s.objs if q.kind == 'part' and not any(c.kind == 'cap' and abs(c.p[0]-q.p[0]) < 2 and abs(c.p[1]-q.p[1]) < 2 for c in s.objs) and q not in (s.vise[1]['part'], s.vise[2]['part']) and (s.caps_on >= 2 or q.p[0] > 0)]
         if open_ and s.caps_on: s.fail('cutting with %d parts uncovered' % len(open_))
         s.ev.append((s.t, 'cut', i)); s.t += 12; o.stage = i; o.h = (BZ, T1, T2)[i]; o.key.append((s.t, 'stage', i)); s.ev.append((s.t, 'cutend', i)); s.cut += 1
+    def at_window(s, y): abs(s.nose[1]-y) < .5 or s.fail('middle of the tray is %.1f mm off the middle of the window' % (y-s.nose[1]))      # both windows are taken to sit level with the spindle
     caps_on = 2; gone = 0
     def decode(s):
         e = [q for q in s.ear]; s.ear = []; gaps = [b[0]-a[0] for a, b in zip(e, e[1:])]; min(gaps[:2]+[1]) < .05 and s.fail('relays change too fast'); st = [(a, b) for _, a, b in e]; i = 0
