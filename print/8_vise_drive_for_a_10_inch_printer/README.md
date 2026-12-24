@@ -21,7 +21,7 @@ The vise drive drawn again for filament, with the same motor, battery and boards
 - **PETG.** A flame-retardant one is the better choice for P1 to P4, because the battery sits in there. ASA comes out a little under the strength I aim for.
 - **PLA is fine for trying it on the bench**, with the same walls and infill. It is stiffer and stronger than PETG at first, but it sags under a steady load and gets soft early. So: indoors, out of the sun, not left clamped on a machine, and with `PRINTED_DRIVE 2` in the program, which stops when the motor reports 110 °F.
 - 0.4 mm nozzle, 0.2 mm layers, **5 walls**, supports off. Two walls and 15%, what most slicers start with, is too weak in both plastics. A 5 mm brim on the housing.
-- The files already lie the right way. The housing prints lying on its top. Don't turn it or the hub: the layers have to run along the pull. In the bays the printer bridges up to 1.6 in. A little sag there doesn't matter. If your printer can't bridge that far, turn supports on for the housing. The bays are open at the front, so they come out again.
+- The files already lie the right way. The housing prints lying on its top. Lying on its front it is about as strong, but then it needs supports under the motor's seat. Don't stand it on its end: the ledge over the vise bed then splits between two layers, at about two thirds of the torque. Leave the hub as it lies too. In the bays the printer bridges up to 1.6 in. A little sag there doesn't matter. If your printer can't bridge that far, turn supports on for the housing. The bays are open at the front, so they come out again.
 - `all_parts_plate_1.3mf` and `plate_2.3mf` hold P1 to P7 laid out on a 250 mm bed, with walls and infill set for each part. The STL files follow the settings of your slicer.
 
 No motor or battery yet? [`6_dummies_of_bought_parts`](../6_dummies_of_bought_parts) has stand-ins to print.
@@ -124,6 +124,14 @@ For one drive, without tax and shipping, December 19 to 22, 2026. Links are in t
 | Hub, solid | 33 | 57 |
 
 ![Where the housing works hardest under the motor's torque, and the torque that breaks housing and hub](strength.png)
+
+| Housing, 40% infill, by the way it is printed, breaks at about, ft-lb | PETG | PLA |
+|---|---:|---:|
+| On its top, as the file lies | 36 | 68 |
+| On its front | 35 | 62 |
+| Standing on its end | 23 | 46 |
+
+![The housing on the printer bed, lying on its top, on its front and standing on its end](direction.png)
 
 So the hub gives first, and more infill in the housing doesn't make the drive stronger. If you turn P6 out of aluminum, the housing is the limit. **Don't use these figures as working torque.** They are for a typical print, dry and at room temperature. If the layers bond poorly, it can break at a third of that: 11 ft-lb in PETG. The program clamps with 6 ft-lb at most and never pulls harder than 10. Heat, coolant, knocks and wear aren't in it, and nobody has broken a real one yet.
 
