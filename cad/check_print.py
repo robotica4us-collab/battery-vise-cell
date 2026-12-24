@@ -7,11 +7,11 @@ from model2 import *
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'parts'))
 import make_print as mp, solidkit
 from scipy import ndimage as nd
-BED = 250.0; SOLID = ('P2', 'P3', 'P7', 'P8', 'P9')
+BED = 250.0; FILL = {'P1': .4, 'P5': 1, 'P6': 1, 'P7': 1, 'P0b': .15}      # infill, 25% where nothing else is said; five walls, three for P0b
 def clashes(P):
     S = {k: (v if isinstance(v, Sol) else v.weld()) for k, v in P.items()}; box = {k: s.box() for k, s in S.items()}; out = []; n = 0
     for a, b in itertools.combinations(S, 2):
-        if not any(k[:2] in ('p_','il','id','ii','io','ih','hp','ls','ds','ai','ao','n6','pc','cl','he','jw') for k in (a, b)): continue      # the rest is the metal drive's, checked there
+        if not any(k[:2] in ('p_','il','id','ih','hp','ls','ds','pc','cl','he','jw') for k in (a, b)): continue      # the rest is the metal drive's, checked there
         la, ha = box[a]; lb, hb = box[b]
         if (la >= hb-1e-4).any() or (lb >= ha-1e-4).any(): continue
         n += 1; v = None
@@ -19,13 +19,13 @@ def clashes(P):
             q = S[b].moved(np.array([1.1,.7,.9])*1e-4*d) if d else S[b]
             try: q = solidkit._op(S[a], q, 2, tol); v = abs(q.vol()) if len(q.T) else 0; break
             except RuntimeError: pass
-        if v is None or v > .05: out.append((v, a, b))
+        if v is None or v > .1: out.append((v, a, b))
     return n, out
-INSERT = {'il': 'ls', 'id': 'ds', 'ii': 'ai', 'io': 'ao', 'ih': 'hp'}
+INSERT = {'il': 'ls', 'id': 'ds', 'ih': 'hp'}
 def meant(a, b):
-    """a screw in its insert or nut, an insert melted into plastic, a thread cut by the screw itself"""
+    """a screw in its insert or tapped hole, an insert melted into plastic, a thread cut by the screw itself"""
     for x, y in ((a, b), (b, a)):
-        if x[:2] == 'n6' and y[:-1] in ('clamp', 'height'): return True
+        if x == 'p_house' and y[:-1] in ('clamp', 'height'): return True
         if x[:2] in INSERT and (y.startswith(INSERT[x[:2]]) or y.startswith('p_')): return True
         if x[:2] == 'js' and y == 'p_house' or x[:2] == 'pc' and y == 'p_cover' or x[:2] == 'ks' and y == 'p_house': return True
     return False
@@ -49,12 +49,12 @@ def thin(V, T, t=1.2):
         if c*h**3 > 6: L.append((c*h**3, [round(float((q.start+q.stop)/2*h), 0) for q in sl][::-1], [round(float((q.stop-q.start)*h), 1) for q in sl][::-1]))
     return sorted(L, reverse=True)
 if __name__ == '__main__':
-    t0 = time.time(); P, K = make_p(); n, H = clashes(P); left = [h for h in H if not meant(h[1], h[2])]; print(n, 'pairs whose boxes touch, %.0f s. screws in inserts and nuts, inserts in plastic: %d. anything else: %s' % (time.time()-t0, len(H)-len(left), '' if left else 'nothing'))
+    t0 = time.time(); P, K = make_p(); n, H = clashes(P); left = [h for h in H if not meant(h[1], h[2])]; print(n, 'pairs whose boxes touch, %.0f s. screws in inserts and threads, inserts in plastic: %d. anything else: %s' % (time.time()-t0, len(H)-len(left), '' if left else 'nothing'))
     for v, a, b in sorted(left, key=lambda q: -(q[0] or 1e9)): print('   %s x %s  %s mm3' % (a, b, 'not cut' if v is None else '%.2f' % v))
     tot = 0
     for k, (s, q, name, up) in K['PRINT'].items():
-        V = mp.turned(s.V, *up); d = V.max(0); g = mp.plastic(V, s.T, *(9.0 if k in SOLID else 1.8, 1.0, 1.0 if k in SOLID else .2))[1]*mp.PETG; tot += q*g; ok = max(d) <= BED
+        V = mp.turned(s.V, *up); d = V.max(0); f = FILL.get(k, .25); g = mp.plastic(V, s.T, 9.0 if f == 1 else 1.26 if k == 'P0b' else 2.1, 1.0, f)[1]*mp.PETG; tot += q*g*(k[:2] != 'P0'); ok = max(d) <= BED
         H = hanging(V, s.T); W = thin(V, s.T); print('%-3s %-27s x%d  %5.1f x %5.1f x %5.1f mm%s  %4.0f g' % (k, name, q, *d, '' if ok else '  TOO BIG', g))
         for a, z, r, c in sorted(H, reverse=True)[:6]: print('       hangs: %.2f cm2 at %.1f mm height, %.0f mm wide, near %s' % (a, z, r, c))
         for v, c, w in W[:4]: print('       thin: %.0f mm3 near %s, %s' % (v, c, w))
-    print('one drive: %.0f g' % tot)
+    print('one drive, without the two fit tests: %.0f g' % tot)

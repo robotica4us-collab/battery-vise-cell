@@ -11,7 +11,7 @@ Every part of the build as an STL file, 35 parts and 119 pieces, and the camera 
 | `5_long_parts_cut_to_fit_a_10_inch_printer` | the six parts longer than 10 in, cut in two or four with jigsaw tabs. Print these instead of the whole ones, and glue them |
 | `6_dummies_of_bought_parts` | stand-ins for the motors, batteries and controllers, so a printed drive goes together without buying them |
 | `7_camera_box` | the camera box on top of the Haas's control, 13 pieces. A first draft: check the sizes of your control before you print it |
-| [`8_vise_drive_for_a_10_inch_printer`](8_vise_drive_for_a_10_inch_printer) | the vise drive drawn again for filament: no supports, inserts instead of threads, up to 6 ft-lb. This one is for trying it out with a motor in it |
+| [`8_vise_drive_for_a_10_inch_printer`](8_vise_drive_for_a_10_inch_printer) | the vise drive drawn again for filament: the clamp arms are part of the housing, no supports, up to 6 ft-lb. This one is for trying it out with a motor in it |
 
 After printing, tap the threads, because holes for threads are drawn at the tap drill. Holes come out a little small: run a drill through the ones for screws and dowels.
 
