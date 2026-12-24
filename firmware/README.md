@@ -1,6 +1,6 @@
 # Programs for the vise drives, the gripper, the relay box and the camera box
 
-Version 5.1, December 23, 2026.
+Version 5.2, December 23, 2026.
 
 | Folder | Goes in | Board |
 |---|---|---|
@@ -16,6 +16,7 @@ Load the same version on every board. Boards with different versions ignore each
 
 What changed:
 
+- **5.2:** `PRINTED_DRIVE 2`, for a printed vise drive out of PLA. It stops when the motor reports 110 °F, because PLA gives way early. Nothing else has changed, so a board with 5.1 on it can stay as it is.
 - **5.1:** the gripper checks the width of what it holds. It only reports done when the motor has reached its torque, the jaws stand still, and the pads met something between Smallest part and the new setting Largest part. The fingers bend a little under a full grip, so it works out where the pads first met the part instead of using where the jaws end up. In simulation that is within 0.01 in, and your phone shows it as the opening. Something too wide, such as a chip or a crooked part, is a fault before it squeezes hard. If your gripper already ran an older version, type Largest part in yourself. It stays off until you do.
 - **5.0:** the push button on a vise drive clamps and unclamps, and does nothing else. See [The button](#the-button). And there is a switch for a vise drive out of a 3D printer, `PRINTED_DRIVE` in `drive.ino`: 6 ft-lb at most, slow, and never harder than 10 ft-lb. The radio messages have changed, so load it on every board. Two things that came out of the tests: a short press was missed when the drive was asleep, and the page only showed that a battery was out after the next move. Both are mended.
 - **4.0:** every radio message is signed and counted, and the camera box is new. **Don't use an older version.** Up to 3.4 a receiver took any message that looked right, also one from a stranger. In simulation a made-up order opened a clamped vise. If you have loaded 3.4 or older on any board, replace it on all of them.
@@ -33,7 +34,7 @@ What changed:
 
 1. Install the Arduino IDE. In Boards Manager install "esp32 by Espressif Systems", version 3.
 2. Open `config.h`. Pick your own `CELL_KEY` (exactly 16 characters) and `PHONE_PASS`. All the Arduino folders need the same `config.h`.
-3. Open `drive/drive.ino`. Set `THIS_UNIT` near the top to `VISE1`, `VISE2` or `GRIPPER`. Below it, choose `PRINTED_DRIVE`: 0 for a machined drive or the gripper, 1 for the [3D printed vise drive](../print/8_vise_drive_for_a_10_inch_printer). It won't compile until you do. With 0, a printed drive can break its own hub and housing. Board: M5Atom (some versions call it M5Stack-ATOM). Plug in the USB cable and press Upload. Do this before the board goes into the housing, because the USB plug doesn't fit in there. Never have the USB cable and the battery connected at the same time.
+3. Open `drive/drive.ino`. Set `THIS_UNIT` near the top to `VISE1`, `VISE2` or `GRIPPER`. Below it, choose `PRINTED_DRIVE`: 0 for a machined drive or the gripper, 1 for the [3D printed vise drive](../print/8_vise_drive_for_a_10_inch_printer), 2 for one printed in PLA. It won't compile until you do. With 0, a printed drive can break its own hub and housing. Board: M5Atom (some versions call it M5Stack-ATOM). Plug in the USB cable and press Upload. Do this before the board goes into the housing, because the USB plug doesn't fit in there. Never have the USB cable and the battery connected at the same time.
 4. Open `relay_box/relay_box.ino`. Set `UNITS_IN_USE` to what you have built. Board: ESP32S3 Dev Module, "USB CDC On Boot" enabled, flash size 16 MB. Upload.
 
 ## Bench test, with no vise and no machine

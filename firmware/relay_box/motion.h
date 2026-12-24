@@ -10,8 +10,9 @@
 const float TURN = 6.2831853f, FTLB = 1.3558179f, RPM = 0.10471976f;
 
 #ifndef PRINTED_DRIVE
-#define PRINTED_DRIVE 0            // 1 in drive.ino : a vise drive with a 3D printed housing, arms and hub. It sets 6 ft-lb at most, turns slowly, and never pulls harder than 10, not even to break the vise loose
+#define PRINTED_DRIVE 0            // 1 in drive.ino : a vise drive with a 3D printed housing, arms and hub. It sets 6 ft-lb at most, turns slowly, and never pulls harder than 10, not even to break the vise loose. 2 : the same out of PLA, which has to stay cooler
 #endif
+const int TOO_HOT = PRINTED_DRIVE == 2 ? 43 : PRINTED_DRIVE ? 70 : 100;   // C, what the joint reports. PLA gives way under load from about 50, PETG gets soft at about 80
 
 struct Saved {                   // survives a dead battery
   uint32_t layout;
@@ -270,7 +271,7 @@ private:
     if (phase < APPROACH || phase == SHUT || phase == LETGO) return true;
     if (since(now, lastNews, 40)) { cut(F_NO_JOINT, now); s.place = 0; return false; }
     if (news.status != 1) { detail = news.status; cut(F_JOINT, now); return false; }
-    if (heat > (PRINTED_DRIVE ? 70 : 100)) { end(F_HOT, now); return false; }                 // PETG gets soft at about 80 C
+    if (heat > TOO_HOT) { end(F_HOT, now); return false; }
     if (edgeFor > 6) { end(F_LOST_PLACE, now); s.place = 0; return false; }
     bool wild = fabsf(speed) > 1.5f * fmaxf(s.set[KEY_FAST] * RPM, lim.seekTop) + 0.5f * lim.seekTop || fabsf(pull) > 1.4f * capNow + 0.1f * lim.topTorque;
     wildFor = wild ? wildFor + dt : 0; if (wildFor > 0.05f) { end(F_WILD, now); return false; }

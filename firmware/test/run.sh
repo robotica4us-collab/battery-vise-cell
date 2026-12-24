@@ -13,8 +13,8 @@ for f in box box_json cell_link config radio sign; do cmp "../drive/$f.h" "../ca
 say "the Arduino files compile against stand-ins for the board's libraries"
 for f in drive/drive relay_box/relay_box camera_box/camera_box; do g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -DPRINTED_DRIVE=0 -Istubs -I"../$(dirname $f)" -x c++ "../$f.ino" && echo "$f.ino" || bad "$f.ino"; done
 
-say "drive.ino asks whether the drive is a printed one, and takes both answers"
-if g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -Istubs -I../drive -x c++ ../drive/drive.ino 2>/dev/null; then bad "drive.ino did not ask"; else echo asks; fi; g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -DPRINTED_DRIVE=1 -Istubs -I../drive -x c++ ../drive/drive.ino && echo yes || bad "drive.ino for a printed drive"
+say "drive.ino asks whether the drive is a printed one, and takes all three answers"
+if g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -Istubs -I../drive -x c++ ../drive/drive.ino 2>/dev/null; then bad "drive.ino did not ask"; else echo asks; fi; g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -DPRINTED_DRIVE=1 -Istubs -I../drive -x c++ ../drive/drive.ino && echo yes || bad "drive.ino for a printed drive"; g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -DPRINTED_DRIVE=2 -Istubs -I../drive -x c++ ../drive/drive.ino && echo yes || bad "drive.ino for a PLA drive"
 say "the default key and password are refused"
 if echo '#include "../drive/config.h"' | g++ -std=c++17 -fsyntax-only -I. -x c++ - 2>/dev/null; then bad "config.h took the default key"; else echo yes; fi
 
@@ -25,6 +25,7 @@ say "how close the torque lands"; build/light
 say "the same on a vise with a screw twice as coarse, 0.25 in a turn"; SCREW=.25 build/light
 say "how long each order takes"; build/times
 say "a vise drive out of a 3D printer : never harder than 10 ft-lb"; g++ -std=c++17 -O2 -w -DCELL_TEST -DPRINTED_DRIVE=1 -I. -I../drive -Ibuild printed.cpp -o build/printed && build/printed > build/printed.txt || bad "printed"; grep FAIL build/printed.txt; tail -1 build/printed.txt
+g++ -std=c++17 -O2 -w -DCELL_TEST -DPRINTED_DRIVE=2 -I. -I../drive -Ibuild printed.cpp -o build/printed_pla && build/printed_pla > build/printed_pla.txt || bad "printed in PLA"; grep FAIL build/printed_pla.txt; tail -1 build/printed_pla.txt
 say "strangers on the radio : recordings, made-up orders, a flood"; build/strangers > build/strangers.txt || bad "strangers"; tail -1 build/strangers.txt
 n=40; [ "$1" = long ] && n=1500
 say "the camera box at a simulated Haas"; build/camera 1 $n > build/camera.txt || bad "camera"; grep FAIL build/camera.txt; tail -1 build/camera.txt

@@ -1,6 +1,6 @@
 # Vise drive for a 10 inch FDM printer
 
-The vise drive drawn again for filament. Same outside size as the metal one, and the same motor, battery and boards in the same places. No part needs supports, the longest is 9.0 in, and one drive takes about 1.9 lb (840 g) of PETG.
+The vise drive drawn again for filament. Same outside size as the metal one, and the same motor, battery and boards in the same places. No part needs supports, the longest is 9.0 in, and one drive takes about 2 lb (930 g) of PETG.
 
 **It is a prototype.** Use it to try the fit, the wiring, the radio and light clamping. Not for cutting, and not near coolant: it has no seals. Nobody has built one yet. Have somebody who knows machine design look it over before you put power on it. Even 6 ft-lb on the screw puts several hundred pounds on the jaws, so keep your fingers out of them.
 
@@ -9,7 +9,7 @@ The vise drive drawn again for filament. Same outside size as the metal one, and
 | File | Print | What | Inside | Weight, g |
 |---|---:|---|---|---:|
 | P0 | 1 | Fit test plate, **print it first** | 25% | 13 |
-| P1 | 1 | Housing | 25% | 439 |
+| P1 | 1 | Housing | **40%** | 527 |
 | P2, P3 | 1 each | Clamp arms, battery side and controller side | 100% | 57 each |
 | P4 | 1 | Cover | 25% | 102 |
 | P5 | 1 | Cover cap | 25% | 23 |
@@ -18,8 +18,9 @@ The vise drive drawn again for filament. Same outside size as the metal one, and
 | P8 | 1 | Hub, joint half | 100% | 15 |
 | P9 | 2 | Side pads. TPU if you have it, PETG works too | 100% | 1 each |
 
-- PETG or ASA, not PLA. The motor gets warm, and PLA goes soft first. A flame-retardant PETG is the better choice for P1, P4, P5 and P6, because the battery sits in there.
-- 0.4 mm nozzle, 0.2 mm layers, **5 walls**, supports off. A 5 mm brim on the housing.
+- **PETG.** A flame-retardant one is the better choice for P1, P4, P5 and P6, because the battery sits in there. ASA comes out a little under the strength I aim for.
+- **PLA is fine for trying it on the bench**, with the same walls and infill. It is stiffer and stronger than PETG at first, but it sags under a steady load and gets soft early. So: indoors, out of the sun, not left clamped on a machine, and with `PRINTED_DRIVE 2` in the program, which stops when the motor reports 110 °F.
+- 0.4 mm nozzle, 0.2 mm layers, **5 walls**, supports off. Two walls and 15%, what most slicers start with, is too weak in both plastics. A 5 mm brim on the housing.
 - The files already lie the right way. Don't turn the arms or the hub: the layers have to run along the pull.
 - `all_parts_plate_1.3mf` and `plate_2.3mf` hold P1 to P9 laid out on a 250 mm bed, with walls and infill set for each part. The STL files follow the settings of your slicer.
 
@@ -52,7 +53,7 @@ Only what differs from the metal drive. Motor, battery, boards, plugs, port, but
 
 ## Load the gentle program first
 
-Do it before the controller goes into the housing, because the USB plug doesn't fit in there. Never have the USB cable and the battery connected at the same time. In `drive.ino`, choose `PRINTED_DRIVE 1`. The drive then clamps with 6 ft-lb at most, turns at 15 rpm, and is meant never to pull harder than 10 ft-lb, not even to break a tight vise loose. It is also meant to stop when the motor reports 160 °F, before PETG gets soft.
+Do it before the controller goes into the housing, because the USB plug doesn't fit in there. Never have the USB cable and the battery connected at the same time. In `drive.ino`, choose `PRINTED_DRIVE 1`, or `PRINTED_DRIVE 2` for PLA. The drive then clamps with 6 ft-lb at most, turns at 15 rpm, and is meant never to pull harder than 10 ft-lb, not even to break a tight vise loose. It is also meant to stop when the motor reports 160 °F, before PETG gets soft, and with `PRINTED_DRIVE 2` already at 110 °F.
 
 The program for the metal drive pulls up to 55 ft-lb and would break the plastic. Leave out the 25 ft-lb test in its [bench test](../../firmware/README.md#bench-test-with-no-vise-and-no-machine). Don't tighten the vise with a wrench before you let the drive open it.
 
@@ -73,7 +74,7 @@ Snug is enough for every screw, about 9 in-lb for the M4s. Go over them again af
 
 1. Slide the hub over the hex and hang the arms on the bed.
 2. Turn the two height screws until the hub sits centered on the hex and turns freely.
-3. Turn the side screws until both pads touch, then **half a turn more on one side**. No tighter: they bend the arms outward. The torque in the manual is for the metal drive.
+3. Turn the side screws until both pads touch, then **a quarter turn more on one side**. No tighter: they bend the arms outward, and that costs more strength than the clamping does. The torque in the manual is for the metal drive.
 
 ## The button
 
@@ -107,11 +108,22 @@ For one drive, without tax and shipping, December 19 to 22, 2026. Links are in t
 |---|---|
 | Printed parts against the bought parts, wires and vise | no clashes |
 | Supports | none needed |
-| Hub at 10 ft-lb | about 3 times stronger than needed |
-| Arms at 10 ft-lb, all of it on one arm | about 3 times |
-| Housing at 10 ft-lb | about 3 times |
-| Arms and housing with the side screws left tight | about 2.7 times |
 | Pull of the motor in 1,200 simulated moves with things going wrong | never over 9 ft-lb |
 | Hardest knock on the hub when the turning motor runs into something | about 12 ft-lb |
 
-The strength figures are for a typical PETG print, dry and at room temperature. A poor print can break at the first full pull.
+**How many times stronger than needed**, with the walls and infill above. The first three rows are 10 ft-lb, all of it on one arm, with a side screw half a turn tight, so tighter than it should be. The program clamps with 6 ft-lb at most.
+
+| | PETG | PLA | I aim for |
+|---|---:|---:|---:|
+| Arms | 3.1 | 5.3 | 3 |
+| Hub | 3.3 | 5.7 | 3 |
+| Housing | 3.4 | 4.3 | 3 |
+| Side screw a quarter turn tight, for weeks | 4.3 | 2.4 | 2 |
+
+![Where the housing, an arm and the hub work hardest, and how strong they are with less infill](strength.png)
+
+What less infill does, in PETG: arms 1.8 at 25% and 2.1 at 50%. Housing 1.9 at 25%.
+
+**Changed on December 23.** This page used to say 25% for the housing and half a turn on the side screw. That is too weak. A PETG housing you have already printed at 25% comes out at 3.0 with a quarter turn, so use it like that.
+
+These are estimates for a typical print, dry and at room temperature. Heat, coolant, knocks and wear aren't in them. A poor print can break at the first full pull.
