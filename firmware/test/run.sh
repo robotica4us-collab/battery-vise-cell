@@ -15,6 +15,7 @@ for f in drive/drive relay_box/relay_box camera_box/camera_box; do g++ -std=c++1
 
 say "drive.ino asks whether the drive is a printed one, and takes all three answers"
 if g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -Istubs -I../drive -x c++ ../drive/drive.ino 2>/dev/null; then bad "drive.ino did not ask"; else echo asks; fi; g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -DPRINTED_DRIVE=1 -Istubs -I../drive -x c++ ../drive/drive.ino && echo yes || bad "drive.ino for a printed drive"; g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -DPRINTED_DRIVE=2 -Istubs -I../drive -x c++ ../drive/drive.ino && echo yes || bad "drive.ino for a PLA drive"
+g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -DPRINTED_DRIVE=0 -DBUILT_IN_VISE=1 -Istubs -I../drive -x c++ ../drive/drive.ino && echo yes || bad "drive.ino for the vise with the drive inside"; if g++ -std=c++17 -fsyntax-only -w -DCELL_TEST -DPRINTED_DRIVE=1 -DBUILT_IN_VISE=1 -Istubs -I../drive -x c++ ../drive/drive.ino 2>/dev/null; then bad "drive.ino took two kinds of vise at once"; fi
 say "the default key and password are refused"
 if echo '#include "../drive/config.h"' | g++ -std=c++17 -fsyntax-only -I. -x c++ - 2>/dev/null; then bad "config.h took the default key"; else echo yes; fi
 
@@ -26,6 +27,7 @@ say "the same on a vise with a screw twice as coarse, 0.25 in a turn"; SCREW=.25
 say "how long each order takes"; build/times
 say "a vise drive out of a 3D printer : never harder than 10 ft-lb"; g++ -std=c++17 -O2 -w -DCELL_TEST -DPRINTED_DRIVE=1 -I. -I../drive -Ibuild printed.cpp -o build/printed && build/printed > build/printed.txt || bad "printed"; grep FAIL build/printed.txt; tail -1 build/printed.txt
 g++ -std=c++17 -O2 -w -DCELL_TEST -DPRINTED_DRIVE=2 -I. -I../drive -Ibuild printed.cpp -o build/printed_pla && build/printed_pla > build/printed_pla.txt || bad "printed in PLA"; grep FAIL build/printed_pla.txt; tail -1 build/printed_pla.txt
+say "the vise with the drive inside : closes only while the button is held in, never harder than 33 ft-lb, and the light in the button tells the truth"; g++ -std=c++17 -O2 -w -DCELL_TEST -DPRINTED_DRIVE=0 -DBUILT_IN_VISE=1 -I. -I../drive -Ibuild built_in.cpp -o build/built_in && build/built_in > build/built_in.txt || bad "built_in"; grep FAIL build/built_in.txt; tail -1 build/built_in.txt
 say "strangers on the radio : recordings, made-up orders, a flood"; build/strangers > build/strangers.txt || bad "strangers"; tail -1 build/strangers.txt
 n=40; [ "$1" = long ] && n=1500
 say "the camera box at a simulated Haas"; build/camera 1 $n > build/camera.txt || bad "camera"; grep FAIL build/camera.txt; tail -1 build/camera.txt

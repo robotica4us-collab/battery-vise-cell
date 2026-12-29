@@ -1,6 +1,6 @@
 # Programs for the vise drives, the gripper, the relay box and the camera box
 
-Version 5.2, December 23, 2026.
+Version 5.4, December 28, 2026.
 
 | Folder | Goes in | Board |
 |---|---|---|
@@ -16,6 +16,7 @@ Load the same version on every board. Boards with different versions ignore each
 
 What changed:
 
+- **5.4:** `BUILT_IN_VISE`, for the [vise with the drive inside it](../docs/powered-vise.md). Its button closes the jaws only while you hold it in, and a light in the button shows a real clamp. One fix for every vise drive came out of its tests: a press on the button while the jaws were closing at full speed could stop them where they were, with "stuck", instead of sending them back out. In simulation it happened in 33 of 200 tries, with the heavier motors. Now it happens in none. The radio messages are the same as in 5.0 to 5.2.
 - **5.2:** `PRINTED_DRIVE 2`, for a printed vise drive out of PLA. It stops when the motor reports 110 °F, because PLA gives way early. Nothing else has changed, so a board with 5.1 on it can stay as it is.
 - **5.1:** the gripper checks the width of what it holds. It only reports done when the motor has reached its torque, the jaws stand still, and the pads met something between Smallest part and the new setting Largest part. The fingers bend a little under a full grip, so it works out where the pads first met the part instead of using where the jaws end up. In simulation that is within 0.01 in, and your phone shows it as the opening. Something too wide, such as a chip or a crooked part, is a fault before it squeezes hard. If your gripper already ran an older version, type Largest part in yourself. It stays off until you do.
 - **5.0:** the push button on a vise drive clamps and unclamps, and does nothing else. See [The button](#the-button). And there is a switch for a vise drive out of a 3D printer, `PRINTED_DRIVE` in `drive.ino`: 6 ft-lb at most, slow, and never harder than 10 ft-lb. The radio messages have changed, so load it on every board. Two things that came out of the tests: a short press was missed when the drive was asleep, and the page only showed that a battery was out after the next move. Both are mended.
@@ -34,7 +35,7 @@ What changed:
 
 1. Install the Arduino IDE. In Boards Manager install "esp32 by Espressif Systems", version 3.
 2. Open `config.h`. Pick your own `CELL_KEY` (exactly 16 characters) and `PHONE_PASS`. All the Arduino folders need the same `config.h`.
-3. Open `drive/drive.ino`. Set `THIS_UNIT` near the top to `VISE1`, `VISE2` or `GRIPPER`. Below it, choose `PRINTED_DRIVE`: 0 for a machined drive or the gripper, 1 for the [3D printed vise drive](../print/8_vise_drive_for_a_10_inch_printer), 2 for one printed in PLA. It won't compile until you do. With 0, a printed drive can break its own hub and housing. Board: M5Atom (some versions call it M5Stack-ATOM). Plug in the USB cable and press Upload. Do this before the board goes into the housing, because the USB plug doesn't fit in there. Never have the USB cable and the battery connected at the same time.
+3. Open `drive/drive.ino`. Set `THIS_UNIT` near the top to `VISE1`, `VISE2` or `GRIPPER`. Below it, choose `PRINTED_DRIVE`: 0 for a machined drive or the gripper, 1 for the [3D printed vise drive](../print/8_vise_drive_for_a_10_inch_printer), 2 for one printed in PLA. It won't compile until you do. With 0, a printed drive can break its own hub and housing. For the vise with the drive inside it, leave `PRINTED_DRIVE` at 0 and take the `//` off `BUILT_IN_VISE` too. Board: M5Atom (some versions call it M5Stack-ATOM). Plug in the USB cable and press Upload. Do this before the board goes into the housing, because the USB plug doesn't fit in there. Never have the USB cable and the battery connected at the same time.
 4. Open `relay_box/relay_box.ino`. Set `UNITS_IN_USE` to what you have built. Board: ESP32S3 Dev Module, "USB CDC On Boot" enabled, flash size 16 MB. Upload.
 
 ## Bench test, with no vise and no machine
@@ -82,6 +83,25 @@ One press clamps, the next unclamps. That is all it does.
 - **If the button sticks, its wires touch, or the wire that reads the battery breaks**, it looks as if somebody held the button down. That starts nothing. After five seconds the drive says its battery is out, and won't move until it is mended.
 
 The gripper has no button.
+
+### On the vise with the drive inside it
+
+With `BUILT_IN_VISE 1` the button works differently, because that vise's clamp sensor feels any pull on the screw, so it can't tell a finger from a part.
+
+- **Hold it in to clamp.** The jaws close only while it is in. Let go before the part is tight and they go back out. A short press does nothing.
+- **One press unclamps.** So does a press while the Haas or the phone page is closing the jaws.
+- **The light in the button** is on when a part is clamped and the sensor feels it. It blinks on a fault. Dark means not clamped, or nobody knows, so don't cut.
+- **The button has its own wire,** to G25. If that wire breaks, or the button is stuck in when the power comes on, nothing moves. If the wire gets pinched to ground later on, it looks like somebody holding the button in.
+- **The phone page and the Haas** still close the jaws by themselves. Keep hands out when either is in charge.
+
+| From | To |
+|---|---|
+| G25 | the push button, and 3V3 through 10k. The button's other side goes to ground |
+| G23 | the light in the button, on when G23 is high |
+| G33 | the clamp switch behind the screw's thrust plate, wired as above |
+| Grove plug white | battery reading only, as above without the push button |
+
+It starts with Closing direction -1, Opens by 0.15 in and 10 ft-lb. It takes 25 ft-lb at most and opens with 33 ft-lb at most. **For the gripper programs set Opens by to 0.25 in,** because the gripper needs that room.
 
 ## The clamp sensor
 
@@ -173,6 +193,6 @@ python3 camera_pi/test_pi.py            the computer of the camera box. Needs Op
 python3 camera_pi/test_pi.py --serve    its touchscreen with a simulated cell behind it, at http://127.0.0.1:8000
 ```
 
-What they cover: 118 checks of everyday cycles and of the button on the drives, 96 tries with broken, swapped or shorted wires, 1,734 stops at every moment of the start of a move, and random moves with RESETs, lost radio, power cuts, joint errors and presses of the button thrown in. The rule they hold it to is that the box never reports "clamped" when the simulated vise is loose or empty, or "holding" when the simulated gripper isn't. The longest run so far was 228,000 random moves without breaking it. Simulated clamps from 20 in-lb to 25 ft-lb land within about 7 in-lb of the setting, with the sensor pin tripping anywhere from 0.01 to 0.04 in before the jaw meets the part.
+What they cover: 130 checks of everyday cycles and of the button on the drives, 30 more of the vise with the drive inside it, 96 tries with broken, swapped or shorted wires, 1,734 stops at every moment of the start of a move, and random moves with RESETs, lost radio, power cuts, joint errors and presses of the button thrown in. The rule they hold it to is that the box never reports "clamped" when the simulated vise is loose or empty, or "holding" when the simulated gripper isn't. The longest run so far was 228,000 random moves without breaking it. Simulated clamps from 20 in-lb to 25 ft-lb land within about 7 in-lb of the setting, with the sensor pin tripping anywhere from 0.01 to 0.04 in before the jaw meets the part.
 
 The camera box: 74,000 orders at a simulated Haas, with RESETs, blocked views and late pictures thrown in. The finger never pressed CYCLE START before an order was done, and never pressed it for the wrong order. In 21 of 75,000 presses somebody hit RESET less than a sixth of a second before. Then a press can start the program again, and it stops at its first M00 before anything moves. Strangers on the radio: 13 kinds of attack, none got through.

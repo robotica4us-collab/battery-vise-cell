@@ -12,21 +12,21 @@ static int KEYED = (linkKey().key("a key for testing", "radio"), 0);
 static double rnd() { return rand() / (RAND_MAX + 1.0); }
 static uint64_t T_us = 0;                                                        // the world's clock
 struct Load { float J = .20f, gear = 1.0f, drag = 1.0f, contact = 0, stiff = 440, lead = .15f, stick = 1.35f, closedEnd = 9, openEnd = -60, boost = 1, pin = .16f; };   // the vise screw moves the jaw 1/8 in a turn. pin : turns before the jaw face meets the part where the clamp sensor trips, 0.02 in   // turns, Nm, Nm per turn
-struct SimJoint {
-  Load L; bool small = false; float V0 = 23.5f, Rb = .16f; double th = 0, w = 0; float zero = 0; bool power = false, stuckOn = false, dead = false, on = false; uint64_t upAt = 0, lastCmd = 0; uint8_t err = 0; float kd = 0, vd = 0, ff = 0, motor = 0, peak = 0, top = 0, volts = 23.5f; uint8_t hot = 38;
+struct SimJoint {                                                                // flip : the motor sits at the other end of the screw, so it sees everything turned round
+  Load L; bool small = false; float V0 = 23.5f, Rb = .16f; double th = 0, w = 0; float zero = 0; bool flip = false; bool power = false, stuckOn = false, dead = false, on = false; uint64_t upAt = 0, lastCmd = 0; uint8_t err = 0; float kd = 0, vd = 0, ff = 0, motor = 0, peak = 0, top = 0, volts = 23.5f; uint8_t hot = 38;
   float pmax = 12.5f, vmax = 20, tmax = 120; uint32_t timeout = 0, mode = 1; bool fixedPmax = false, saturate = false; float boot = .8f; double sess = 0; float scale = 1.0f; double canLoss = 0; std::deque<Frame> out; double J_E = 0; int enables = 0;
   float tpk() const { return small ? 7 : 97; } float w0() const { return (small ? 200 : 60)*RPM*volts/24; } float Kt() const { return small ? 1.2f : 2.58f; } float Rph() const { return small ? .35f : .17f; }
   void setPower(bool p) { if (p && !power) { upAt = T_us+(uint64_t)(boot*1e6); on = false; err = 0; timeout = 0; pmax = small ? 12.5f : 12.5f; kd = vd = ff = 0; double a = fmod(th*TURN+zero, TURN); if (a > TURN/2) a -= TURN; if (a < -TURN/2) a += TURN; sess = a-th*TURN; } power = p || stuckOn; if (!power) { on = false; motor = 0; } }
   bool up() const { return power && !dead && T_us >= upAt; }
   float angle() const { return (float)(th*TURN+sess); }
-  Frame news() { float a = angle(); if (saturate) a = a > pmax ? pmax : a < -pmax ? -pmax : a; else while (a > pmax) a -= 2*pmax; if (!saturate) while (a < -pmax) a += 2*pmax; uint32_t p = Joint::pack(a, pmax, 16), v = Joint::pack((float)w, vmax, 12), t = Joint::pack(on ? motor/scale : 0, tmax, 12); Frame f; f.id = 0x11; f.len = 8; f.d[0] = (err ? err : on ? 1 : 0) << 4 | 1; f.d[1] = p >> 8; f.d[2] = p; f.d[3] = v >> 4; f.d[4] = (v & 15) << 4 | t >> 8; f.d[5] = t; f.d[6] = 35; f.d[7] = hot; return f; }
+  Frame news() { float a = angle(), z = flip ? -1 : 1; a *= z; if (saturate) a = a > pmax ? pmax : a < -pmax ? -pmax : a; else while (a > pmax) a -= 2*pmax; if (!saturate) while (a < -pmax) a += 2*pmax; uint32_t p = Joint::pack(a, pmax, 16), v = Joint::pack(z*(float)w, vmax, 12), t = Joint::pack(on ? z*motor/scale : 0, tmax, 12); Frame f; f.id = 0x11; f.len = 8; f.d[0] = (err ? err : on ? 1 : 0) << 4 | 1; f.d[1] = p >> 8; f.d[2] = p; f.d[3] = v >> 4; f.d[4] = (v & 15) << 4 | t >> 8; f.d[5] = t; f.d[6] = 35; f.d[7] = hot; return f; }
   void reply(const Frame &f) { if (rnd() >= canLoss) out.push_back(f); }
   void can(const Frame &f) {
     if (!up() || rnd() < canLoss) return;
     if (f.id == 0x7FF) { uint8_t r = f.d[3]; Frame a = f; a.id = 0x11; float x; uint32_t u; memcpy(&x, f.d+4, 4); memcpy(&u, f.d+4, 4); if (f.d[2] == 0x55) { if (r == R_MODE) mode = u; else if (r == R_TIMEOUT) timeout = u; else if (r == R_PMAX && !fixedPmax) pmax = x; } if (f.d[2] == 0x33) { if (r == R_MODE) memcpy(a.d+4, &mode, 4); else if (r == R_TIMEOUT) memcpy(a.d+4, &timeout, 4); else { x = r == R_PMAX ? pmax : r == R_VMAX ? vmax : tmax; memcpy(a.d+4, &x, 4); } } reply(a); return; }
     if (f.id != 1) return; lastCmd = T_us; bool sp = true; for (int i = 0; i < 7; i++) sp = sp && f.d[i] == 0xFF;
     if (sp && f.d[7] >= 0xFB) { if (f.d[7] == JOINT_ON && !err) { if (!on) enables++; on = true; kd = vd = ff = 0; } if (f.d[7] == JOINT_OFF) on = false; if (f.d[7] == JOINT_CLEAR) { err = 0; } reply(news()); return; }
-    vd = Joint::unpack((uint32_t)f.d[2] << 4 | f.d[3] >> 4, vmax, 12); kd = ((uint32_t)f.d[5] << 4 | f.d[6] >> 4)/4095.f*KD_TOP; ff = Joint::unpack((uint32_t)(f.d[6] & 15) << 8 | f.d[7], tmax, 12); reply(news());
+    vd = Joint::unpack((uint32_t)f.d[2] << 4 | f.d[3] >> 4, vmax, 12); kd = ((uint32_t)f.d[5] << 4 | f.d[6] >> 4)/4095.f*KD_TOP; ff = Joint::unpack((uint32_t)(f.d[6] & 15) << 8 | f.d[7], tmax, 12); if (flip) { vd = -vd; ff = -ff; } reply(news());
   }
   float stiffTorque() const { double x = th-L.contact, y = th-L.closedEnd; return (float)((x > 0 ? L.stiff*x : 0)+(y > 0 ? 400*y : 0)); }
   void step(double dt) {
@@ -50,9 +50,9 @@ struct Rig : Board { virtual ~Rig() {}
   void store(const Saved &s) override { flash = s; hasFlash = true; stores++; }
   uint32_t random() override { return (uint32_t)rand() << 16 ^ (uint32_t)rand(); }
   void boot(uint32_t ms) { d = Device(); j.setPower(false); d.begin(this, hasFlash ? &flash : nullptr, unit, 1, ms); asleep = false; }
-  Tap wire; uint64_t inFrom = 0, inTo = 0; bool cut = false;                      // the push button, pressed from one time to another. cut : its wire is broken, which looks the same as pressed
+  Tap wire; uint64_t inFrom = 0, inTo = 0; bool cut = false, pinched = false;     // the push button, pressed from one time to another. cut : its wire is broken, which looks the same as pressed, but not on a BUILT_IN_VISE. pinched : its wire touches ground
   void press(double ms) { inFrom = T_us; inTo = T_us+(uint64_t)(ms*1000); }
-  void button(uint32_t t, bool napping) { wire.see(cut || T_us >= inFrom && T_us < inTo, t, napping); bool a = wire.down(t), b = wire.up(), c = wire.held(t); if (a) d.down(t); if (b) d.tap(t); if (c) d.stayUp(t, 100); if (a || b || c) asleep = false; }   // the same steps as in drive.ino
+  void button(uint32_t t, bool napping) { wire.see(cut && !BUILT_IN_VISE || pinched || T_us >= inFrom && T_us < inTo, t, napping); bool a = wire.down(t), b = wire.up(), c = wire.held(t); if (a) d.down(t); if (b) d.tap(t); d.holds(wire.in(), t); if (c) d.stayUp(t, 100); if (a || b || c) asleep = false; }   // the same steps as in drive.ino
   bool ears(uint32_t ms) const { return powered && !frozen && (!asleep || (int32_t)(earsUntil-ms) > 0); }
 };
 struct Air { uint64_t at; bool toBox; uint8_t unit; std::vector<uint8_t> b; };

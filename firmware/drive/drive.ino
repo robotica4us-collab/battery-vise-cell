@@ -11,9 +11,13 @@
 #error "Choose PRINTED_DRIVE near the top of drive.ino: 0 for a machined vise drive or the gripper, 1 for a 3D printed vise drive, 2 for one out of PLA"
 #endif
 
+// >>> The complete vise with this drive inside it, step/powered_vise : PRINTED_DRIVE 0 above, and take the // off this line too. Never for a drive that is clamped onto a vise, or for the gripper <<<
+//#define BUILT_IN_VISE 1
+
 #include <Arduino.h>
 #include <Preferences.h>
 #include <esp_sleep.h>
+#include <driver/gpio.h>
 #include <driver/twai.h>
 #include "config.h"
 #include "cell_link.h"
@@ -25,6 +29,8 @@ const gpio_num_t CAN_TX = GPIO_NUM_22, CAN_RX = GPIO_NUM_19;   // fixed by the C
 const int PIN_SWITCH = 26;   // Grove yellow or white, see the wiring list : to CTRL on the power switch, through 1k
 const int PIN_SENSE  = 32;   // converter input (the pack, or the 9 V backup when the pack is out) through 100k, with 10k and 100 nF to ground. The push button shorts it to ground
 const int PIN_CLAMP  = 33;   // clamp sensor in the moving jaw : closes to ground when a part pushes the pin in. 3.3k up to 3V3. Vises only
+const int PIN_PUSH   = 25, PIN_FRONT = 23;                     // BUILT_IN_VISE only : its push button, closes to ground, 10k up to 3V3, and the light in that button, high = on. Its PIN_SENSE only reads the battery
+static_assert(!BUILT_IN_VISE || THIS_UNIT != GRIPPER, "BUILT_IN_VISE is not for the gripper");
 const int PIN_LAMP   = 27, PIN_TOP = 39;                       // light and button on the ATOM itself
 const float SENSE_RATIO = 11.0f;                               // (100k + 10k) / 10k
 const float PACK_DIODE = 0.2f;                                 // the sense wire sits after the 1N5819 from the pack, so it reads about this much low
@@ -54,8 +60,13 @@ public:
 
   Tap button;
   void sense(uint32_t now, bool napping = false) {        // battery and push button share a wire
-    float v = analogReadMilliVolts(PIN_SENSE) * 0.001f; bool was = button.in(); if (v < 0.25f && !was) { if (napping) delay(2); v = analogReadMilliVolts(PIN_SENSE) * 0.001f; } bool in = v < 0.25f;     // look twice
+    float v = analogReadMilliVolts(PIN_SENSE) * 0.001f;
+#if BUILT_IN_VISE
+    button.see(digitalRead(PIN_PUSH) == LOW, now, napping);
+#else
+    bool was = button.in(); if (v < 0.25f && !was) { if (napping) delay(2); v = analogReadMilliVolts(PIN_SENSE) * 0.001f; } bool in = v < 0.25f;     // look twice
     button.see(in, now, napping); if (in || was) { if (button.stuck(now)) volts = 0; return; }                     // held in for 5 seconds : more likely the wire is broken. Then nobody knows how full the battery is, so nothing may move
+#endif
     v *= SENSE_RATIO * BATTERY_TRIM; if (v > PACK_GONE) v += PACK_DIODE;   // below PACK_GONE it is the 9 V backup, read through its own 1N4001
     volts = volts < 1 || fabsf(v - volts) > 4 ? v : volts + (v - volts) * 0.08f;   // a pack going in or out is a step, not noise
   }
@@ -104,7 +115,7 @@ void typed(uint32_t now) {
 
 void setup() {
   hw.jointPower(false);                                        // first thing : make sure the joint has no power
-  Serial.begin(115200); pinMode(PIN_TOP, INPUT); pinMode(PIN_CLAMP, INPUT_PULLUP); analogSetPinAttenuation(PIN_SENSE, ADC_11db); for (int i = 0; i < 60; i++) { hw.sense(millis()); delay(2); }
+  Serial.begin(115200); pinMode(PIN_TOP, INPUT); pinMode(PIN_CLAMP, INPUT_PULLUP); if (BUILT_IN_VISE) { pinMode(PIN_PUSH, INPUT_PULLUP); pinMode(PIN_FRONT, OUTPUT); digitalWrite(PIN_FRONT, LOW); } analogSetPinAttenuation(PIN_SENSE, ADC_11db); for (int i = 0; i < 60; i++) { hw.sense(millis()); delay(2); }
   memory.begin("vise", false); Saved old; bool have = memory.getBytes("saved", &old, sizeof old) == sizeof old;
   WiFi.persistent(false); WiFi.mode(WIFI_STA);                 // before begin() : the chance in esp_random() comes from the radio
   unit.begin(&hw, have ? &old : nullptr, THIS_UNIT, CELL_NUMBER, millis()); unit.stayUp(millis(), FIRST_AWAKE_MS);
@@ -116,13 +127,16 @@ void setup() {
 void loop() {
   uint32_t now = millis(); static uint32_t lastTick = 0, lastSense = 0; static bool wasBusy = false;
   Heard h; while (xQueueReceive(inbox, &h, 0)) { Command c; if (h.len == sizeof c) { memcpy(&c, h.data, sizeof c); if (sound(c, h.len)) unit.hear(c, now); } }
-  if (now - lastSense >= 4) { lastSense = now; hw.sense(now); if (hw.button.down(now)) unit.down(now); if (hw.button.up()) unit.tap(now); if (hw.button.held(now)) unit.stayUp(now, 100); }
+  if (now - lastSense >= 4) { lastSense = now; hw.sense(now); if (hw.button.down(now)) unit.down(now); if (hw.button.up()) unit.tap(now); unit.holds(hw.button.in(), now); if (hw.button.held(now)) unit.stayUp(now, 100); }
   if (now - lastTick >= 2) { lastTick = now; unit.tick(now); }
   Status s; if (unit.talk(s, now)) linkSend(BOX, &s, sizeof s);
   typed(now); if (wasBusy && !unit.m.busy()) { hw.canStop(); say(now); } wasBusy = unit.m.busy();
   const Motion &m = unit.m; if (m.busy()) lamp(20, 20, 20); else if (m.fault && m.fault != F_BUTTON) lamp(30, 0, 0); else if (m.s.state == IS_CLAMPED) lamp(0, 25, 0); else if (m.s.state == IS_OPEN || m.s.state == IS_PARKED) lamp(0, 0, 30); else lamp(20, 12, 0);
+  if (BUILT_IN_VISE) digitalWrite(PIN_FRONT, unit.light(now) ? HIGH : LOW);
   if (unit.mayNap(now)) {
+    if (BUILT_IN_VISE) gpio_hold_en((gpio_num_t)PIN_FRONT);        // the light stays as it is while the board sleeps
     lamp(0, 0, 0); Serial.flush(); radioDown(); esp_sleep_enable_timer_wakeup((uint64_t)PEEK_MS * 1000); for (uint32_t t = 0; t < NAP_MS && !hw.button.held(millis()); t += PEEK_MS) { esp_light_sleep_start(); hw.sense(millis(), true); } radioUp(); unit.stayUp(millis(), LISTEN_MS);
+    if (BUILT_IN_VISE) gpio_hold_dis((gpio_num_t)PIN_FRONT);
   }
   delay(1);
 }
