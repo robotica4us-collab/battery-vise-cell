@@ -1,6 +1,6 @@
 # STEP files
 
-The 35 parts to make, one file each in the `machined` folders, and an assembly for each group. Material, smallest stock and finished size of every part are in [PARTS_AND_STOCK.txt](PARTS_AND_STOCK.txt), and with notes for machining in [docs/parts-and-stock.md](../docs/parts-and-stock.md).
+The 35 parts to make for the cell and the 20 of the powered vise, one file each in the `machined` folders, and an assembly for each group. Material, smallest stock and finished size of every part are in [PARTS_AND_STOCK.txt](PARTS_AND_STOCK.txt), and with notes for machining in [docs/parts-and-stock.md](../docs/parts-and-stock.md).
 
 Drawn in millimeters. Threads are drawn at the tap drill. Sizes below are in inches unless they say mm. Wires, springs, the cable and the gears are left out of the assemblies. Nothing has been cut yet.
 
@@ -24,6 +24,10 @@ Make two sets, one for each vise.
 The steps hold the part 1 in above the vise bed and leave 0.74 in of grip. Cut them to suit your parts.
 
 The drive is drawn for a Kurt DX6 with the center of its screw 1.448 in above the bottom of the vise. Measure yours.
+
+## powered_vise
+
+The complete vise with the drive inside it: 20 parts to make, and `self_powered_vise.step` with the jaws 6 in open. One set makes one vise. Quantities, material, stock, machining and assembly are in [docs/powered-vise.md](../docs/powered-vise.md). These files come out of a CAD model, not out of `cad/make_step.py`. The thread of the screw and its nut is **1-8 left-hand**, and a STEP file doesn't show that.
 
 ## vise_drive_print
 
@@ -74,4 +78,4 @@ A first draft, one set. It sits on two of the screws along the top of the Haas's
 | E8, E9 | Finger block and the cover of its servo. |
 | E10, E11, E12 | Plunger, acetal. Its green button cap, so CYCLE START can still be pressed by hand. The lever on the servo. |
 
-The files are written by [`cad/make_step.py`](../cad/make_step.py).
+The other files are written by [`cad/make_step.py`](../cad/make_step.py).

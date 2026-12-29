@@ -22,6 +22,12 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 | ![Vise drive with its housing drawn clear](docs/img/drive.jpg) | ![Gripper in its CAT40 holder with its housing drawn clear](docs/img/gripper.jpg) |
 | **Vise drive.** A robot joint turns the vise screw. 20 in-lb to 25 ft-lb. Two clamp screws hold it on the front of the vise. The battery pack sits in the same housing behind its own sealed cover, and comes out at the front. A 9 V cell keeps the controller on meanwhile. | **Gripper.** A smaller joint, a left and right screw and two fingers, in a CAT40 end mill holder. Sized for parts up to 10 lb. |
 
+## A vise with the drive inside it
+
+![The powered vise with its jaws open](docs/img/powered-vise.png)
+
+New, and separate from the cell above: a complete 6 in vise with the same motor, battery and electronics built in, so nothing clamps onto a DX6. Same bed height and jaw bolt pattern. Its jaws also take bolt-on jaws on top, with an optional center pin. 20 parts to make on a 3-axis mill and a lathe. **Also designed and simulated only, not built.** Numbers, limits, parts, machining and assembly are in [The powered vise](docs/powered-vise.md).
+
 ## Numbers
 
 | | | Where it comes from |
@@ -40,8 +46,8 @@ The Haas sends each order with three M-code relays to a box on the outside of th
 
 | Folder | What's in it |
 |---|---|
-| [`docs`](docs) | [Install manual](docs/manual.md), [build list](docs/build-list.md), [parts to make with material and stock](docs/parts-and-stock.md) |
-| [`step`](step) | STEP files of the 35 parts to make, the camera box, and an assembly for each group |
+| [`docs`](docs) | [The powered vise](docs/powered-vise.md), [install manual](docs/manual.md), [build list](docs/build-list.md), [parts to make with material and stock](docs/parts-and-stock.md) |
+| [`step`](step) | STEP files of the 35 parts to make for the cell, the 20 of the powered vise, the camera box, and an assembly for each group |
 | [`print`](print) | STL files of every part for 3D printing, to check the fit before you cut metal, and a [vise drive made for a 10 in printer](print/8_vise_drive_for_a_10_inch_printer) to try it out |
 | [`gcode`](gcode) | The pick-and-place programs, with macros and without, for the relay box and for the camera box |
 | [`firmware`](firmware) | Programs for the vise drives, the gripper, the relay box and the camera box, with tests that run on a PC |
