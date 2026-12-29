@@ -101,7 +101,7 @@ With `BUILT_IN_VISE 1` the button works differently, because that vise's clamp s
 | G33 | the clamp switch behind the screw's thrust plate, wired as above |
 | Grove plug white | battery reading only, as above without the push button |
 
-It starts with Closing direction -1, Opens by 0.15 in and 10 ft-lb. It takes 25 ft-lb at most and opens with 33 ft-lb at most. **For the gripper programs set Opens by to 0.25 in,** because the gripper needs that room.
+It starts with Closing direction -1, Opens by 0.15 in and 10 ft-lb. It takes 22 ft-lb at most and opens with 28 ft-lb at most. **For the gripper programs set Opens by to 0.25 in,** because the gripper needs that room.
 
 ## The clamp sensor
 

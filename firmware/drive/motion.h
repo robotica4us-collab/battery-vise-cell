@@ -13,7 +13,7 @@ const float TURN = 6.2831853f, FTLB = 1.3558179f, RPM = 0.10471976f;
 #define PRINTED_DRIVE 0            // 1 in drive.ino : a vise drive with a 3D printed housing, arms and hub. It sets 6 ft-lb at most, turns slowly, and never pulls harder than 10, not even to break the vise loose. 2 : the same out of PLA, which has to stay cooler
 #endif
 #ifndef BUILT_IN_VISE
-#define BUILT_IN_VISE 0            // 1 in drive.ino : the vise that has this drive inside it, not a drive clamped onto a vise. Its motor sits at the back, its button closes the jaws only while it is held in, and it opens with 33 ft-lb at most, because the plate that holds the motor takes that push
+#define BUILT_IN_VISE 0            // 1 in drive.ino : the vise that has this drive inside it, not a drive clamped onto a vise. Its motor sits at the back, its button closes the jaws only while it is held in, and it opens with 28 ft-lb at most, because the plate that holds the motor takes that push
 #endif
 #if PRINTED_DRIVE && BUILT_IN_VISE
 #error "PRINTED_DRIVE and BUILT_IN_VISE are two different vises. Choose one"
@@ -49,14 +49,14 @@ struct Limits {
   float angleScale;              // rad, so the joint can report many turns
   float low, empty, sag;         // volts : warn, refuse to start, stop
 };
-const Limits VISE_LIMITS = {PRINTED_DRIVE ? 12.7f : BUILT_IN_VISE ? 45 : 75, PRINTED_DRIVE ? 12.7f : 25, 5.0f, 6.0f, 2.5f, 0.33f, 140, 40, 0.12f, 8, 1.0f, 0.08f, 0.08f, 120, 20.4f, 19.2f, 16.5f};
+const Limits VISE_LIMITS = {PRINTED_DRIVE ? 12.7f : BUILT_IN_VISE ? 38 : 75, PRINTED_DRIVE ? 12.7f : 25, 5.0f, 6.0f, 2.5f, 0.33f, 140, 40, 0.12f, 8, 1.0f, 0.08f, 0.08f, 120, 20.4f, 19.2f, 16.5f};
 const Limits GRIP_LIMITS = {5, 1.2f, 0.10f, 0.05f, 10.0f, 0.003f, 1.0f, 300, 0.30f, 99, 3.0f, 0.30f, 0.30f, 120, 20.4f, 19.2f, 16.5f};
 const float PACK_GONE = 13.0f;   // volts : below this a vise drive runs on its 9 V backup, so its pack is out (a 6S pack is never this low)
 
 struct SetRange { float least, most, start; };
 inline SetRange settingRange(bool grip, uint8_t key) {
   switch (key) {
-    case KEY_TORQUE:    return grip ? SetRange{0.3f, 2.0f, 1.2f} : PRINTED_DRIVE ? SetRange{1.69f, 8.14f, 6.78f} : BUILT_IN_VISE ? SetRange{1.69f, 33.9f, 13.56f} : SetRange{1.69f, 41.0f, 13.56f};   // 15 in-lb to 30 ft-lb. A vise starts at 10 ft-lb, the gripper at about 106 lb a side. A printed drive goes to 6 and starts at 5, and the vise with the drive inside to 25, so there is enough left to open it again
+    case KEY_TORQUE:    return grip ? SetRange{0.3f, 2.0f, 1.2f} : PRINTED_DRIVE ? SetRange{1.69f, 8.14f, 6.78f} : BUILT_IN_VISE ? SetRange{1.69f, 29.83f, 13.56f} : SetRange{1.69f, 41.0f, 13.56f};   // 15 in-lb to 30 ft-lb. A vise starts at 10 ft-lb, the gripper at about 106 lb a side. A printed drive goes to 6 and starts at 5, and the vise with the drive inside to 22, so there is enough left to open it again
     case KEY_OPEN:      return grip ? SetRange{0.5f, 6.7f, 3.6f} : SetRange{0.1f, 10.0f, BUILT_IN_VISE ? 1.2f : 2.0f};    // the vise with the drive inside starts at 1.2 turns, 0.15 in, for loading by hand. 2 turns is 1/4 in, what the pick-and-place G-code needs. The DX6's screw is 1"-8, so the jaw moves 1/8 in a turn. The gripper's 3.6 turns is 4.39 in, enough for a 4 in part
     case KEY_WINDOW:    return grip ? SetRange{0.0f, 6.7f, 2.56f} : SetRange{0.0f, 2.0f, 0.4f};         // a vise 0.05 in either way, the gripper 4.15 in
     case KEY_END:       return SetRange{0.0f, 6.5f, 1.2f};                                          // 3.84 in
